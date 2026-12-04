@@ -1,0 +1,4 @@
+id=eden
+name=EDEN 패치
+author=miguelbarretoo, Yacinegti
+description=EDEN 디버그 로깅을 비활성화하고 libvpl.so를 패치하여 카메라 크래시를 수정합니다.
