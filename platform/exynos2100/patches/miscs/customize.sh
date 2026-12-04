@@ -1,3 +1,14 @@
+_FOR_EACH_EXYNOS_INIT()
+{
+    local SED_EXPR="$1"
+    local INIT_RC
+
+    for INIT_RC in \
+        "$WORK_DIR/vendor/etc/init/init.exynos2100.rc"; do
+        _SED_DELETE_IF_EXISTS "$INIT_RC" "$SED_EXPR"
+    done
+}
+
 # 암호화
 LOG "- 암호화 비활성화 중..."
 LINE=$(sed -n "/^\/dev\/block\/by-name\/userdata/=" "$WORK_DIR/vendor/etc/fstab.exynos2100")
@@ -21,3 +32,15 @@ LOG "- /system/system/build.prop에서 \"debug.codec2.stop_hal_before_surface\" 
 EVAL "sed -i \"/spatializer_enabled=true/a debug.codec2.stop_hal_before_surface=1\" \"$WORK_DIR/system/system/build.prop\""
 EVAL "sed -i \"/stop_hal_before_surface/i ro.audio.spatializer_enabled=true\" \"$WORK_DIR/system/system/build.prop\""
 EVAL "sed -i \"/PRODUCT_SYSTEM_DEFAULT_PROPERTIES/a ####################################\" \"$WORK_DIR/system/system/build.prop\""
+
+LOG_STEP_IN "- 유효하지 않은 vendor 속성 제거 중..."
+_SED_DELETE_IF_EXISTS "$WORK_DIR/vendor/build.prop" "/^\(net\.dns1\|net\.dns2\|persist\.demo\.hdmirotationlock\|ro\.em\.version\|vendor\.hwc\.exynos\.vsync_mode\|ro\.smps\.enable\|security\.securehw\.available\|security\.securenvm\.available\|ro\.apk_verity\.mode\)=/d"
+_FOR_EACH_EXYNOS_INIT "/setprop persist\.rmnet\.mux /d"
+_FOR_EACH_EXYNOS_INIT "/setprop persist\.rmnet\.data\.enable /d"
+_FOR_EACH_EXYNOS_INIT "/setprop persist\.data\.wda\.enable /d"
+_FOR_EACH_EXYNOS_INIT "/setprop persist\.data\.df\.agg\.dl_pkt /d"
+_FOR_EACH_EXYNOS_INIT "/setprop persist\.data\.df\.agg\.dl_size /d"
+_FOR_EACH_EXYNOS_INIT "/setprop ro\.crypto\.fuse_sdcard /d"
+LOG_STEP_OUT
+
+unset -f _FOR_EACH_EXYNOS_INIT
