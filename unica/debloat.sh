@@ -18,20 +18,25 @@ system/etc/permissions/privapp-permissions-com.sec.bcservice.xml
 system/priv-app/BCService
 "
 
+# Bluetooth Midi 서비스
+SYSTEM_DEBLOAT+="
+system/app/BluetoothMidiService
+"
+
 # CallLogBackup
 SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.samsung.android.calllogbackup.xml
 system/priv-app/CallLogBackup
 "
 
-# ccinfo
-SYSTEM_DEBLOAT+="
-system/app/ccinfo
-"
-
 # ChromeCustomizations
 SYSTEM_DEBLOAT+="
 system/app/ChromeCustomizations
+"
+
+# CpAgent
+SYSTEM_DEBLOAT+="
+system/priv-app/CpAgent
 "
 
 # EnhancedAttestationAgent
@@ -53,82 +58,16 @@ ADD_TO_WORK_DIR "pa2qxxx" "system" \
     "system/etc/permissions/signature-permissions-com.samsung.android.game.gamehome.xml" \
     0 0 644 "u:object_r:system_file:s0"
 
-# HwModuleTest
-SYSTEM_DEBLOAT+="
-system/app/FactoryAirCommandManager
-system/app/FactoryCameraFB
-system/app/HMT
-system/app/WlanTest
-system/app/DRParser
-system/app/BluetoothAgent
-system/etc/permissions/privapp-permissions-com.samsung.android.providers.factory.xml
-system/etc/permissions/privapp-permissions-com.sec.facatfunction.xml
-system/etc/sysconfig/preinstalled-packages-com.sec.android.app.bluetoothagent.xml
-system/priv-app/FacAtFunction
-system/priv-app/FactoryTestProvider
-system/priv-app/SEMFactoryApp
-"
-
-# Samsung Language Core
-SYSTEM_DEBLOAT+="
-system/etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml
-system/priv-app/OfflineLanguageModel_stub
-"
-
-# SamsungPositioning
-SYSTEM_DEBLOAT+="
-system/etc/sysconfig/preinstalled-packages-com.samsung.android.samsungpositioning.xml
-system/etc/permissions/privapp-permissions-com.samsung.android.samsungpositioning.xml
-system/priv-app/SamsungPositioning
-"
-
-# SettingsHelper
-SYSTEM_DEBLOAT+="
-system/etc/permissions/privapp-permissions-com.samsung.android.settingshelper.xml
-system/etc/sysconfig/settingshelper.xml
-system/priv-app/SHClient
-"
-
-# Smart Tutor
-SYSTEM_DEBLOAT+="
-system/hidden/SmartTutor
-"
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_SMARTTUTOR_PACKAGES_NAME" --delete
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_SMARTTUTOR_PACKAGES_PATH" --delete
-
-# SmartFPSAdjuster
-[ "$TARGET_LCD_CONFIG_HFR_MODE" -lt "1" ] && SYSTEM_DEBLOAT+="
-system/priv-app/IntelligentDynamicFpsService
-"
-
-# SVC Agent
-SYSTEM_DEBLOAT+="
-system/etc/permissions/privapp-permissions-com.samsung.android.svcagent.xml
-system/priv-app/SVCAgent
-"
-
-# TalkBack
-SYSTEM_DEBLOAT+="
-system/app/TalkBackSE
-"
-
-# Bluetooth Midi 서비스
-SYSTEM_DEBLOAT+="
-system/app/BluetoothMidiService
-"
-
 # Google 앱
 PRODUCT_DEBLOAT+="
-app/AssistantShell
 app/BardShell
-app/Chrome
+app/Chrome64
 app/DuoStub
 app/Gmail2
 app/Maps
 app/YouTube
-overlay/GmsConfigOverlaySearchSelector.apk
-priv-app/Messages
-priv-app/SearchSelector
+priv-app/AndroidDeveloperVerifier
+priv-app/FamilyLinkParentalControls
 "
 
 SYSTEM_DEBLOAT+="
@@ -140,11 +79,52 @@ system/etc/sysconfig/feature-a11y-preload.xml
 system/etc/sysconfig/feature-a11y-preload-voacc.xml
 "
 
+# HwModuleTest
+SYSTEM_DEBLOAT+="
+system/app/BluetoothAgent
+system/app/DRParser
+system/app/FactoryAirCommandManager
+system/app/FactoryCameraFB
+system/app/HMT
+system/app/WlanTest
+system/etc/permissions/privapp-permissions-com.samsung.android.providers.factory.xml
+system/etc/permissions/privapp-permissions-com.sec.facatfunction.xml
+system/etc/sysconfig/preinstalled-packages-com.sec.android.app.bluetoothagent.xml
+system/priv-app/FacAtFunction
+system/priv-app/FactoryTestProvider
+system/priv-app/SEMFactoryApp
+"
+
 # IMS 로깅
 SYSTEM_DEBLOAT+="
-system/etc/sysconfig/preinstalled-packages-com.sec.imslogger
 system/etc/permissions/privapp-permissions-com.sec.imslogger.xml
+system/etc/sysconfig/preinstalled-packages-com.sec.imslogger
 system/priv-app/ImsLogger
+"
+
+# Samsung Language Core
+SYSTEM_DEBLOAT+="
+system/etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml
+system/priv-app/OfflineLanguageModel_stub
+"
+
+# Samsung Positionings (삼성 포지셔닝)
+SYSTEM_DEBLOAT+="
+system/etc/permissions/privapp-permissions-com.samsung.android.samsungpositioning.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.samsungpositioning.xml
+system/priv-app/SamsungPositioning
+"
+
+# Samsung Push Service
+SYSTEM_DEBLOAT+="
+system/priv-app/SPPPushClient
+"
+
+# SettingsHelper
+SYSTEM_DEBLOAT+="
+system/etc/permissions/privapp-permissions-com.samsung.android.settingshelper.xml
+system/etc/sysconfig/settingshelper.xml
+system/priv-app/SHClient
 "
 
 # Silent 로깅
@@ -155,6 +135,29 @@ system/app/SilentLog
 # SIM 앱 다이얼로그
 SYSTEM_DEBLOAT+="
 system/app/SimAppDialog
+"
+
+# SmartFPSAdjuster
+[ "$TARGET_LCD_CONFIG_HFR_MODE" -lt "1" ] && SYSTEM_DEBLOAT+="
+system/priv-app/IntelligentDynamicFpsService
+"
+
+# Smart Tutor
+SYSTEM_DEBLOAT+="
+system/hidden/SmartTutor
+"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_SMARTTUTOR_PACKAGES_NAME" --delete
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_SMARTTUTOR_PACKAGES_PATH" --delete
+
+# SVC Agent
+SYSTEM_DEBLOAT+="
+system/etc/permissions/privapp-permissions-com.samsung.android.svcagent.xml
+system/priv-app/SVCAgent
+"
+
+# TalkBack
+SYSTEM_DEBLOAT+="
+system/app/TalkBackSE
 "
 
 # Wi-Fi 가이드
@@ -169,26 +172,28 @@ system/priv-app/YourPhone_P1_5
 "
 ADD_TO_WORK_DIR "gta9pxxx" "system" "system/priv-app/YourPhone_Stub/YourPhone_Stub.apk" 0 0 644 "u:object_r:system_file:s0"
 
-# 메타 앱
+# ccinfo
 SYSTEM_DEBLOAT+="
-system/app/FBAppManager_NS
-system/etc/default-permissions/default-permissions-meta.xml
-system/etc/permissions/privapp-permissions-meta.xml
-system/etc/sysconfig/meta-hiddenapi-package-allowlist.xml
-system/priv-app/FBInstaller_NS
-system/priv-app/FBServices
+system/app/ccinfo
 "
 
-# 보안 정책
+# 가상 / 기타 가나다순 항목
+
+# 갤럭시 웨어러블
 SYSTEM_DEBLOAT+="
-system/app/AASAservice
+system/app/GearManagerStub
+"
+
+# 기본 폰트
+SYSTEM_DEBLOAT+="
+system/app/SamsungOne
 "
 
 # 복구 모드 복원 스크립트
 VENDOR_DEBLOAT+="
-recovery-from-boot.p
 bin/install-recovery.sh
 etc/init/vendor_flash_recovery.rc
+recovery-from-boot.p
 "
 
 # 북마크 공급자
@@ -197,16 +202,9 @@ system/app/BookmarkProvider
 system/app/PartnerBookmarksProvider
 "
 
-# eSIM
-[[ "$TARGET_COMMON_SUPPORT_EMBEDDED_SIM" == "false" ]] && SYSTEM_DEBLOAT+="
-system/etc/permissions/privapp-permissions-com.samsung.android.app.telephonyui.esimclient.xml
-system/etc/permissions/privapp-permissions-com.samsung.android.app.esimkeystring.xml
-system/etc/permissions/privapp-permissions-com.samsung.euicc.xml
-system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.esimkeystring.xml
-system/etc/sysconfig/preinstalled-packages-com.samsung.euicc.xml
-system/priv-app/EsimClient
-system/priv-app/EsimKeyString
-system/priv-app/EuiccService
+# 보안 정책
+SYSTEM_DEBLOAT+="
+system/app/AASAservice
 "
 
 # 삼성 AR 이모지
@@ -226,15 +224,15 @@ system/etc/proca.db
 
 # 삼성 녹스
 SYSTEM_DEBLOAT+="
+system/app/BBCAgent
+system/app/MDMApp
+system/app/Rampart
+system/app/UniversalMDMClient
 system/etc/permissions/privapp-permissions-com.skms.android.agent.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.bbc.bbcagent.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.mdm.xml
-system/priv-app/knoxanalyticsagent
 system/priv-app/SKMSAgent
-system/app/BBCAgent
-system/app/Rampart
-system/app/MDMApp
-system/app/UniversalMDMClient
+system/priv-app/knoxanalyticsagent
 "
 
 # 삼성 뉴스
@@ -244,7 +242,6 @@ system/app/MinusOnePage
 
 # 삼성 데이터 분석
 SYSTEM_DEBLOAT+="
-system/app/DsmsAPK
 system/etc/permissions/privapp-permissions-com.samsung.android.dqagent.xml
 system/etc/permissions/privapp-permissions-com.sec.android.diagmonagent.xml
 system/etc/permissions/privapp-permissions-com.sec.android.soagent.xml
@@ -254,6 +251,21 @@ system/priv-app/DiagMonAgent97
 system/priv-app/SOAgent77
 "
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CONTEXTSERVICE_ENABLE_SURVEY_MODE" --delete
+
+# 삼성 패스
+SYSTEM_DEBLOAT+="
+system/app/SamsungPassAutofill_v1
+system/etc/init/samsung_pass_authenticator_service.rc
+system/etc/permissions/authfw.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.authfw.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.samsungpass.xml
+system/etc/permissions/signature-permissions-com.samsung.android.samsungpass.xml
+system/etc/permissions/signature-permissions-com.samsung.android.samsungpassautofill.xml
+system/etc/sysconfig/samsungauthframework.xml
+system/etc/sysconfig/samsungpassapp.xml
+system/priv-app/AuthFramework
+system/priv-app/SamsungPass
+"
 
 # 삼성 월렛
 SYSTEM_DEBLOAT+="
@@ -282,21 +294,6 @@ SYSTEM_DEBLOAT+="
 system/app/KidsHome_Installer
 "
 
-# 삼성 패스
-SYSTEM_DEBLOAT+="
-system/app/SamsungPassAutofill_v1
-system/etc/init/samsung_pass_authenticator_service.rc
-system/etc/permissions/authfw.xml
-system/etc/permissions/privapp-permissions-com.samsung.android.authfw.xml
-system/etc/permissions/privapp-permissions-com.samsung.android.samsungpass.xml
-system/etc/permissions/signature-permissions-com.samsung.android.samsungpass.xml
-system/etc/permissions/signature-permissions-com.samsung.android.samsungpassautofill.xml
-system/etc/sysconfig/samsungauthframework.xml
-system/etc/sysconfig/samsungpassapp.xml
-system/priv-app/AuthFramework
-system/priv-app/SamsungPass
-"
-
 # 소프트웨어 업데이트
 SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.wssyncmldm.xml
@@ -306,6 +303,18 @@ system/priv-app/FotaAgent
 # 시스템 추적
 SYSTEM_DEBLOAT+="
 system/priv-app/Traceur
+"
+
+# 심카드 및 eSIM (eSIM)
+[[ "$TARGET_COMMON_SUPPORT_EMBEDDED_SIM" == "false" ]] && SYSTEM_DEBLOAT+="
+system/etc/permissions/privapp-permissions-com.samsung.android.app.telephonyui.esimclient.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.app.esimkeystring.xml
+system/etc/permissions/privapp-permissions-com.samsung.euicc.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.esimkeystring.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.euicc.xml
+system/priv-app/EsimClient
+system/priv-app/EsimKeyString
+system/priv-app/EuiccService
 "
 
 # 애플리케이션 추천
@@ -361,27 +370,17 @@ system/priv-app/TService
 system/priv-app/UsimRegistrationKOR
 "
 
-# 갤럭시 웨어러블
-SYSTEM_DEBLOAT+="
-system/app/GearManagerStub
-"
-
 # 충돌 감지
 SYSTEM_DEBLOAT+="
 system/app/MoccaMobile
 "
 
-# 기본 폰트
+# 메타 앱
 SYSTEM_DEBLOAT+="
-system/app/SamsungOne
-"
-
-# CpAgent
-SYSTEM_DEBLOAT+="
-system/priv-app/CpAgent
-"
-
-# Samsung Push Service
-SYSTEM_DEBLOAT+="
-system/priv-app/SPPPushClient
+system/app/FBAppManager_NS
+system/etc/default-permissions/default-permissions-meta.xml
+system/etc/permissions/privapp-permissions-meta.xml
+system/etc/sysconfig/meta-hiddenapi-package-allowlist.xml
+system/priv-app/FBInstaller_NS
+system/priv-app/FBServices
 "
