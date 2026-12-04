@@ -1,51 +1,51 @@
-From d362fbc2930067ca87a3f97fe18c270124e19ff1 Mon Sep 17 00:00:00 2001
+From 7c1e9a2b4d8f0e3a6c5b1d2e8f9a0b3c4d5e6f70 Mon Sep 17 00:00:00 2001
 From: Salvo Giangreco <giangrecosalvo9@gmail.com>
 Date: Thu, 23 Jul 2026 17:59:07 +0200
 Subject: [PATCH] Disable SUPPORT_XLNA_CONTROL support
 
 ---
- .../bluetooth/btservice/AdapterService.smali  |  8 ----
- .../le_scan/ScanManager$ScanNative.smali      | 44 +------------------
- 2 files changed, 1 insertion(+), 51 deletions(-)
+ .../bluetooth/btservice/AdapterService.smali  |  8 --
+ .../com/android/bluetooth/le_scan/ScanManager.smali | 45 +---
+ 2 files changed, 3 insertions(+), 56 deletions(-)
 
 diff --git a/smali/com/android/bluetooth/btservice/AdapterService.smali b/smali/com/android/bluetooth/btservice/AdapterService.smali
-index b8684de..55ceeb4 100644
 --- a/smali/com/android/bluetooth/btservice/AdapterService.smali
 +++ b/smali/com/android/bluetooth/btservice/AdapterService.smali
-@@ -15018,14 +15018,6 @@
+@@ -17171,20 +17171,12 @@
  
-     iput-object p0, v7, Lcom/android/bluetooth/btservice/AdapterService;->mTelephonyManager:Landroid/telephony/TelephonyManager;
+     iput-object p0, v6, Lcom/android/bluetooth/btservice/AdapterService;->mTelephonyManager:Landroid/telephony/TelephonyManager;
  
--    iget-object p0, v7, Lcom/android/bluetooth/btservice/AdapterService;->mSensorManager:Landroid/hardware/SensorManager;
+     .line 1757
+     invoke-virtual {v6}, Lcom/android/bluetooth/btservice/AdapterService;->sarBackoffEnable()V
+ 
+     .line 1762
+-    iget-object p0, v6, Lcom/android/bluetooth/btservice/AdapterService;->mSensorManager:Landroid/hardware/SensorManager;
 -
--    invoke-virtual {p0, v5}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
+-    invoke-virtual {p0, v4}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
 -
 -    move-result-object p0
 -
--    iput-object p0, v7, Lcom/android/bluetooth/btservice/AdapterService;->mAccelerSensor:Landroid/hardware/Sensor;
+-    iput-object p0, v6, Lcom/android/bluetooth/btservice/AdapterService;->mAccelerSensor:Landroid/hardware/Sensor;
 -
+     .line 1766
      invoke-static {}, Lcom/android/bluetooth/btservice/AdapterService;->invalidateBluetoothCaches()V
  
-     new-instance p0, Lcom/android/bluetooth/btservice/AdapterService$1;
-diff --git a/smali/com/android/bluetooth/le_scan/ScanManager$ScanNative.smali b/smali/com/android/bluetooth/le_scan/ScanManager$ScanNative.smali
-index ab4cc85..89518d9 100644
---- a/smali/com/android/bluetooth/le_scan/ScanManager$ScanNative.smali
-+++ b/smali/com/android/bluetooth/le_scan/ScanManager$ScanNative.smali
-@@ -5775,49 +5775,7 @@
- .end method
- 
+     .line 1771
+     new-instance p0, Lcom/android/bluetooth/btservice/AdapterService$2;
+diff --git a/smali/com/android/bluetooth/le_scan/ScanManager.smali b/smali/com/android/bluetooth/le_scan/ScanManager.smali
+--- a/smali/com/android/bluetooth/le_scan/ScanManager.smali
++++ b/smali/com/android/bluetooth/le_scan/ScanManager.smali
+@@ -11514,50 +11514,5 @@
  .method public startLNAControl(II)V
--    .locals 2
+-    .locals 1
 -
--    invoke-static {}, Lcom/android/bluetooth/btservice/AdapterService;->getAdapterService()Lcom/android/bluetooth/btservice/AdapterService;
--
--    move-result-object v0
+-    .line 399
+-    iget-object v0, p0, Lcom/android/bluetooth/le_scan/ScanManager;->mAdapterService:Lcom/android/bluetooth/btservice/AdapterService;
 -
 -    if-nez v0, :cond_0
 -
--    invoke-static {}, Lcom/android/bluetooth/le_scan/ScanManager;->-$$Nest$sfgetTAG()Ljava/lang/String;
--
--    move-result-object p0
+-    .line 400
+-    sget-object p0, Lcom/android/bluetooth/le_scan/ScanManager;->TAG:Ljava/lang/String;
 -
 -    const-string p1, "startLNAControl: adapterService is null"
 -
@@ -53,35 +53,41 @@ index ab4cc85..89518d9 100644
 -
 -    return-void
 -
+-    .line 404
 -    :cond_0
--    iget-object v1, p0, Lcom/android/bluetooth/le_scan/ScanManager$ScanNative;->this$0:Lcom/android/bluetooth/le_scan/ScanManager;
+-    invoke-virtual {p0}, Lcom/android/bluetooth/le_scan/ScanManager;->isScreenOn()Z
 -
--    invoke-static {v1}, Lcom/android/bluetooth/le_scan/ScanManager;->-$$Nest$misScreenOn(Lcom/android/bluetooth/le_scan/ScanManager;)Z
+-    move-result v0
 -
--    move-result v1
+-    if-nez v0, :cond_1
 -
--    if-nez v1, :cond_1
+-    invoke-static {p1, p2}, Lcom/android/bluetooth/le_scan/ScanManager;->getDutyCycle(II)I
 -
--    invoke-virtual {p0, p1, p2}, Lcom/android/bluetooth/le_scan/ScanManager$ScanNative;->getDutyCycle(II)I
+-    move-result p1
 -
--    move-result p0
+-    const/16 p2, 0x32
 -
--    const/16 p1, 0x32
+-    if-lt p1, p2, :cond_1
 -
--    if-lt p0, p1, :cond_1
+-    .line 405
+-    iget-object p0, p0, Lcom/android/bluetooth/le_scan/ScanManager;->mAdapterService:Lcom/android/bluetooth/btservice/AdapterService;
 -
--    invoke-virtual {v0}, Lcom/android/bluetooth/btservice/AdapterService;->startAccelerSensor()V
+-    invoke-virtual {p0}, Lcom/android/bluetooth/btservice/AdapterService;->startAccelerSensor()V
 -
 -    return-void
 -
+-    .line 408
 -    :cond_1
--    const/4 p0, 0x0
+-    iget-object p0, p0, Lcom/android/bluetooth/le_scan/ScanManager;->mAdapterService:Lcom/android/bluetooth/btservice/AdapterService;
 -
--    invoke-virtual {v0, p0}, Lcom/android/bluetooth/btservice/AdapterService;->stopAccelerSensor(I)V
+-    const/4 p1, 0x0
+-
+-    invoke-virtual {p0, p1}, Lcom/android/bluetooth/btservice/AdapterService;->stopAccelerSensor(I)V
+-
+-    return-void
 +    .locals 0
- 
-     return-void
++
++    return-void
  .end method
 -- 
 2.55.0
-

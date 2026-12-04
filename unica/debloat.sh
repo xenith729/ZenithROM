@@ -55,7 +55,6 @@ ADD_TO_WORK_DIR "pa2qxxx" "system" \
 
 # HwModuleTest
 SYSTEM_DEBLOAT+="
-system/app/Cameralyzer
 system/app/FactoryAirCommandManager
 system/app/FactoryCameraFB
 system/app/HMT
@@ -70,30 +69,10 @@ system/priv-app/FactoryTestProvider
 system/priv-app/SEMFactoryApp
 "
 
-# Microsoft OneDrive
-SYSTEM_DEBLOAT+="
-system/etc/permissions/privapp-permissions-com.microsoft.skydrive.xml
-system/priv-app/OneDrive_Samsung_v3
-"
-
-# My Galaxy
-SYSTEM_DEBLOAT+="
-system/etc/permissions/privapp-permissions-com.mygalaxy.service.xml
-system/etc/sysconfig/preinstalled-packages-com.mygalaxy.service.xml
-system/priv-app/MyGalaxyService
-"
-
 # Samsung Language Core
 SYSTEM_DEBLOAT+="
 system/etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml
 system/priv-app/OfflineLanguageModel_stub
-"
-
-# Samsung Visit In
-SYSTEM_DEBLOAT+="
-system/etc/permissions/com.samsung.feature.ipsgeofence.xml
-system/etc/permissions/privapp-permissions-com.samsung.android.ipsgeofence.xml
-system/priv-app/IpsGeofence
 "
 
 # SamsungPositioning
@@ -108,13 +87,6 @@ SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.samsung.android.settingshelper.xml
 system/etc/sysconfig/settingshelper.xml
 system/priv-app/SHClient
-"
-
-# Smart Touch Call
-SYSTEM_DEBLOAT+="
-system/etc/default-permissions/default-permissions-com.samsung.android.visualars.xml
-system/etc/permissions/privapp-permissions-com.samsung.android.visualars.xml
-system/priv-app/SmartTouchCall
 "
 
 # Smart Tutor
@@ -135,13 +107,9 @@ system/etc/permissions/privapp-permissions-com.samsung.android.svcagent.xml
 system/priv-app/SVCAgent
 "
 
-# SVoiceIME
-SYSTEM_DEBLOAT+="
-system/priv-app/SVoiceIME
-"
 # TalkBack
 SYSTEM_DEBLOAT+="
-system/app/TalkBack
+system/app/TalkBackSE
 "
 
 # Bluetooth Midi 서비스
@@ -164,6 +132,7 @@ priv-app/SearchSelector
 "
 
 SYSTEM_DEBLOAT+="
+system/app/GooglePrintRecommendationService
 system/app/LiveTranscribe
 system/app/PlayAutoInstallConfig
 system/app/VoiceAccess
@@ -200,11 +169,6 @@ system/priv-app/YourPhone_P1_5
 "
 ADD_TO_WORK_DIR "gta9pxxx" "system" "system/priv-app/YourPhone_Stub/YourPhone_Stub.apk" 0 0 644 "u:object_r:system_file:s0"
 
-# 리마인더
-SYSTEM_DEBLOAT+="
-system/app/SmartReminder
-"
-
 # 메타 앱
 SYSTEM_DEBLOAT+="
 system/app/FBAppManager_NS
@@ -233,18 +197,14 @@ system/app/BookmarkProvider
 system/app/PartnerBookmarksProvider
 "
 
-# 사전 로딩된 앱
-SYSTEM_DEBLOAT+="
-system/preload
-"
-truncate -s 0 "$WORK_DIR/system/system/etc/vpl_apks_count_list.txt"
-
 # eSIM
 [[ "$TARGET_COMMON_SUPPORT_EMBEDDED_SIM" == "false" ]] && SYSTEM_DEBLOAT+="
+system/etc/permissions/privapp-permissions-com.samsung.android.app.telephonyui.esimclient.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.app.esimkeystring.xml
 system/etc/permissions/privapp-permissions-com.samsung.euicc.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.esimkeystring.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.euicc.xml
+system/priv-app/EsimClient
 system/priv-app/EsimKeyString
 system/priv-app/EuiccService
 "
@@ -259,29 +219,9 @@ system/priv-app/AREmojiEditor
 system/priv-app/AvatarEmojiSticker
 "
 
-# 삼성 Defex 정책
-SYSTEM_DEBLOAT+="
-dpolicy_system
-"
-VENDOR_DEBLOAT+="
-etc/dpolicy
-"
-
 # 삼성 PROCA 인증 DB
 SYSTEM_DEBLOAT+="
 system/etc/proca.db
-"
-
-# 삼성 SIM 잠금 해제
-SYSTEM_DEBLOAT+="
-system/bin/ssud
-system/etc/init/ssu_$(GET_PROP "system" "ro.product.system.name").rc
-system/etc/init/ssu.rc
-system/etc/permissions/privapp-permissions-com.samsung.ssu.xml
-system/etc/sysconfig/samsungsimunlock.xml
-system/lib64/android.security.securekeygeneration-ndk.so
-system/lib64/libssu_keystore2.so
-system/priv-app/SsuService
 "
 
 # 삼성 녹스
@@ -309,9 +249,9 @@ system/etc/permissions/privapp-permissions-com.samsung.android.dqagent.xml
 system/etc/permissions/privapp-permissions-com.sec.android.diagmonagent.xml
 system/etc/permissions/privapp-permissions-com.sec.android.soagent.xml
 system/etc/sysconfig/preinstalled-packages-com.sec.android.soagent.xml
-system/priv-app/DeviceQualityAgent36
-system/priv-app/DiagMonAgent95
-system/priv-app/SOAgent76
+system/priv-app/DeviceQualityAgent37
+system/priv-app/DiagMonAgent97
+system/priv-app/SOAgent77
 "
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CONTEXTSERVICE_ENABLE_SURVEY_MODE" --delete
 
@@ -363,11 +303,6 @@ system/etc/permissions/privapp-permissions-com.wssyncmldm.xml
 system/priv-app/FotaAgent
 "
 
-# 시계
-SYSTEM_DEBLOAT+="
-system/app/ClockPackage
-"
-
 # 시스템 추적
 SYSTEM_DEBLOAT+="
 system/priv-app/Traceur
@@ -380,12 +315,6 @@ system/app/MAPSAgent
 
 # 언어 팩
 SYSTEM_DEBLOAT+="$(find "$WORK_DIR/system" -type d -name "*TTSVoice*" | sed "s|$WORK_DIR/system/||g")"
-
-# LED 커버 서비스
-[ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NFC_LED_COVER_LEVEL")" -lt "30" ] && SYSTEM_DEBLOAT+="
-system/etc/permissions/privapp-permissions-com.sec.android.cover.ledcover.xml
-system/priv-app/LedCoverService
-"
 
 # 연락처 위젯
 SYSTEM_DEBLOAT+="
@@ -400,15 +329,59 @@ system/app/ParentalCare
 # 캐리어 앱
 SYSTEM_DEBLOAT+="
 system/app/CarrierDefaultApp
+system/app/HpsAgreement_new
+system/app/KTAuth_Stub
+system/app/KTCustomerService
+system/app/KTUsimManager
+system/app/LGUMiniCustomerCenter
+system/app/LGUplusTsmProxy
+system/app/SKTMemberShip_new
+system/app/SktUsimService
+system/app/TWorld
 system/etc/permissions/privapp-permissions-com.samsung.android.cidmanager.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.app.omcagent.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.cidmanager.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.omcagent.xml
 system/priv-app/CIDManager
+system/priv-app/KT114Provider2
+system/priv-app/KTHiddenMenu
+system/priv-app/KTOneStore
+system/priv-app/KTServiceAgent
+system/priv-app/KTServiceMenu
+system/priv-app/LGUGPSnWPS
+system/priv-app/LGUHiddenMenu
+system/priv-app/LGUOZStore
 system/priv-app/OMCAgent5
+system/priv-app/OneStoreService
+system/priv-app/SKTHiddenMenu
+system/priv-app/SKTOneStore
+system/priv-app/SmartPush_64
+system/priv-app/TPhoneOnePackage
+system/priv-app/TService
+system/priv-app/UsimRegistrationKOR
 "
 
-# 캘린더
+# 갤럭시 웨어러블
 SYSTEM_DEBLOAT+="
-system/app/SamsungCalendar
+system/app/GearManagerStub
+"
+
+# 충돌 감지
+SYSTEM_DEBLOAT+="
+system/app/MoccaMobile
+"
+
+# 기본 폰트
+SYSTEM_DEBLOAT+="
+system/app/SamsungOne
+"
+
+# CpAgent
+SYSTEM_DEBLOAT+="
+system/priv-app/CpAgent
+"
+
+# Samsung Push Service
+SYSTEM_DEBLOAT+="
+system/priv-app/SPPPushClient
 "
