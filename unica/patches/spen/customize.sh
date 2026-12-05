@@ -22,7 +22,17 @@ if ! $SOURCE_HAS_SPEN; then
     fi
 else
     if ! $TARGET_HAS_SPEN; then
-        ABORT "이 유형에 대한 패치가 존재하지 않습니다: (SOURCE_HAS_SPEN: [$SOURCE_HAS_SPEN], TARGET_HAS_SPEN: [$TARGET_HAS_SPEN]). 중단합니다."
+        DELETE_FROM_WORK_DIR "system" "system/etc/default-permissions/default-permissions-com.samsung.android.service.aircommand.xml"
+        DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.app.readingglass.xml"
+        DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.service.aircommand.xml"
+        DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.service.airviewdictionary.xml"
+        DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/airviewdictionaryservice.xml"
+        DELETE_FROM_WORK_DIR "system" "system/etc/public.libraries-smps.samsung.txt"
+        DELETE_FROM_WORK_DIR "system" "system/lib64/libsmpsft.smps.samsung.so"
+        DELETE_FROM_WORK_DIR "system" "system/media/audio/pensounds"
+        DELETE_FROM_WORK_DIR "system" "system/priv-app/AirCommand/AirCommand.apk"
+        DELETE_FROM_WORK_DIR "system" "system/priv-app/AirReadingGlass/AirReadingGlass.apk"
+        DELETE_FROM_WORK_DIR "system" "system/priv-app/SmartEye/SmartEye.apk"
     fi
 fi
 
