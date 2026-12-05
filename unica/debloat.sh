@@ -36,27 +36,14 @@ system/app/ChromeCustomizations
 
 # CpAgent
 SYSTEM_DEBLOAT+="
+system/etc/permissions/privapp-permissions-com.sec.cpagent.xml
 system/priv-app/CpAgent
-"
-
-# EnhancedAttestationAgent
-SYSTEM_DEBLOAT+="
-system/priv-app/EnhancedAttestationAgent
 "
 
 # Fast
 SYSTEM_DEBLOAT+="
 system/app/Fast
 "
-
-# Gaming Hub
-SYSTEM_DEBLOAT+="
-system/etc/permissions/privapp-permissions-com.samsung.android.game.gamehome.xml
-system/priv-app/GameHome
-"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/etc/permissions/signature-permissions-com.samsung.android.game.gamehome.xml" \
-    0 0 644 "u:object_r:system_file:s0"
 
 # Google 앱
 PRODUCT_DEBLOAT+="
@@ -89,6 +76,7 @@ system/app/HMT
 system/app/WlanTest
 system/etc/permissions/privapp-permissions-com.samsung.android.providers.factory.xml
 system/etc/permissions/privapp-permissions-com.sec.facatfunction.xml
+system/etc/permissions/privapp-permissions-com.sem.factoryapp.xml
 system/etc/sysconfig/preinstalled-packages-com.sec.android.app.bluetoothagent.xml
 system/priv-app/FacAtFunction
 system/priv-app/FactoryTestProvider
@@ -98,7 +86,6 @@ system/priv-app/SEMFactoryApp
 # IMS 로깅
 SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.sec.imslogger.xml
-system/etc/sysconfig/preinstalled-packages-com.sec.imslogger
 system/priv-app/ImsLogger
 "
 
@@ -110,13 +97,15 @@ system/priv-app/OfflineLanguageModel_stub
 
 # Samsung Positionings (삼성 포지셔닝)
 SYSTEM_DEBLOAT+="
+system/etc/permissions/com.samsung.feature.samsungpositioning.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.samsungpositioning.xml
-system/etc/sysconfig/preinstalled-packages-com.samsung.android.samsungpositioning.xml
 system/priv-app/SamsungPositioning
 "
 
 # Samsung Push Service
 SYSTEM_DEBLOAT+="
+system/etc/default-permissions/default-permissions-com.sec.spp.push.xml
+system/etc/permissions/privapp-permissions-com.sec.spp.push.xml
 system/priv-app/SPPPushClient
 "
 
@@ -228,9 +217,11 @@ system/app/BBCAgent
 system/app/MDMApp
 system/app/Rampart
 system/app/UniversalMDMClient
+system/etc/permissions/privapp-permissions-com.samsung.android.knox.attestation.xml
 system/etc/permissions/privapp-permissions-com.skms.android.agent.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.bbc.bbcagent.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.mdm.xml
+system/priv-app/EnhancedAttestationAgent
 system/priv-app/SKMSAgent
 system/priv-app/knoxanalyticsagent
 "
@@ -269,7 +260,7 @@ system/priv-app/SamsungPass
 
 # 삼성 월렛
 SYSTEM_DEBLOAT+="
-system/etc/init/digitalkey_init_ble_tss2.rc
+system/etc/init/digitalkey_init_uwb_tss2.rc
 system/etc/permissions/org.carconnectivity.android.digitalkey.rangingintent.xml
 system/etc/permissions/org.carconnectivity.android.digitalkey.secureelement.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.carkey.xml
@@ -347,10 +338,46 @@ system/app/LGUplusTsmProxy
 system/app/SKTMemberShip_new
 system/app/SktUsimService
 system/app/TWorld
+system/etc/default-permissions/default-permissions-com.kt.ktauth.xml
+system/etc/default-permissions/default-permissions-com.kt.olleh.servicemenu.xml
+system/etc/default-permissions/default-permissions-com.kt.olleh.storefront.xml
+system/etc/default-permissions/default-permissions-com.kt.serviceagent.xml
+system/etc/default-permissions/default-permissions-com.ktshow.cs.xml
+system/etc/default-permissions/default-permissions-com.lguplus.appstore.xml
+system/etc/default-permissions/default-permissions-com.lguplus.lgugpsnwps.xml
+system/etc/default-permissions/default-permissions-com.lguplus.tsmproxy.xml
+system/etc/default-permissions/default-permissions-com.skt.skaf.OA00018282.xml
+system/etc/default-permissions/default-permissions-com.skt.hps20client.xml
+system/etc/default-permissions/default-permissions-com.skt.skaf.A000Z00040.xml
+system/etc/permissions/privapp-permissions-com.kt.olleh.servicemenu.xml
+system/etc/permissions/privapp-permissions-com.kt.olleh.storefront.xml 
+system/etc/permissions/privapp-permissions-com.kt.serviceagent.xml
+system/etc/permissions/privapp-permissions-com.lguplus.appstore.xml
+system/etc/permissions/privapp-permissions-com.lguplus.lgugpsnwps.xml
+system/etc/permissions/privapp-permissions-com.microsoft.appmanager.xml
+system/etc/permissions/privapp-permissions-com.microsoft.skydrive.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.cidmanager.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.app.omcagent.xml
+system/etc/permissions/privapp-permissions-com.skt.t_smart_charge.xml
+system/etc/permissions/privapp-permissions-com.skt.hps20client.xml
+system/etc/permissions/privapp-permissions-com.skt.prod.dialer.xml
+system/etc/permissions/privapp-permissions-com.skt.skaf.A000Z00040.xml
+system/etc/permissions/privapp-permissions-com.skt.skaf.OA00018282.xml
+system/etc/permissions/privapp-permissions-com.skt.skaf.OA00199800.xml
+system/etc/sysconfig/tworld.xml
+system/etc/sysconfig/com.lguplus.appstore.xml
+system/etc/sysconfig/com.lguplus.lgugpsnwps.xml
+system/etc/sysconfig/hpsclient.xml
+system/etc/sysconfig/ktonestore.xml
+system/etc/sysconfig/ktserviceagent.xml
+system/etc/sysconfig/ktservicemenu.xml
+system/etc/sysconfig/ktservicemenu-hiddenapi-package-whitelist.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.cidmanager.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.omcagent.xml
+system/etc/sysconfig/sktmembership.xml
+system/etc/sysconfig/sktonestore.xml
+system/etc/sysconfig/smartpush.xml
+system/etc/sysconfig/tphoneonepackage.xml
 system/priv-app/CIDManager
 system/priv-app/KT114Provider2
 system/priv-app/KTHiddenMenu
