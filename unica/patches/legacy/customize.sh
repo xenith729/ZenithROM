@@ -483,7 +483,7 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
             HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
                 "aaea002879d1264c0620" "aaea002879e0264c0620"
         else
-            ABORT "제공된 libstagefright.so에 대해 적용 가능한 패치가 존재하지 않습니다."
+            LOGW "제공된 libstagefright.so에 대해 적용 가능한 패치가 존재하지 않습니다. 건너 뜁니다"
         fi
         if xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -q "70690594205100347a9a40f9"; then
             HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
@@ -492,7 +492,7 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
             HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
                 "864d0594604d00347a9a40f9" "864d05941f2003d57a9a40f9"
         else
-            ABORT "제공된 libstagefright.so에 대해 적용 가능한 패치가 존재하지 않습니다."
+            LOGW "제공된 libstagefright.so에 대해 적용 가능한 패치가 존재하지 않습니다. 건너 뜁니다"
         fi
         if [ -f "$WORK_DIR/system/system/priv-app/GlobalPostProcMgr/GlobalPostProcMgr.apk" ]; then
             SMALI_PATCH "system" "system/priv-app/GlobalPostProcMgr/GlobalPostProcMgr.apk" \
