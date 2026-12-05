@@ -42,15 +42,6 @@ do
 done
 ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "lib/rfsa/adsp/libcamera_nn_skel.so" 0 0 644 "u:object_r:vendor_configs_file:s0"
 
-# ScenarioManager::IsSupported3rdPartyYuvCapture() 강제 비활성화
-# Before: [bne #0xdabb8]
-# After: [b #0xdabb8]
-HEX_PATCH "$WORK_DIR/vendor/lib/unihal_main@2.1.so" "01280dd1" "01280de0"
-
-# Before: [b.ne 0x5099f4]
-# After: [b 0x5099f4]
-HEX_PATCH "$WORK_DIR/vendor/lib64/unihal_main@2.1.so" "a101005468e640b9" "0d00001468e640b9"
-
 # 촬영 제안에서 Snaplite 강제 비활성화
 # Before: [blt #0x1f890]
 # After: [b #0x1f890]
