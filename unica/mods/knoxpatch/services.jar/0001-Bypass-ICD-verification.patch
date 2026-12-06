@@ -66,41 +66,37 @@ diff --git a/smali_classes2/com/android/server/pm/UserManagerService.smali b/sma
 index 0778d27b8..9a3002cfc 100644
 --- a/smali_classes2/com/android/server/pm/UserManagerService.smali
 +++ b/smali_classes2/com/android/server/pm/UserManagerService.smali
-@@ -6493,26 +6493,6 @@
+@@ -6520,29 +6520,13 @@
  
-     invoke-direct {v8, v0, v10}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;-><init>(Ljava/lang/String;[B)V
+     invoke-direct {v5, v0, v6}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;-><init>(Ljava/lang/String;[B)V
  
--    const-class v10, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;
+-    const-class v6, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;
 -
--    const-string/jumbo v14, "mVerifiableIntegrity"
+-    const-string/jumbo v8, "mVerifiableIntegrity"
 -
--    invoke-virtual {v10, v14}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+-    invoke-virtual {v6, v8}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 -
--    move-result-object v10
+-    move-result-object v6
 -
--    const/4 v14, 0x1
+-    invoke-virtual {v6, v7}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 -
--    invoke-virtual {v10, v14}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+-    sget-object v8, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 -
--    sget-object v14, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+-    invoke-virtual {v6, v5, v8}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
 -
--    invoke-virtual {v10, v8, v14}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
--
--    new-instance v10, Lcom/samsung/android/security/keystore/AttestParameterSpec;
--
--    iget-boolean v14, v8, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->mVerifiableIntegrity:Z
--
-     move-object/from16 v16, v0
+     new-instance v6, Lcom/samsung/android/security/keystore/AttestParameterSpec;
  
-     iget-object v0, v8, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->mSpec:Landroid/security/keystore/KeyGenParameterSpec;
-@@ -6527,6 +6507,6 @@
-     const/4 v3, 0x0
+-    iget-boolean v8, v5, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->mVerifiableIntegrity:Z
+-
+     iget-object v9, v5, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->mSpec:Landroid/security/keystore/KeyGenParameterSpec;
  
-     :try_start_17
--    invoke-direct {v10, v8, v14, v3, v0}, Lcom/samsung/android/security/keystore/AttestParameterSpec;-><init>([BZZLandroid/security/keystore/KeyGenParameterSpec;)V
-+    invoke-direct {v10, v8, v3, v0}, Lcom/samsung/android/security/keystore/AttestParameterSpec;-><init>([BZLandroid/security/keystore/KeyGenParameterSpec;)V
+     iget-object v5, v5, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->mChallenge:[B
  
-     invoke-virtual {v7, v10}, Lcom/samsung/android/security/keystore/AttestationUtils;->generateKeyPair(Lcom/samsung/android/security/keystore/AttestParameterSpec;)Ljava/security/KeyPair;
+-    invoke-direct {v6, v5, v8, v3, v9}, Lcom/samsung/android/security/keystore/AttestParameterSpec;-><init>([BZZLandroid/security/keystore/KeyGenParameterSpec;)V
++    invoke-direct {v6, v5, v3, v9}, Lcom/samsung/android/security/keystore/AttestParameterSpec;-><init>([BZLandroid/security/keystore/KeyGenParameterSpec;)V
+ 
+     invoke-virtual {v4, v6}, Lcom/samsung/android/security/keystore/AttestationUtils;->generateKeyPair(Lcom/samsung/android/security/keystore/AttestParameterSpec;)Ljava/security/KeyPair;
+ 
 diff --git a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec$Builder.smali b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec$Builder.smali
 index 329c4e288..5f1c67bed 100644
 --- a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec$Builder.smali
@@ -269,4 +265,3 @@ index 8a776e723..106ad21d1 100644
  
 -- 
 2.51.1
-
