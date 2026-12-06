@@ -144,78 +144,75 @@ APPLY_TARGET_FEATURE() {
     local SOURCE_FILE="$WORK_DIR/system/system/etc/floating_feature.xml"
     local TARGET_FILE="$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/etc/floating_feature.xml"
 
-    local FEATURE
-    local SOURCE_VALUE
-    local TARGET_VALUE
-
-    # 1단계: 작업 디렉토리의 floating_feature.xml 순회
+    # 1. 작업 디렉토리의 floating_feature.xml 순회
     while IFS= read -r l; do
-        if [ ! "$l" ] || [[ "$l" == *"xml"* ]] || [[ "$l" == *"SecFloatingFeatureSet"* ]]; then
-            continue
-        fi
+        [[ -z "$l" || "$l" == *"xml"* || "$l" == *"SecFloatingFeatureSet"* ]] && continue
 
         if [[ "$l" != "    <SEC_FLOATING_FEATURE_"*"</SEC_FLOATING_FEATURE_"*">" ]]; then
             ABORT "잘못된 형식의 문자열입니다: ${SOURCE_FILE//$SRC_DIR\//}: \"$l\""
         fi
 
+        local FEATURE
         FEATURE="$(awk -F '<|>' '{print $2}' <<< "$l")"
 
-        if grep -q -w "$FEATURE" <<< "$BLACKLIST"; then
-            continue
-        fi
+        grep -q -w "$FEATURE" <<< "$BLACKLIST" && continue
 
+        local SOURCE_VALUE TARGET_VALUE
         SOURCE_VALUE="$(GET_FLOATING_FEATURE_CONFIG "$SOURCE_FILE" "$FEATURE")"
         TARGET_VALUE="$(GET_FLOATING_FEATURE_CONFIG "$TARGET_FILE" "$FEATURE")"
 
-        if [ ! "$TARGET_VALUE" ]; then
-            TARGET_VALUE="$(cut -d "=" -f 2- < <(grep -w "$FEATURE" <<< "$FALLBACK"))"
+        if [[ -z "$TARGET_VALUE" ]]; then
+            TARGET_VALUE="$(awk -v feat="$FEATURE" '$1 == feat {print $0}' <<< "$FALLBACK" | cut -d "=" -f 2-)"
         fi
 
-        if [ ! "$TARGET_VALUE" ]; then
+        if [[ -z "$TARGET_VALUE" ]]; then
             SET_FLOATING_FEATURE_CONFIG "$FEATURE" --delete
         elif [[ "$SOURCE_VALUE" != "$TARGET_VALUE" ]]; then
             SET_FLOATING_FEATURE_CONFIG "$FEATURE" "$TARGET_VALUE"
         fi
     done < "$SOURCE_FILE"
 
-    # 2단계: 타겟 펌웨어의 floating_feature.xml 순회
+    # 2. 타겟 펌웨어의 floating_feature.xml 순회
     while IFS= read -r l; do
-        if [ ! "$l" ] || [[ "$l" == *"xml"* ]] || [[ "$l" == *"SecFloatingFeatureSet"* ]]; then
-            continue
-        fi
+        [[ -z "$l" || "$l" == *"xml"* || "$l" == *"SecFloatingFeatureSet"* ]] && continue
 
         if [[ "$l" != "    <SEC_FLOATING_FEATURE_"*"</SEC_FLOATING_FEATURE_"*">" ]]; then
             ABORT "잘못된 형식의 문자열입니다: ${TARGET_FILE//$SRC_DIR\//}: \"$l\""
         fi
 
+        local FEATURE
         FEATURE="$(awk -F '<|>' '{print $2}' <<< "$l")"
 
-        if grep -q -w "$FEATURE" <<< "$BLACKLIST"; then
-            continue
-        fi
+        grep -q -w "$FEATURE" <<< "$BLACKLIST" && continue
 
-        if ! grep -q -w "$FEATURE" "$SOURCE_FILE" && ! grep -q -w "$FEATURE" <<< "$DEPRECATED"; then
-            SET_FLOATING_FEATURE_CONFIG "$FEATURE" "$(GET_FLOATING_FEATURE_CONFIG "$TARGET_FILE" "$FEATURE")"
+        if ! grep -q -w "$FEATURE" "$SOURCE_FILE"; then
+            if ! grep -q -w "$FEATURE" <<< "$DEPRECATED"; then
+                SET_FLOATING_FEATURE_CONFIG "$FEATURE" "$(GET_FLOATING_FEATURE_CONFIG "$TARGET_FILE" "$FEATURE")"
+            fi
         fi
     done < "$TARGET_FILE"
 }
 
 APPLY_CUSTOM_FEATURE() {
-    while IFS= read -r l; do
-        if [ ! "$l" ] || [[ "$l" == "#"* ]]; then
-            continue
-        fi
+    local file="${1:-}"
+    [[ -f "$file" ]] || return 1
 
-        if [[ "$l" == "SEC_FLOATING_FEATURE_"*"="* ]]; then
-            if [ ! "$(cut -d "=" -f 2- <<< "$l")" ]; then
-                SET_FLOATING_FEATURE_CONFIG "$(cut -d "=" -f 1 <<< "$l")" --delete
+    while IFS= read -r l || [[ -n "$l" ]]; do
+        [[ -z "$l" || "$l" == "#"* ]] && continue
+
+        if [[ "$l" == SEC_FLOATING_FEATURE_*=* ]]; then
+            local key="${l%%=*}"
+            local val="${l#*=}"
+
+            if [[ -z "$val" ]]; then
+                SET_FLOATING_FEATURE_CONFIG "$key" --delete
             else
-                SET_FLOATING_FEATURE_CONFIG "$(cut -d "=" -f 1 <<< "$l")" "$(cut -d "=" -f 2- <<< "$l")"
+                SET_FLOATING_FEATURE_CONFIG "$key" "$val"
             fi
         else
-            ABORT "잘못된 형식의 문자열입니다: ${1//$SRC_DIR\//}: \"$l\""
+            ABORT "잘못된 형식의 문자열입니다: ${file//$SRC_DIR\//}: \"$l\""
         fi
-    done < "$1"
+    done < "$file"
 }
 
 LOG_STEP_IN "- 타겟 기능 설정 중..."
