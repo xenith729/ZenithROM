@@ -11,18 +11,10 @@ SYSTEM_DEBLOAT+="
 system/app/WifiRROverlayAppH2E
 system/app/WifiRROverlayAppLls
 "
-PRODUCT_DEBLOAT+="
-overlay/SoftapOverlayQC
-"
 
 # mAFPC
 SYSTEM_DEBLOAT+="
 system/bin/mafpc_write
-"
-
-# DevGPUDriver
-SYSTEM_DEBLOAT+="
-system/priv-app/DevGPUDriver-SM8450
 "
 
 # GameDriver
@@ -30,7 +22,7 @@ SYSTEM_DEBLOAT+="
 system/priv-app/GameDriver-SM8450
 "
 
-# system_ext 정리
+# system_ext cleanup
 SYSTEM_EXT_DEBLOAT+="
 etc/permissions/com.qti.location.sdk.xml
 etc/permissions/com.qualcomm.location.xml
