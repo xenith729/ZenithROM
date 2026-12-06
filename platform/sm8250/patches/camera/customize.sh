@@ -25,24 +25,7 @@ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libsuperresolution_wra
 EVAL "echo \"libsuperresolution_wrapper_v2.camera.samsung.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-camera.samsung.txt\""
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libveengine.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
 
-BLOBS_LIST="
-system/lib64/libhigh_dynamic_range.arcsoft.so
-system/lib64/liblow_light_hdr.arcsoft.so
-system/lib64/libhigh_res.arcsoft.so
-system/lib64/libsnap_aidl.snap.samsung.so
-system/lib64/libsuperresolution.arcsoft.so
-system/lib64/libsuperresolution_wrapper_v2.camera.samsung.so
-system/lib64/libMultiFrameProcessing30.camera.samsung.so
-system/lib64/libMultiFrameProcessing30.snapwrapper.camera.samsung.so
-system/lib64/libMultiFrameProcessing30Tuning.camera.samsung.so
-"
-for blob in $BLOBS_LIST
-do
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "$blob" 0 0 644 "u:object_r:system_lib_file:s0" &
-done
-ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "lib/rfsa/adsp/libcamera_nn_skel.so" 0 0 644 "u:object_r:vendor_configs_file:s0"
-
-# 촬영 제안에서 Snaplite 강제 비활성화
+# Snaplite 강제 비활성화
 # Before: [blt #0x1f890]
 # After: [b #0x1f890]
 HEX_PATCH "$WORK_DIR/vendor/lib/libshotsuggestion_engines.so" "0ddb" "0de0"

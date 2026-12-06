@@ -17,5 +17,5 @@ fi
 
 DOWNLOAD_FILE "$KERNEL_REPO/boot.img" "$WORK_DIR/kernel/boot.img"
 DOWNLOAD_FILE "$KERNEL_REPO/dtbo.img" "$WORK_DIR/kernel/dtbo.img"
-unset KERNEL_REPO
+unset KERNEL_REPO KERNEL_RELEASE
 LOG_STEP_OUT
