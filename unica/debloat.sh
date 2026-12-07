@@ -95,7 +95,7 @@ system/etc/permissions/signature-permissions-com.samsung.android.offline.languag
 system/priv-app/OfflineLanguageModel_stub
 "
 
-# Samsung Positionings (삼성 포지셔닝)
+# SamsungPositioning
 SYSTEM_DEBLOAT+="
 system/etc/permissions/com.samsung.feature.samsungpositioning.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.samsungpositioning.xml
