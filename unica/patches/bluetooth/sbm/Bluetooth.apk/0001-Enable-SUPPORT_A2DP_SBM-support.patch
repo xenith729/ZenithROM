@@ -5,7 +5,7 @@ Subject: [PATCH] Enable SUPPORT_A2DP_SBM support
 
 ---
  .../android/bluetooth/a2dp/A2dpService.smali  | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ 1 file changed, 2 insertions(+)
 
 diff --git a/smali/com/android/bluetooth/a2dp/A2dpService.smali b/smali/com/android/bluetooth/a2dp/A2dpService.smali
 index 855e311..c94b325 100644
@@ -18,10 +18,9 @@ index 855e311..c94b325 100644
  
      iget-object p3, p0, Lcom/android/bluetooth/btservice/ProfileService;->mAdapterService:Lcom/android/bluetooth/btservice/AdapterService;
  
--    invoke-direct {p1, v1, p2, p3}, Lcom/android/bluetooth/a2dp/A2dpSbmManager;-><init>(ZLandroid/media/AudioManager;Lcom/android/bluetooth/btservice/AdapterService;)V
 +    const/4 v1, 0x1
 +
-+    invoke-direct {p1, v1, p2, p3}, Lcom/android/bluetooth/a2dp/A2dpSbmManager;-><init>(ZLandroid/media/AudioManager;Lcom/android/bluetooth/btservice/AdapterService;)V
+     invoke-direct {p1, v1, p2, p3}, Lcom/android/bluetooth/a2dp/A2dpSbmManager;-><init>(ZLandroid/media/AudioManager;Lcom/android/bluetooth/btservice/AdapterService;)V
 
 -- 
 2.55.0
