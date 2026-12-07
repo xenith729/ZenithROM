@@ -11,10 +11,12 @@ diff --git a/smali/com/android/bluetooth/a2dp/A2dpService.smali b/smali/com/andr
 index 855e311..c94b325 100644
 --- a/smali/com/android/bluetooth/a2dp/A2dpService.smali
 +++ b/smali/com/android/bluetooth/a2dp/A2dpService.smali
-@@ -935,5 +935,7 @@
+@@ -935,7 +935,9 @@
      new-instance p1, Lcom/android/bluetooth/a2dp/A2dpSbmManager;
  
      iget-object p2, p0, Lcom/android/bluetooth/a2dp/A2dpService;->mAudioManager:Landroid/media/AudioManager;
+ 
+     iget-object p3, p0, Lcom/android/bluetooth/btservice/ProfileService;->mAdapterService:Lcom/android/bluetooth/btservice/AdapterService;
  
 -    invoke-direct {p1, v1, p2, p3}, Lcom/android/bluetooth/a2dp/A2dpSbmManager;-><init>(ZLandroid/media/AudioManager;Lcom/android/bluetooth/btservice/AdapterService;)V
 +    const/4 v1, 0x1
