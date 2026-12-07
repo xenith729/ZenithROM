@@ -32,7 +32,7 @@ if [ "$(GET_PROP "vendor" "ro.vendor.nfc.feature.chipname")" ]; then
         SET_PROP "vendor" "ro.vendor.nfc.feature.chipname" "NXP_SN100U"
     fi
     if ! [[ "$(GET_PROP "vendor" "ro.vendor.nfc.feature.chipname")" =~ NXP_SN100U|SLSI|STM_ST21 ]]; then
-        _LOG "Unknown NFC chip name: $(GET_PROP "vendor" "ro.vendor.nfc.feature.chipname")"
+        _LOG "알 수 없는 NFC 칩셋 이름입니다: $(GET_PROP "vendor" "ro.vendor.nfc.feature.chipname")"
         return 0
     fi
 fi
@@ -58,11 +58,19 @@ elif [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib/libnfc_nci_jni.so" ];
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/libnfc_nci_jni.so" 0 0 644 "u:object_r:system_lib_file:s0"
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/libnfc_prop_extn.so" 0 0 644 "u:object_r:system_lib_file:s0"
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/libnfc_vendor_extn.so" 0 0 644 "u:object_r:system_lib_file:s0"
-elif [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libnfc_nxpsn_jni.so" ]; then
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/libnfc_nci_jni.so" 0 0 644 "u:object_r:system_lib_file:s0"
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/libnfc_prop_extn.so" 0 0 644 "u:object_r:system_lib_file:s0"
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/libnfc_vendor_extn.so" 0 0 644 "u:object_r:system_lib_file:s0"
+elif [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib/libnfc_nxpsn_jni.so" ] && \
+        [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib/libnfc-nxpsn.so" ]; then
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/libnfc_nxpsn_jni.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/libnfc_nxpsn.so" 0 0 644 "u:object_r:system_lib_file:s0"
+
+    if [ "$TARGET_PLATFORM_SDK_VERSION" -lt 34 ]; then
+        sed -i "s/\<CoverAttached\>/coverAttached/g" "$WORK_DIR/system/system/lib/libnfc_nxpsn_jni.so"
+        sed -i "s/\<StartLedCover\>/startLedCover/g" "$WORK_DIR/system/system/lib/libnfc_nxpsn_jni.so"
+        sed -i "s/\<StopLedCover\>/stopLedCover/g" "$WORK_DIR/system/system/lib/libnfc_nxpsn_jni.so"
+        sed -i "s/\<TransceiveLedCover\>/transceiveLedCover/g" "$WORK_DIR/system/system/lib/libnfc_nxpsn_jni.so"
+    fi
 fi
+
 if [ -f "$WORK_DIR/system/system/lib64/libnfc_nci_jni.so" ]; then
     if [ ! -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libnfc_nci_jni.so" ] && \
             [ ! -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libnfc_nxppn_jni.so" ] && \
@@ -77,10 +85,31 @@ elif [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libnfc_nci_jni.so" 
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libnfc_nci_jni.so" 0 0 644 "u:object_r:system_lib_file:s0"
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libnfc_prop_extn.so" 0 0 644 "u:object_r:system_lib_file:s0"
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libnfc_vendor_extn.so" 0 0 644 "u:object_r:system_lib_file:s0"
-elif [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libnfc_nxpsn_jni.so" ]; then
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libnfc_nci_jni.so" 0 0 644 "u:object_r:system_lib_file:s0"
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libnfc_prop_extn.so" 0 0 644 "u:object_r:system_lib_file:s0"
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libnfc_vendor_extn.so" 0 0 644 "u:object_r:system_lib_file:s0"
+elif [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libnfc_nxpsn_jni.so" ] && \
+        [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libnfc-nxpsn.so" ]; then
+    DELETE_FROM_WORK_DIR "vendor" "lib64/android.hardware.nfc@1.0.so"
+    DELETE_FROM_WORK_DIR "vendor" "lib64/android.hardware.nfc@1.1.so"
+    DELETE_FROM_WORK_DIR "vendor" "lib64/android.hardware.nfc@1.2.so"
+    DELETE_FROM_WORK_DIR "vendor" "lib64/android.hardware.nfc-V1-ndk.so"
+
+    ADD_TO_WORK_DIR "$MODPATH" "system" "system/lib64/android.hardware.nfc@1.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "$MODPATH" "system" "system/lib64/android.hardware.nfc@1.1.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "$MODPATH" "system" "system/lib64/android.hardware.nfc@1.2.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "$MODPATH" "system" "system/lib64/android.hardware.nfc-V1-ndk.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "$MODPATH" "system" "system/lib64/libnfc_nci_jni.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libnfc_nxpsn_jni.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libnfc_nxpsn.so" 0 0 644 "u:object_r:system_lib_file:s0"
+
+    if [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/vendor.samsung.hardware.nfc@2.0.so" ]; then
+        ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/vendor.samsung.hardware.nfc@2.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    fi
+
+    if [ "$TARGET_PLATFORM_SDK_VERSION" -lt 34 ]; then
+        sed -i "s/\<CoverAttached\>/coverAttached/g" "$WORK_DIR/system/system/lib64/libnfc_nxpsn_jni.so"
+        sed -i "s/\<StartLedCover\>/startLedCover/g" "$WORK_DIR/system/system/lib64/libnfc_nxpsn_jni.so"
+        sed -i "s/\<StopLedCover\>/stopLedCover/g" "$WORK_DIR/system/system/lib64/libnfc_nxpsn_jni.so"
+        sed -i "s/\<TransceiveLedCover\>/transceiveLedCover/g" "$WORK_DIR/system/system/lib64/libnfc_nxpsn_jni.so"
+    fi
 fi
 
 # SEC_PRODUCT_FEATURE_NFC_CHIP_NAME:=STM_ST21
