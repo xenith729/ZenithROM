@@ -3,7 +3,7 @@
 </h1>
 <p align="center">ZenithROM은 국내판 삼성 갤럭시 기기를 위한 커스텀 펌웨어 프로젝트입니다.</p>
 
-## 🚀 ZenithROM이란 무엇인가요?
+## ZenithROM이란 무엇인가요?
 ZenithROM은 **국내판 삼성 갤럭시 기기를 위한 커스텀 펌웨어 프로젝트**로, 구형 디바이스에서도 최적화된 최신 One UI 경험을 제공하는 것을 목표로 합니다.
 
 삼성의 최신 One UI를 기반으로 하며, **순정 소프트웨어의 안정성과 일체감을 유지하면서도 다양한 개선 사항, 최적화 및 추가 기능**을 제공합니다.
@@ -14,7 +14,7 @@ UN1CA 빌드 시스템을 사용하여 필요한 도구를 자동으로 빌드�
 
 프로젝트에 대한 모든 형태의 기여, 제안, 버그 보고 또는 기능 요청을 환영합니다!
 
-## ✨ 기능
+## 기능
 
 ### 주요 기능
 - 갤럭시 S24 One UI 8.5 펌웨어 기반
@@ -35,6 +35,7 @@ UN1CA 빌드 시스템을 사용하여 필요한 도구를 자동으로 빌드�
 - 헬스 어시스트
 
 ### 추가 기능
+- 갤럭시 S26 배경화면, 사운드 내장
 - 플래그십 UI 효과 (하이엔드 애니메이션, 라이브 블러, AOD) 지원
 - 플래그십 디스플레이 기능 (색상 최적화, 가변 주사율, 더 밝게) 지원
 - 플래그십 이미지 기능 (사진 리마스터, AI 지우개, 이미지 클리퍼) 지원
@@ -54,7 +55,7 @@ UN1CA 빌드 시스템을 사용하여 필요한 도구를 자동으로 빌드�
 
 _\* USB-C DP 미지원 기기에서는 HDMI를 통한 DeX 사용이 불가능합니다._
 
-## 📄 라이선스
+## 라이선스
 이 프로젝트는 [GNU 일반 공중 사용 허가서 v3.0](LICENSE) 라이선스를 따릅니다. 외부 종속성은 다음과 같은 라이선스 하에 배포됩니다:
 - [android-tools](https://github.com/nmeum/android-tools) - [Apache License 2.0](https://github.com/nmeum/android-tools/blob/master/LICENSE)
 - [apktool](https://github.com/iBotPeaches/Apktool) - [Apache License 2.0](https://github.com/iBotPeaches/Apktool/blob/master/LICENSE.md)
@@ -64,7 +65,7 @@ _\* USB-C DP 미지원 기기에서는 HDMI를 통한 DeX 사용이 불가능합
 
 ---
 
-## 👏 크레딧
+## 크레딧
 - **[Xenith](https://github.com/xenith729)** - 프로젝트 주도, 빌드 시스템 수정, S21 시리즈 지원, ROM 모드, 패치 제작
 - **[salvogiangri](https://github.com/salvogiangri)** - UN1CA 빌드 시스템, ROM 모드, 패치 제작
 
