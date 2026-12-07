@@ -5,23 +5,20 @@ Subject: [PATCH] Remove CUSTOM_BACKOFF value
 
 UN1CA: this patch is not complete! Please check unica/patches/product_feature/customize.sh for more info.
 ---
- .../server/wifi/SemWifiCoexManager.smali      | 656 +++++++++---------
- 1 file changed, 327 insertions(+), 329 deletions(-)
-
 diff --git a/smali/com/samsung/android/server/wifi/SemWifiCoexManager.smali b/smali/com/samsung/android/server/wifi/SemWifiCoexManager.smali
-index 8cc1e4d..2e208b7 100644
+index 5a66c08a..2e0e2c81 100644
 --- a/smali/com/samsung/android/server/wifi/SemWifiCoexManager.smali
 +++ b/smali/com/samsung/android/server/wifi/SemWifiCoexManager.smali
-@@ -23,7 +23,7 @@
+@@ -12,7 +12,7 @@
  
  .field public static final BAND_UNKNOWN:B = -0x1t
  
--.field private static final CUSTOM_BACKOFF_TYPE:Ljava/lang/String; = "CONFIG_CUSTOM_BACKOFF"
+-.field public static final CUSTOM_BACKOFF_TYPE:Ljava/lang/String; = "CONFIG_CUSTOM_BACKOFF"
 +.field private static final CUSTOM_BACKOFF_TYPE:Ljava/lang/String; = ""
  
- .field private static final DBG:Z
+ .field public static final DBG:Z
  
-@@ -432,137 +432,137 @@
+@@ -211,137 +211,137 @@
  
      iput-object v0, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mXR_CONTROLLER_CUSTOM_BACKOFF:Ljava/lang/String;
  
@@ -225,7 +222,7 @@ index 8cc1e4d..2e208b7 100644
  
      iput-object p1, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mContext:Landroid/content/Context;
  
-@@ -604,70 +604,68 @@
+@@ -383,70 +383,68 @@
  
      if-eqz p2, :cond_0
  
@@ -321,7 +318,7 @@ index 8cc1e4d..2e208b7 100644
  
      goto :goto_1
  
-@@ -676,15 +674,15 @@
+@@ -455,15 +453,15 @@
  
      invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
  
@@ -342,7 +339,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
-@@ -696,15 +694,15 @@
+@@ -475,15 +473,15 @@
  
      invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
  
@@ -363,7 +360,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
-@@ -712,7 +710,7 @@
+@@ -491,7 +489,7 @@
  
      iput-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mUWB_CUSTOM_BACKOFF:Ljava/lang/String;
  
@@ -372,7 +369,7 @@ index 8cc1e4d..2e208b7 100644
  
      sget-boolean p4, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->DBG:Z
  
-@@ -720,59 +718,59 @@
+@@ -499,59 +497,59 @@
  
      new-instance p4, Ljava/lang/StringBuilder;
  
@@ -450,7 +447,7 @@ index 8cc1e4d..2e208b7 100644
  
      goto :goto_2
  
-@@ -781,15 +779,15 @@
+@@ -560,15 +558,15 @@
  
      invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
  
@@ -471,7 +468,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
-@@ -801,15 +799,15 @@
+@@ -580,15 +578,15 @@
  
      invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
  
@@ -492,7 +489,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
-@@ -817,7 +815,7 @@
+@@ -596,7 +594,7 @@
  
      iput-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCAM_FRONT_CUSTOM_BACKOFF:Ljava/lang/String;
  
@@ -501,7 +498,7 @@ index 8cc1e4d..2e208b7 100644
  
      sget-boolean p4, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->DBG:Z
  
-@@ -825,59 +823,59 @@
+@@ -604,59 +602,59 @@
  
      new-instance p4, Ljava/lang/StringBuilder;
  
@@ -579,7 +576,7 @@ index 8cc1e4d..2e208b7 100644
  
      goto :goto_3
  
-@@ -886,15 +884,15 @@
+@@ -665,15 +663,15 @@
  
      invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
  
@@ -600,7 +597,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
-@@ -906,15 +904,15 @@
+@@ -685,15 +683,15 @@
  
      invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
  
@@ -621,7 +618,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
-@@ -922,7 +920,7 @@
+@@ -701,7 +699,7 @@
  
      iput-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCAM_BACK_CUSTOM_BACKOFF:Ljava/lang/String;
  
@@ -630,7 +627,7 @@ index 8cc1e4d..2e208b7 100644
  
      sget-boolean p4, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->DBG:Z
  
-@@ -930,59 +928,59 @@
+@@ -709,59 +707,59 @@
  
      new-instance p4, Ljava/lang/StringBuilder;
  
@@ -708,7 +705,7 @@ index 8cc1e4d..2e208b7 100644
  
      goto :goto_4
  
-@@ -991,15 +989,15 @@
+@@ -770,15 +768,15 @@
  
      invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
  
@@ -729,7 +726,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
-@@ -1011,15 +1009,15 @@
+@@ -790,15 +788,15 @@
  
      invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
  
@@ -750,7 +747,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
-@@ -1027,7 +1025,7 @@
+@@ -806,7 +804,7 @@
  
      iput-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mRCV_CUSTOM_BACKOFF:Ljava/lang/String;
  
@@ -759,7 +756,7 @@ index 8cc1e4d..2e208b7 100644
  
      sget-boolean p4, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->DBG:Z
  
-@@ -1035,59 +1033,59 @@
+@@ -814,59 +812,59 @@
  
      new-instance p4, Ljava/lang/StringBuilder;
  
@@ -837,7 +834,7 @@ index 8cc1e4d..2e208b7 100644
  
      goto :goto_5
  
-@@ -1096,15 +1094,15 @@
+@@ -875,15 +873,15 @@
  
      invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
  
@@ -858,7 +855,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
-@@ -1116,15 +1114,15 @@
+@@ -895,15 +893,15 @@
  
      invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
  
@@ -879,7 +876,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
-@@ -1132,7 +1130,7 @@
+@@ -911,7 +909,7 @@
  
      iput-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mXR_CONTROLLER_CUSTOM_BACKOFF:Ljava/lang/String;
  
@@ -888,7 +885,7 @@ index 8cc1e4d..2e208b7 100644
  
      sget-boolean p4, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->DBG:Z
  
-@@ -1140,30 +1138,30 @@
+@@ -919,30 +917,30 @@
  
      new-instance p4, Ljava/lang/StringBuilder;
  
@@ -927,7 +924,7 @@ index 8cc1e4d..2e208b7 100644
  
      move-result p4
  
-@@ -1171,9 +1169,9 @@
+@@ -950,9 +948,9 @@
  
      iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
  
@@ -939,19 +936,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
-@@ -1183,9 +1181,9 @@
- 
-     iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
- 
--    add-int/lit8 p2, p2, 0x2
-+    add-int/lit8 p3, p3, 0x2
- 
--    aget-object p4, p4, p2
-+    aget-object p4, p4, p3
- 
-     invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
- 
-@@ -1193,7 +1191,7 @@
+@@ -972,7 +970,7 @@
  
      iput p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->uwbCxEnd5gCh:I
  
@@ -960,7 +945,7 @@ index 8cc1e4d..2e208b7 100644
  
      sget-boolean p4, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->DBG:Z
  
-@@ -1201,36 +1199,36 @@
+@@ -980,36 +978,36 @@
  
      new-instance p4, Ljava/lang/StringBuilder;
  
@@ -1008,7 +993,7 @@ index 8cc1e4d..2e208b7 100644
  
      move-result p4
  
-@@ -1238,9 +1236,9 @@
+@@ -1017,9 +1015,9 @@
  
      iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
  
@@ -1020,19 +1005,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
-@@ -1250,9 +1248,9 @@
- 
-     iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
- 
--    add-int/lit8 p2, p2, 0x2
-+    add-int/lit8 p3, p3, 0x2
- 
--    aget-object p4, p4, p2
-+    aget-object p4, p4, p3
- 
-     invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
- 
-@@ -1260,7 +1258,7 @@
+@@ -1039,7 +1037,7 @@
  
      iput p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->uwbCxEnd6gCh:I
  
@@ -1041,7 +1014,7 @@ index 8cc1e4d..2e208b7 100644
  
      sget-boolean p4, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->DBG:Z
  
-@@ -1268,46 +1266,46 @@
+@@ -1047,46 +1045,46 @@
  
      new-instance p4, Ljava/lang/StringBuilder;
  
@@ -1101,7 +1074,7 @@ index 8cc1e4d..2e208b7 100644
  
      aget-object p4, p4, v5
  
-@@ -1315,24 +1313,24 @@
+@@ -1094,24 +1092,24 @@
  
      move-result p4
  
@@ -1133,7 +1106,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
-@@ -1342,9 +1340,9 @@
+@@ -1121,9 +1119,9 @@
  
      if-ne p4, v5, :cond_e
  
@@ -1145,7 +1118,7 @@ index 8cc1e4d..2e208b7 100644
  
      goto :goto_6
  
-@@ -1353,14 +1351,14 @@
+@@ -1132,14 +1130,14 @@
  
      if-ne p4, v5, :cond_10
  
@@ -1163,7 +1136,7 @@ index 8cc1e4d..2e208b7 100644
  
      :cond_10
      :goto_6
-@@ -1378,24 +1376,24 @@
+@@ -1157,24 +1155,24 @@
  
      invoke-virtual {p4, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
  
@@ -1193,7 +1166,7 @@ index 8cc1e4d..2e208b7 100644
  
      const-string v5, "UWB_5G_1Tx_CX"
  
-@@ -1409,9 +1407,9 @@
+@@ -1188,9 +1186,9 @@
  
      iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
  
@@ -1205,7 +1178,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
-@@ -1421,9 +1419,9 @@
+@@ -1200,9 +1198,9 @@
  
      iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
  
@@ -1217,7 +1190,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
-@@ -1433,9 +1431,9 @@
+@@ -1212,9 +1210,9 @@
  
      iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
  
@@ -1229,7 +1202,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
-@@ -1443,7 +1441,7 @@
+@@ -1222,7 +1220,7 @@
  
      iput p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->uwb1TxCx5gAntId:I
  
@@ -1238,7 +1211,7 @@ index 8cc1e4d..2e208b7 100644
  
      sget-boolean p4, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->DBG:Z
  
-@@ -1453,28 +1451,28 @@
+@@ -1232,28 +1230,28 @@
  
      invoke-direct {p4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
  
@@ -1274,7 +1247,7 @@ index 8cc1e4d..2e208b7 100644
  
      const-string v6, "UWB_6G_1Tx_CX"
  
-@@ -1486,9 +1484,9 @@
+@@ -1265,9 +1263,9 @@
  
      iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
  
@@ -1286,7 +1259,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
-@@ -1498,9 +1496,9 @@
+@@ -1277,9 +1275,9 @@
  
      iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
  
@@ -1298,7 +1271,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
-@@ -1510,9 +1508,9 @@
+@@ -1289,9 +1287,9 @@
  
      iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
  
@@ -1310,7 +1283,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
-@@ -1520,7 +1518,7 @@
+@@ -1299,7 +1297,7 @@
  
      iput p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->uwb1TxCx6gAntId:I
  
@@ -1319,7 +1292,7 @@ index 8cc1e4d..2e208b7 100644
  
      sget-boolean p4, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->DBG:Z
  
-@@ -1530,28 +1528,28 @@
+@@ -1309,28 +1307,28 @@
  
      invoke-direct {p4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
  
@@ -1355,7 +1328,7 @@ index 8cc1e4d..2e208b7 100644
  
      const-string v5, "UWB_CX_TYPE"
  
-@@ -1563,7 +1561,7 @@
+@@ -1342,7 +1340,7 @@
  
      iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
  
@@ -1364,7 +1337,7 @@ index 8cc1e4d..2e208b7 100644
  
      aget-object p4, p4, v5
  
-@@ -1571,13 +1569,13 @@
+@@ -1350,13 +1348,13 @@
  
      move-result p4
  
@@ -1381,7 +1354,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
-@@ -1585,16 +1583,16 @@
+@@ -1364,16 +1362,16 @@
  
      iput p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mUwbCxType6g:I
  
@@ -1401,7 +1374,7 @@ index 8cc1e4d..2e208b7 100644
  
      aget-object p4, p4, v5
  
-@@ -1606,9 +1604,9 @@
+@@ -1385,9 +1383,9 @@
  
      iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
  
@@ -1413,7 +1386,7 @@ index 8cc1e4d..2e208b7 100644
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
-@@ -1616,14 +1614,14 @@
+@@ -1395,14 +1393,14 @@
  
      iput p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mUwbCxType5g:I
  
@@ -1431,7 +1404,7 @@ index 8cc1e4d..2e208b7 100644
  
      :goto_7
      sget-boolean p4, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->DBG:Z
-@@ -1640,28 +1638,28 @@
+@@ -1419,28 +1417,28 @@
  
      invoke-virtual {p4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
  
@@ -1467,7 +1440,7 @@ index 8cc1e4d..2e208b7 100644
  
      new-instance p2, Landroid/content/IntentFilter;
  
-@@ -1696,11 +1694,11 @@
+@@ -1475,7 +1473,7 @@
  
      iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mBroadcastReceiver:Landroid/content/BroadcastReceiver;
  
@@ -1476,11 +1449,3 @@ index 8cc1e4d..2e208b7 100644
  
      new-instance p2, Lcom/samsung/android/server/wifi/SemWifiCoexManager$SoftApCallback;
  
--    invoke-direct {p2, p0, v0}, Lcom/samsung/android/server/wifi/SemWifiCoexManager$SoftApCallback;-><init>(Lcom/samsung/android/server/wifi/SemWifiCoexManager;I)V
-+    invoke-direct {p2, p0, v1}, Lcom/samsung/android/server/wifi/SemWifiCoexManager$SoftApCallback;-><init>(Lcom/samsung/android/server/wifi/SemWifiCoexManager;I)V
- 
-     iput-object p2, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mSoftApCallback:Lcom/samsung/android/server/wifi/SemWifiCoexManager$SoftApCallback;
- 
--- 
-2.51.0
-
