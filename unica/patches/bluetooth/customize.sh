@@ -242,9 +242,9 @@ fi
 # VaultKeeper 지원 비활성화
 # 패치 전: [tbnz w8, #0, #0xXXXXXX]
 # 패치 후: [b #0xXXXXXX]
-LOG "- apex_payload/lib64/libbluetooth_jni.so에 \"28f7773948050037\" 값을 \"28f777392a000014\" 값으로 패치 중..."
+LOG "- apex_payload/lib64/libbluetooth_jni.so에 \"8876743948050037\" 값을 \"887674392a000014\" 값으로 패치 중..."
 HEX_PATCH "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" \
-    "28f7773948050037" "28f777392a000014" > /dev/null
+    "8876743948050037" "887674392a000014" > /dev/null
 
 BUILD_APK_IN_APEX "$BT_APK_IN_APEX"
 BUILD_APK_IN_APEX "$TMP_DIR/unknown/apex_payload/javalib/framework-bluetooth.jar"
