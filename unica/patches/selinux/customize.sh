@@ -8,10 +8,24 @@
 # (예: "fabriccrypto"로 작성하고 "expanttypeattribute ... (fabriccrypto)"로 작성하지 마세요.)
 # 불필요한 타입을 추가하거나, 모든 기기에서 더 이상 필요하지 않은 경우가 아니라면 기존 항목을 제거하지 마세요.
 
-# One UI 8.0 추가
+# One UI 8.5 추가
 ENTRIES+="
 heatmap_default
 heatmap_default_exec
+sec_diag
+sec_diag_exec
+vendor_display_notch_prop
+vendor_hal_systemhelper_hwservice
+vendor_sys_qti_display
+vendor_systemhelper_app
+"
+
+DUPLICATES+="
+init.svc.vendor.wvkprov_server_hal
+"
+
+SERVICE_DUPLICATES+="
+vendor.samsung.frameworks.codecsolution.ISehCodecSolution/default
 "
 
 DUPLICATES+="
