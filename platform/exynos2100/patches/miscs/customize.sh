@@ -9,6 +9,12 @@ _FOR_EACH_EXYNOS_INIT()
     done
 }
 
+_SED_DELETE_IF_EXISTS()
+{
+    [ -f "$1" ] || return 0
+    sed -i "$2" "$1"
+}
+
 # 암호화
 LOG "- 암호화 비활성화 중..."
 LINE=$(sed -n "/^\/dev\/block\/by-name\/userdata/=" "$WORK_DIR/vendor/etc/fstab.exynos2100")
@@ -43,4 +49,4 @@ _FOR_EACH_EXYNOS_INIT "/setprop persist\.data\.df\.agg\.dl_size /d"
 _FOR_EACH_EXYNOS_INIT "/setprop ro\.crypto\.fuse_sdcard /d"
 LOG_STEP_OUT
 
-unset -f _FOR_EACH_EXYNOS_INIT
+unset -f _FOR_EACH_EXYNOS_INIT _SED_DELETE_IF_EXISTS
