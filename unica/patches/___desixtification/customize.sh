@@ -3,6 +3,7 @@ if [[ $TARGET_SINGLE_SYSTEM_IMAGE == "qssi" || $TARGET_SINGLE_SYSTEM_IMAGE == "e
 
     LOG_STEP_IN "- r11sxxx 블롭 추가 중..."
     ADD_TO_WORK_DIR "r11sxxx" "system" "system/lib" 0 0 644
+    DELETE_FROM_WORK_DIR "system" "system/lib/libnfc_sec_jni.so"
 
     BLOBS_LIST="
     system/apex/com.android.i18n.apex
