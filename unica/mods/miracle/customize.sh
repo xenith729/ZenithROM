@@ -21,7 +21,7 @@ SET_PROP "vendor" "ro.config.ringtone_2" "ACH_Atomic_Bell.ogg"
 SET_PROP "vendor" "ro.config.notification_sound_2" "ACH_Three_Star.ogg"
 
 ADD_TO_WORK_DIR "m2sksx" "system" \
-    "system/media/audio/ui/Media_preview_Over_the_horizon.m4a" 0 0 644 "u:object_r:system_file:s0"
+    "system/media/audio/ui/Media_preview_Over_the_horizon.ogg" 0 0 644 "u:object_r:system_file:s0"
 APPLY_PATCH "system" "system/priv-app/SecSoundPicker/SecSoundPicker.apk" \
     "$MODPATH/brandsound/SecSoundPicker.apk/0001-Enable-SUPPORT_SAMSUNG_BRAND_SOUND_ONEUI_7.patch"
 LOG_STEP_OUT
