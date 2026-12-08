@@ -34,3 +34,39 @@ if [ -f "$WORK_DIR/system/system/etc/init/hw/init.usb.rc" ]; then
         } >> "$WORK_DIR/system/system/etc/init/hw/init.usb.rc"
     fi
 fi
+
+# vold 실패 로그 활성화
+VOLD_RC="$WORK_DIR/system/system/etc/init/vold.rc"
+if [ -f "$VOLD_RC" ]; then
+    sed -i "/reboot_on_failure[[:space:]][[:space:]]*reboot,vold-failed/d" "$VOLD_RC"
+
+    if ! grep -q "stdio_to_kmsg" "$VOLD_RC"; then
+        sed -i "0,/^[[:space:]]*class core$/s//&\n    stdio_to_kmsg/" "$VOLD_RC"
+    fi
+
+    VOLD_DUMP="$WORK_DIR/system/system/bin/vold-dump.sh"
+    if [ ! -f "$VOLD_DUMP" ]; then
+        cat > "$VOLD_DUMP" << 'VOLD_EOF'
+#!/system/bin/sh
+COUNT=0
+[ -f /cache/vold-dump.count ] && COUNT=$(cat /cache/vold-dump.count)
+COUNT=$((COUNT + 1))
+echo "$COUNT" > /cache/vold-dump.count
+{
+    echo "===== vold stopped #$COUNT ====="
+    /system/bin/logcat -b all -d -v threadtime
+    echo "===== mounts ====="
+    /system/bin/mount
+    echo "===== dmesg ====="
+    /system/bin/dmesg
+} >> /cache/vold.log 2>&1
+VOLD_EOF
+        chmod 0755 "$VOLD_DUMP"
+    fi
+
+    if ! grep -q "init.svc.vold=stopped" "$VOLD_RC"; then
+        printf '\n%s\n%s\n' \
+            "on property:init.svc.vold=stopped" \
+            "    exec - root root -- /system/bin/sh /system/bin/vold-dump.sh" >> "$VOLD_RC"
+    fi
+fi
