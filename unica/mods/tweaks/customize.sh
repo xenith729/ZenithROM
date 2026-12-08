@@ -62,3 +62,36 @@ SET_PROP_IF_DIFF "system" "persist.device_config.runtime_native_boot.iorap_perfe
 SET_PROP_IF_DIFF "system" "persist.sys.fuse.passthrough.enable" "true"
 SET_PROP_IF_DIFF "system" "persist.sys.shutdown.mode" "hibernate"
 SET_PROP_IF_DIFF "system" "ro.config.hw_quickpoweron" "true"
+
+# 워터마크 제거
+IMG_GEN_APPS="
+system/app/SketchBook/SketchBook.apk
+system/priv-app/DressRoom/DressRoom.apk
+system/priv-app/PhotoEditor_AIFull/PhotoEditor_AIFull.apk
+system/priv-app/SpriteWallpaper/SpriteWallpaper.apk
+"
+
+for APP in $IMG_GEN_APPS
+do
+    DECODE_APK "system" "$APP"
+    
+    LOG "- $APP에서 워터마크 제거 중..."
+    
+    find "$APKTOOL_DIR/$APP" -name "strings.xml" -exec perl -CSD -0777 -pi -e \
+    's{(<string\b[^>]*name="[^"]*watermark_text[^"]*"[^>]*>)[^<]*(</string>)}{$1.chr(0xA0).$2}gse' {} +
+
+    find "$APKTOOL_DIR/$APP" -name "*watermark*.xml" \
+    -exec sh -c 'cat > "$1" << "EOF"
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="0.1px"
+    android:width="0.1px"
+    android:viewportWidth="0.1"
+    android:viewportHeight="0.1">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,0h1v1h-1z" />
+</vector>
+EOF' _ {} \;
+done
+
+unset IMG_GEN_APPS
