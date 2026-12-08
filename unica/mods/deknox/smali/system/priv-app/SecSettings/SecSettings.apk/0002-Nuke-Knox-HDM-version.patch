@@ -4,15 +4,15 @@ Date: Sat, 21 Jun 2025 20:37:20 +0200
 Subject: [PATCH] Nuke Knox HDM version
 
 Signed-off-by: Ocin4ever <85343782+Ocin4ever@users.noreply.github.com>
----
- .../samsung/android/knox/hdm/HdmManager.smali | 37 +------------------
- 1 file changed, 2 insertions(+), 35 deletions(-)
+
+.../com/samsung/android/knox/hdm/HdmManager.smali  | 38 ++--------------------
+ 1 file changed, 2 insertions(+), 36 deletions(-)
 
 diff --git a/smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali b/smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali
-index 4cbbc66e..704cecba 100644
+index 988ef14..56a49e5 100644
 --- a/smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali
 +++ b/smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali
-@@ -35,7 +35,7 @@
+@@ -35,48 +35,14 @@
  .end method
  
  .method public static getHdmVersion()Ljava/lang/String;
@@ -21,11 +21,11 @@ index 4cbbc66e..704cecba 100644
  
      sget-object v0, Lcom/samsung/android/knox/hdm/HdmManager;->TAG:Ljava/lang/String;
  
-@@ -43,40 +43,7 @@
+-    const-string v1, "getHdmVersion() on HdmManager.java"
  
      invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
--    const-string/jumbo v0, "ro.vendor.hdm.hdm_supported_subsystem"
+-    const-string v0, "ro.vendor.hdm.hdm_supported_subsystem"
 -
 -    const-string v1, "none"
 -
@@ -41,7 +41,7 @@ index 4cbbc66e..704cecba 100644
 -
 -    new-instance v2, Ljava/lang/StringBuilder;
 -
--    const-string v3, "2.0 - "
+-    const-string v3, "HDM_VERSION - "
 -
 -    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 -
@@ -58,11 +58,8 @@ index 4cbbc66e..704cecba 100644
 -    return-object v0
 -
 -    :cond_0
--    const-string v0, "2.0 - 95"
+-    const-string v0, "HDM_VERSION - HDM_POLICY_TYPE"
 +    const/4 v0, 0x0
  
      return-object v0
  .end method
--- 
-2.49.1
-

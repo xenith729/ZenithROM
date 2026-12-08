@@ -5,15 +5,15 @@ Subject: [PATCH] Nuke Knox DualDAR and HDM version
 
 Signed-off-by: ExtremeXT <75576145+ExtremeXT@users.noreply.github.com>
 ---
- .../android/knox/ddar/DualDARPolicy.smali     |  2 +-
- .../samsung/android/knox/hdm/HdmManager.smali | 37 +------------------
+ .../android/knox/ddar/DualDARPolicy.smali          |  2 +-
+ .../com/samsung/android/knox/hdm/HdmManager.smali  | 37 ++--------------------
  2 files changed, 3 insertions(+), 36 deletions(-)
 
 diff --git a/smali/com/samsung/android/knox/ddar/DualDARPolicy.smali b/smali/com/samsung/android/knox/ddar/DualDARPolicy.smali
-index c6c090e..1958ffe 100644
+index 4fe51e3..2e58ce5 100644
 --- a/smali/com/samsung/android/knox/ddar/DualDARPolicy.smali
 +++ b/smali/com/samsung/android/knox/ddar/DualDARPolicy.smali
-@@ -98,7 +98,7 @@
+@@ -90,7 +90,7 @@
  .method public static greylist getDualDARVersion()Ljava/lang/String;
      .locals 1
  
@@ -23,7 +23,7 @@ index c6c090e..1958ffe 100644
      return-object v0
  .end method
 diff --git a/smali/com/samsung/android/knox/hdm/HdmManager.smali b/smali/com/samsung/android/knox/hdm/HdmManager.smali
-index bf2634d..99490a1 100644
+index 0e2254b..285c431 100644
 --- a/smali/com/samsung/android/knox/hdm/HdmManager.smali
 +++ b/smali/com/samsung/android/knox/hdm/HdmManager.smali
 @@ -35,7 +35,7 @@
@@ -55,7 +55,7 @@ index bf2634d..99490a1 100644
 -
 -    new-instance v2, Ljava/lang/StringBuilder;
 -
--    const-string v3, "2.0 - "
+-    const-string v3, "HDM_VERSION - "
 -
 -    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 -
@@ -72,11 +72,8 @@ index bf2634d..99490a1 100644
 -    return-object v0
 -
 -    :cond_0
--    const-string v0, "2.0 - 95"
+-    const-string v0, "HDM_VERSION - HDM_POLICY_TYPE"
 +    const/4 v0, 0x0
  
      return-object v0
  .end method
--- 
-2.49.1
-

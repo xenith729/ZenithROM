@@ -4,15 +4,15 @@ Date: Sat, 21 Jun 2025 20:18:35 +0200
 Subject: [PATCH] Nuke KnoxGuardService
 
 Signed-off-by: ExtremeXT <75576145+ExtremeXT@users.noreply.github.com>
----
- smali/com/android/server/SystemServer.smali | 6 +-----
+
+smali/com/android/server/SystemServer.smali | 6 +-----
  1 file changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/smali/com/android/server/SystemServer.smali b/smali/com/android/server/SystemServer.smali
-index 32f3cb63..abc3482b 100644
+index 45327d6..f8482ec 100644
 --- a/smali/com/android/server/SystemServer.smali
 +++ b/smali/com/android/server/SystemServer.smali
-@@ -9867,11 +9867,7 @@
+@@ -10092,11 +10092,7 @@
  
      invoke-virtual {v2}, Landroid/util/TimingsTraceLog;->traceEnd()V
  
@@ -20,11 +20,8 @@ index 32f3cb63..abc3482b 100644
 -
 -    move-result v0
 -
--    if-nez v0, :cond_3b
-+    goto :cond_3b
+-    if-nez v0, :cond_3a
++    goto :cond_3a
  
      const-string/jumbo v0, "StartKnoxGuard"
  
--- 
-2.49.1
-
