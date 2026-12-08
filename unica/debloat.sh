@@ -211,21 +211,6 @@ SYSTEM_DEBLOAT+="
 system/etc/proca.db
 "
 
-# 삼성 녹스
-SYSTEM_DEBLOAT+="
-system/app/BBCAgent
-system/app/MDMApp
-system/app/Rampart
-system/app/UniversalMDMClient
-system/etc/permissions/privapp-permissions-com.samsung.android.knox.attestation.xml
-system/etc/permissions/privapp-permissions-com.skms.android.agent.xml
-system/etc/sysconfig/preinstalled-packages-com.samsung.android.bbc.bbcagent.xml
-system/etc/sysconfig/preinstalled-packages-com.samsung.android.mdm.xml
-system/priv-app/EnhancedAttestationAgent
-system/priv-app/SKMSAgent
-system/priv-app/knoxanalyticsagent
-"
-
 # 삼성 뉴스
 SYSTEM_DEBLOAT+="
 system/app/MinusOnePage
