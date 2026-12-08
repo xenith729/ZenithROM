@@ -1,4 +1,4 @@
-id=_desixtification
+id=desixtification
 name=32-bit 패치
 author=Tisenu100, ExtremeXT
 description=펌웨어에 32-bit HAL 지원을 추가합니다.
