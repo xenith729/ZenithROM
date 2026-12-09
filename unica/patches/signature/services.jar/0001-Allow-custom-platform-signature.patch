@@ -44,7 +44,7 @@ index 6d68b0a..bcd24dd 100644
      new-instance p1, Landroid/util/ArraySet;
  
      invoke-direct {p1}, Landroid/util/ArraySet;-><init>()V
-@@ -163,6 +177,34 @@
+@@ -163,6 +177,52 @@
      return-void
  .end method
  
@@ -76,48 +76,46 @@ index 6d68b0a..bcd24dd 100644
 +    return-object v1
 +.end method
 +
++.method public final applyCustomPlatformSignatures(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;Landroid/content/pm/SigningDetails;)V
++    .locals 3
++
++    invoke-virtual {p2}, Landroid/content/pm/SigningDetails;->getSignatures()[Landroid/content/pm/Signature;
++
++    move-result-object v0
++
++    iget-object v1, p0, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
++
++    iget-object v1, v1, Lcom/android/server/pm/PackageManagerService;->mPlatformPackage:Lcom/android/server/pm/pkg/AndroidPackage;
++
++    iget-object v2, p0, Lcom/android/server/pm/InstallPackageHelper;->mCustomPlatformSignatures:[Landroid/content/pm/Signature;
++
++    invoke-static {p1, v1, v2, v0}, Lcom/android/server/pm/ScanPackageUtils;->setCustomSignatures(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;Lcom/android/server/pm/pkg/AndroidPackage;[Landroid/content/pm/Signature;[Landroid/content/pm/Signature;)V
++
++    return-void
++.end method
++
  .method public static hasLauncherEntry(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;)Z
      .locals 6
  
-@@ -15917,6 +15959,18 @@
+@@ -15917,6 +15977,8 @@
      :goto_18
      invoke-interface {v3, v4}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->setSigningDetails(Landroid/content/pm/SigningDetails;)Lcom/android/internal/pm/parsing/pkg/ParsedPackage;
  
-+    invoke-virtual {v4}, Landroid/content/pm/SigningDetails;->getSignatures()[Landroid/content/pm/Signature;
-+
-+    move-result-object v5
-+
-+    iget-object v0, v1, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
-+
-+    iget-object v4, v0, Lcom/android/server/pm/PackageManagerService;->mPlatformPackage:Lcom/android/server/pm/pkg/AndroidPackage;
-+
-+    iget-object v0, v1, Lcom/android/server/pm/InstallPackageHelper;->mCustomPlatformSignatures:[Landroid/content/pm/Signature;
-+
-+    invoke-static {v3, v4, v0, v5}, Lcom/android/server/pm/ScanPackageUtils;->setCustomSignatures(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;Lcom/android/server/pm/pkg/AndroidPackage;[Landroid/content/pm/Signature;[Landroid/content/pm/Signature;)V
++    invoke-virtual {v1, v3, v4}, Lcom/android/server/pm/InstallPackageHelper;->applyCustomPlatformSignatures(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;Landroid/content/pm/SigningDetails;)V
 +
      goto :goto_19
  
      :cond_25
-@@ -15942,6 +15996,18 @@
+@@ -15942,6 +16004,8 @@
  
      invoke-interface {v3, v0}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->setSigningDetails(Landroid/content/pm/SigningDetails;)Lcom/android/internal/pm/parsing/pkg/ParsedPackage;
  
-+    invoke-virtual {v0}, Landroid/content/pm/SigningDetails;->getSignatures()[Landroid/content/pm/Signature;
-+
-+    move-result-object v5
-+
-+    iget-object v0, v1, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
-+
-+    iget-object v4, v0, Lcom/android/server/pm/PackageManagerService;->mPlatformPackage:Lcom/android/server/pm/pkg/AndroidPackage;
-+
-+    iget-object v0, v1, Lcom/android/server/pm/InstallPackageHelper;->mCustomPlatformSignatures:[Landroid/content/pm/Signature;
-+
-+    invoke-static {v3, v4, v0, v5}, Lcom/android/server/pm/ScanPackageUtils;->setCustomSignatures(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;Lcom/android/server/pm/pkg/AndroidPackage;[Landroid/content/pm/Signature;[Landroid/content/pm/Signature;)V
++    invoke-virtual {v1, v3, v0}, Lcom/android/server/pm/InstallPackageHelper;->applyCustomPlatformSignatures(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;Landroid/content/pm/SigningDetails;)V
 +
      :goto_19
      const-string/jumbo v0, "PackageManager"
  
-@@ -22501,7 +22567,9 @@
+@@ -22501,7 +22565,9 @@
  
      const/4 v9, 0x1
  
@@ -128,7 +126,7 @@ index 6d68b0a..bcd24dd 100644
  
      iget-object v2, v15, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
  
-@@ -23995,7 +24063,9 @@
+@@ -23995,7 +24061,9 @@
  
      iget-object v2, v2, Lcom/android/server/pm/PackageManagerService;->mPlatformPackage:Lcom/android/server/pm/pkg/AndroidPackage;
  
