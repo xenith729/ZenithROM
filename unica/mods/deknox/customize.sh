@@ -1,5 +1,13 @@
 SET_PROP_IF_DIFF "vendor" "ro.security.fips.ux" "Disabled"
 
+# Knox 블롭 추가
+ADD_TO_WORK_DIR "a26xxx" "system" "system/bin/installd" 0 2000 755 "u:object_r:installd_exec:s0"
+ADD_TO_WORK_DIR "a26xxx" "system" "system/bin/vdc" 0 2000 755 "u:object_r:vdc_exec:s0"
+ADD_TO_WORK_DIR "a26xxx" "system" "system/bin/vold" 0 2000 755 "u:object_r:vold_exec:s0"
+ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libepm.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libmdf.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "gts10fewifixx" "system" "system/lib64/libandroid_servers.so" 0 0 644 "u:object_r:system_lib_file:s0"
+
 # KnoxGuard 제거
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxGuard"
 DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.kgclient.xml"
