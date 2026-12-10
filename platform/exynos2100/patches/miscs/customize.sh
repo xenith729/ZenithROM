@@ -41,7 +41,7 @@ EVAL "sed -i \"/PRODUCT_SYSTEM_DEFAULT_PROPERTIES/a ############################
 
 # Vulkan
 LOG_STEP_IN "- Vulkan 비활성화 중..."
-SET_PROP "system" "debug.hwui.renderer" "skiavk"
+SET_PROP "system" "debug.hwui.renderer" "skiagl"
 LOG_STEP_OUT
 
 # reboot_on_failure 비활성화
