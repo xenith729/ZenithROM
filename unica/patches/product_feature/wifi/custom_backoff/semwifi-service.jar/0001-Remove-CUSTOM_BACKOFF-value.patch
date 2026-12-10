@@ -4,9 +4,13 @@ Date: Mon, 13 Oct 2025 22:01:18 +0200
 Subject: [PATCH] Remove CUSTOM_BACKOFF value
 
 UN1CA: this patch is not complete! Please check unica/patches/product_feature/customize.sh for more info.
+ZenithROM: rebased on SM-S926N (One UI 8 / Android 16) semwifi-service.jar. The loop index moves from
+p2 to p3 and p2 becomes the separator string, so the whole method is consistent. The UWB_5G_CX and
+UWB_6G_CX blocks keep "add-int/lit8 p2, p2, 0x2" / "aget-object p4, p4, p2" in this firmware; those
+lines are converted too, otherwise the verifier rejects the class.
 ---
 diff --git a/smali/com/samsung/android/server/wifi/SemWifiCoexManager.smali b/smali/com/samsung/android/server/wifi/SemWifiCoexManager.smali
-index 5a66c08a..2e0e2c81 100644
+index 5a66c08..d206067 100644
 --- a/smali/com/samsung/android/server/wifi/SemWifiCoexManager.smali
 +++ b/smali/com/samsung/android/server/wifi/SemWifiCoexManager.smali
 @@ -12,7 +12,7 @@
@@ -252,10 +256,10 @@ index 5a66c08a..2e0e2c81 100644
 +    move-result-object p3
  
 -    move-result-object p2
--
--    iput-object p2, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
 +    iput-object p3, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
  
+-    iput-object p2, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
+-
 -    move p2, v0
 +    move p3, v1
  
@@ -936,6 +940,18 @@ index 5a66c08a..2e0e2c81 100644
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
+@@ -962,9 +960,9 @@
+ 
+     iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
+ 
+-    add-int/lit8 p2, p2, 0x2
++    add-int/lit8 p3, p3, 0x2
+ 
+-    aget-object p4, p4, p2
++    aget-object p4, p4, p3
+ 
+     invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+ 
 @@ -972,7 +970,7 @@
  
      iput p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->uwbCxEnd5gCh:I
@@ -1002,6 +1018,18 @@ index 5a66c08a..2e0e2c81 100644
  
 -    aget-object p4, p4, v4
 +    aget-object p4, p4, v0
+ 
+     invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+ 
+@@ -1029,9 +1027,9 @@
+ 
+     iget-object p4, p0, Lcom/samsung/android/server/wifi/SemWifiCoexManager;->mCustomBackoffArray:[Ljava/lang/String;
+ 
+-    add-int/lit8 p2, p2, 0x2
++    add-int/lit8 p3, p3, 0x2
+ 
+-    aget-object p4, p4, p2
++    aget-object p4, p4, p3
  
      invoke-static {p4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
