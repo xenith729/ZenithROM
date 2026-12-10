@@ -115,6 +115,9 @@ if $SOURCE_AUDIO_SUPPORT_VIRTUAL_VIBRATION_SOUND; then
     if ! $TARGET_AUDIO_SUPPORT_VIRTUAL_VIBRATION_SOUND; then
         APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
             "$MODPATH/audio/virtual_vib/SecSettings.apk/0001-Disable-Virtual-Vibration-support.patch"
+        SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+            "smali_classes5/com/samsung/android/settings/asbase/vibration/VirtualVibrationSoundPreferenceController.smali" \
+            "return" "getAvailabilityStatus()I" "3" || return 1
         APPLY_PATCH "system" "system/priv-app/SecSoundPicker/SecSoundPicker.apk" \
             "$MODPATH/audio/virtual_vib/SecSoundPicker.apk/0001-Disable-Virtual-Vibration-support.patch"
     fi
