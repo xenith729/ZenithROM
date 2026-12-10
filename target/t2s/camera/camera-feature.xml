@@ -238,7 +238,6 @@
     <local name="SUPPORT_CAMERA_ASSISTANT_AUTO_LENS_SWITCHING" value="true"/>
     
     <!-- Extra features by Xenith -->
-    <local name="SUPPORT_PORTRAIT_SEAMLESS_ZOOM" value="true"/>
     <local name="SUPPORT_BOKEH_FOCUSED_REGION" value="true"/>  
     <local name="SUPPORT_VIDEO_BOKEH_EFFECT" value="true"/>
     <local name="SUPPORT_LIVE_BEAUTY_IN_AUTO_MODE" value="true"/>	
