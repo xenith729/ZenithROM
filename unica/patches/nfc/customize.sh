@@ -172,5 +172,76 @@ elif [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libnfc_sec_jni.so" 
     fi
 fi
 
-unset TARGET_FIRMWARE_PATH
-unset -f _LOG
+# SEC_PRODUCT_FEATURE_NFC_CONFIG_ANTENNA_POSITION
+NFC_SETTINGS_APK="system/priv-app/SecSettings/SecSettings.apk"
+NFC_TARGET_ANTPOS="$(GET_PROP "vendor" "ro.vendor.nfc.info.antpos")"
+
+_NFC_GET_COMPILED_ANTPOS()
+{
+    local SMALI_FILE="$1"
+    local METHOD="$2"
+
+    awk -v FN="$METHOD" '
+        /^\.method/ && index($0, FN) {
+            inside = 1
+            candidate = ""
+        }
+        inside && /^[[:space:]]*const-string(\/jumbo)?[[:space:]].*"[0-9]+"/ {
+            if (match($0, /"[0-9]+"/))
+                candidate = substr($0, RSTART + 1, RLENGTH - 2)
+        }
+        inside && /"ro\.vendor\.nfc\.info\.antpos"/ {
+            print candidate
+            exit
+        }
+        inside && /^\.end method/ { inside = 0 }
+    ' "$SMALI_FILE"
+}
+
+_NFC_ALIGN_ANTPOS()
+{
+    local SMALI_FILE="$1"
+    local SMALI_RELATIVE="$2"
+    local METHOD="$3"
+    local COMPILED_ANTPOS
+
+    COMPILED_ANTPOS="$(_NFC_GET_COMPILED_ANTPOS "$SMALI_FILE" "$METHOD")"
+
+    if [ -z "$COMPILED_ANTPOS" ]; then
+        LOGW "\"$SMALI_RELATIVE\" 에서 컴파일된 NFC 안테나 위치를 찾지 못했습니다"
+        return 0
+    elif [ "$COMPILED_ANTPOS" = "$NFC_TARGET_ANTPOS" ]; then
+        LOG "- \"$SMALI_RELATIVE\" 의 NFC 안테나 위치가 이미 일치합니다"
+        return 0
+    fi
+
+    SMALI_PATCH "system" "$NFC_SETTINGS_APK" "$SMALI_RELATIVE" \
+        "replace" "$METHOD" "$COMPILED_ANTPOS" "$NFC_TARGET_ANTPOS"
+}
+
+LOG_STEP_IN "- NFC 안테나 위치를 $NFC_TARGET_ANTPOS 값으로 맞추는 중..."
+
+DECODE_APK "system" "$NFC_SETTINGS_APK" || return 1
+NFC_APKTOOL_PATH="$APKTOOL_DIR/system/${NFC_SETTINGS_APK//system\//}"
+
+NFC_GUIDE_SMALI="$(find "$NFC_APKTOOL_PATH" -type f \
+    -path '*/com/samsung/android/settings/nfc/NfcAntennaGuideDialog.smali' -print -quit)"
+NFC_SETTINGS_SMALI="$(find "$NFC_APKTOOL_PATH" -type f \
+    -path '*/com/samsung/android/settings/nfc/NfcSettings.smali' -print -quit)"
+
+if [ ! -f "$NFC_GUIDE_SMALI" ] || [ ! -f "$NFC_SETTINGS_SMALI" ]; then
+    LOGW "SecSettings 에 NFC 안테나 가이드 클래스가 없습니다. 건너뜁니다"
+else
+    NFC_GUIDE_SMALI="${NFC_GUIDE_SMALI#"$NFC_APKTOOL_PATH/"}"
+    NFC_SETTINGS_SMALI="${NFC_SETTINGS_SMALI#"$NFC_APKTOOL_PATH/"}"
+
+    _NFC_ALIGN_ANTPOS "$NFC_APKTOOL_PATH/$NFC_GUIDE_SMALI" "$NFC_GUIDE_SMALI" \
+        "onCreate(Landroid/os/Bundle;)V" || return 1
+    _NFC_ALIGN_ANTPOS "$NFC_APKTOOL_PATH/$NFC_SETTINGS_SMALI" "$NFC_SETTINGS_SMALI" \
+        "populateViewForOrientation(Lcom/android/settingslib/widget/LayoutPreference;)V" || return 1
+fi
+
+LOG_STEP_OUT
+
+unset TARGET_FIRMWARE_PATH NFC_APKTOOL_PATH NFC_GUIDE_SMALI NFC_SETTINGS_SMALI NFC_SETTINGS_APK NFC_TARGET_ANTPOS
+unset -f _LOG _NFC_GET_COMPILED_ANTPOS _NFC_ALIGN_ANTPOS
