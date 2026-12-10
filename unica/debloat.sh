@@ -146,7 +146,7 @@ system/priv-app/SVCAgent
 
 # TalkBack
 SYSTEM_DEBLOAT+="
-system/app/TalkBackSE
+system/priv-app/TalkBackSE
 "
 
 # Wi-Fi 가이드
@@ -218,6 +218,7 @@ system/app/MinusOnePage
 
 # 삼성 데이터 분석
 SYSTEM_DEBLOAT+="
+system/app/DsmsAPK
 system/etc/permissions/privapp-permissions-com.samsung.android.dqagent.xml
 system/etc/permissions/privapp-permissions-com.sec.android.diagmonagent.xml
 system/etc/permissions/privapp-permissions-com.sec.android.soagent.xml
@@ -278,7 +279,7 @@ system/priv-app/FotaAgent
 
 # 시스템 추적
 SYSTEM_DEBLOAT+="
-system/priv-app/Traceur
+system/app/Traceur
 "
 
 # 심카드 및 eSIM (eSIM)
@@ -364,6 +365,7 @@ system/etc/sysconfig/sktonestore.xml
 system/etc/sysconfig/smartpush.xml
 system/etc/sysconfig/tphoneonepackage.xml
 system/priv-app/CIDManager
+system/priv-app/HPSClient
 system/priv-app/KT114Provider2
 system/priv-app/KTHiddenMenu
 system/priv-app/KTOneStore
@@ -377,6 +379,8 @@ system/priv-app/OneStoreService
 system/priv-app/SKTHiddenMenu
 system/priv-app/SKTOneStore
 system/priv-app/SmartPush_64
+system/priv-app/SwiftkeyIme
+system/priv-app/SwiftkeySetting
 system/priv-app/TPhoneOnePackage
 system/priv-app/TService
 system/priv-app/UsimRegistrationKOR
