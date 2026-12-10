@@ -203,18 +203,18 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
     fi
 fi
 
-# IMAGE_CODEC_SAMSUNG 지원 확인 (pre-API 35)
+# IMAGE_CODEC_SAMSUNG 지원 확인 (pre-API 36)
 VENDOR_LIB_INFO="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")"
 
-if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
+if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
     if [[ "$VENDOR_LIB_INFO" == *"image_codec.samsung.v1"* ]]; then
         SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
             "${VENDOR_LIB_INFO//image_codec.samsung.v1/image_codec.samsung.v2}"
         PATCHED=true
     elif [ -n "$VENDOR_LIB_INFO" ] && [[ "$VENDOR_LIB_INFO" != *"image_codec.samsung"* ]]; then
-        PATCHED=true
         SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
             "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO"),image_codec.samsung.v2"
+        PATCHED=true
     fi
 fi
 
