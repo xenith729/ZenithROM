@@ -26,8 +26,8 @@ APPLY_PATCH "system" "system/priv-app/SecSoundPicker/SecSoundPicker.apk" \
     "$MODPATH/brandsound/SecSoundPicker.apk/0001-Enable-SUPPORT_SAMSUNG_BRAND_SOUND_ONEUI_7.patch"
 LOG_STEP_OUT
 
-# AI 버전을 20253으로 설정 (최신)
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_AI_VERSION" "20263"
+# AI 버전을 20261으로 설정 (최신)
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_AI_VERSION" "20261"
 
 # Media Context Analyzer
 LOG_STEP_IN "- Media Context Analyzer 기능 수정 중..."
@@ -39,13 +39,6 @@ LOG_STEP_OUT
 LOG "- 최신 게임 부스터 앱 다운로드 중..."
 DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.game.gametools")" \
     "$WORK_DIR/system/system/priv-app/GameTools_Dream/GameTools_Dream.apk"
-
-# 디바이스 케어 - 성능 모드
-LOG_STEP_IN "- 디바이스 케어 기능에서 사용 유형별 성능 선택 지원 활성화 중..."
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SYSTEM_SUPPORT_ENHANCED_CPU_RESPONSIVENESS" --delete
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SYSTEM_SUPPORT_ENHANCED_PROCESSING" --delete
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SYSTEM_SUPPORT_LOW_HEAT_MODE" "TRUE"
-LOG_STEP_OUT
 
 # Log 촬영
 if grep -q "SUPPORT_LOG_VIDEO" "$WORK_DIR/system/system/cameradata/camera-feature.xml" 2> /dev/null; then
