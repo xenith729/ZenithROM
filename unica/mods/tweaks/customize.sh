@@ -47,6 +47,7 @@ fi
 # ROM 프롭 지정
 VALUE="$(GET_PROP "$WORK_DIR/system/system/build.prop" "ro.build.display.id")"
 SET_PROP "system" "ro.build.display.id" "ZenithROM $ROM_VERSION for $TARGET_CODENAME ($VALUE)"
+SET_PROP "product" "ro.build.display.id" "ZenithROM $ROM_VERSION for $TARGET_CODENAME ($VALUE)"
 SET_PROP "system" "ro.zenith.version" "$ROM_VERSION"
 EVAL "echo \"ro.zenith.version u:object_r:build_prop:s0 exact string\" >> \"$WORK_DIR/system/system/etc/selinux/plat_property_contexts\""
 SET_PROP "system" "ro.zenith.device" "$TARGET_CODENAME"
