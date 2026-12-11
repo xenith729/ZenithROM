@@ -1,6 +1,4 @@
-FRAMEWORK_DIR="$APKTOOL_DIR/system/framework/framework.jar"
-
-if [ -d "$FRAMEWORK_DIR/smali_classes3" ]; then
+if [ -d "$APKTOOL_DIR/system/framework/framework.jar/smali_classes3" ]; then
     for FILE in \
         'android/media/AudioManager.smali' \
         'android/media/IAudioService$Stub.smali' \
@@ -9,8 +7,8 @@ if [ -d "$FRAMEWORK_DIR/smali_classes3" ]; then
         'android/os/Parcel.smali' \
         'android/os/MessageQueue.smali'
     do
-        SRC_FILE="$FRAMEWORK_DIR/smali_classes3/$FILE"
-        DEST_FILE="$FRAMEWORK_DIR/smali_classes7/$FILE"
+        SRC_FILE="$APKTOOL_DIR/system/framework/framework.jar/smali_classes3/$FILE"
+        DEST_FILE="$APKTOOL_DIR/system/framework/framework.jar/smali_classes7/$FILE"
 
         [ -f "$SRC_FILE" ] || continue
 

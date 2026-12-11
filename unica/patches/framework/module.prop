@@ -1,4 +1,4 @@
 id=framework
-name=framework dex 패치 
+name=framework 클래스 패치
 author=Xenith
-description=framework.jar의 method 참조 한계를 회피하기 위해 참조가 많은 클래스를 이동합니다.
+description=framework.jar의 참조가 많은 클래스를 이동합니다.
