@@ -1,5 +1,21 @@
 # 설정에서 배터리 상세 정보 표시
+LOG_STEP_IN "- SecSettings.apk에서 BSOH 활성화 중..."
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_BATTERY_SUPPORT_BSOH_SETTINGS" "TRUE"
+
+DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
+
+FTP="
+system/priv-app/SecSettings/SecSettings.apk/smali_classes5/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryRegulatoryPreferenceController.smali
+system/priv-app/SecSettings/SecSettings.apk/smali_classes5/com/samsung/android/settings/deviceinfo/batteryinfo/SecBatteryFirstUseDatePreferenceController.smali
+system/priv-app/SecSettings/SecSettings.apk/smali_classes5/com/samsung/android/settings/deviceinfo/batteryinfo/SecBatteryInfoFragment.smali
+"
+MODEL="$(GET_PROP "system" "ro.product.system.model")"
+
+for f in $FTP; do
+    sed -i "s/SM-A236B/$MODEL/g" "$APKTOOL_DIR/$f"
+done
+
+LOG_STEP_OUT
 
 # 디바이스 순정 모델 번호 표시
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
