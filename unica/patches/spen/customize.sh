@@ -33,6 +33,8 @@ else
         DELETE_FROM_WORK_DIR "system" "system/priv-app/AirCommand/AirCommand.apk"
         DELETE_FROM_WORK_DIR "system" "system/priv-app/AirReadingGlass/AirReadingGlass.apk"
         DELETE_FROM_WORK_DIR "system" "system/priv-app/SmartEye/SmartEye.apk"
+    else
+        LOG "\033[0;33m! 아무 작업도 하지 않음\033[0m"
     fi
 fi
 
