@@ -116,6 +116,33 @@ fi
 # SEC_PRODUCT_FEATURE_COMMON_CONFIG_DYN_RESOLUTION_CONTROL
 if ! $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
     SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_DYN_RESOLUTION_CONTROL" --delete
+        
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/battery_error.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/battery_low.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/battery_protection.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/battery_temperature_error.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/battery_temperature_limit.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/battery_water_usb.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/incomplete_connect.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/lcd_density.txt" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_0_100.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_1_100.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_2_100.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_level_0_1.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_level_0_2.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_level_0_3.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_level_0_4.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_level_1_1.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_level_1_2.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_level_1_3.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_level_1_4.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_level_2_1.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_level_2_2.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_level_2_3.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/new_vi_level_2_4.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/slow_charging_usb.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/temperature_limit_usb.spi" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "e1sksx" "system" "system/media/water_protection_usb.spi" 0 0 644 "u:object_r:system_file:s0"
 
     SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
         "smali_classes5/com/samsung/android/settings/display/controller/ScreenResolutionPreferenceController.smali" "return" \
