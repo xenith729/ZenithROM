@@ -264,8 +264,6 @@
     <local name="SUPPORT_DOCUMENT_SCAN_NEW_CONCEPT" value="true"/>	
     <local name="SUPPORT_CLOSE_UP_SUGGESTION" value="true"/>
     <local name="SUPPORT_QUICK_SHUTTER" value="true"/>
-    <local name="SINGLE_TAKE_USING_SINGLE_LENS_ONLY" value="true"/>
-    <local name="SUPPORT_SINGLE_TAKE_FILTERED_VIDEOS" value="true"/>
     <local name="SUPPORT_POST_PICTURE_PROCESSING" value="true"/>	
     <local name="SUPPORT_DEFAULT_HEVC" value="true"/>
     <local name="SUPPORT_VIDEO_HIGH_BITRATE" value="true"/>
