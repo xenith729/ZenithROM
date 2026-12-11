@@ -29,8 +29,9 @@ UN1CA 빌드 시스템을 사용하여 필요한 도구를 자동으로 빌드�
 - 텍스트 변환 어시스트
 - 브라우징 어시스트
 - 포토 어시스트
-- 그리기 어시스트
+- 크리에이티브 스튜디오
 - 오디오 지우개
+- 날씨 배경화면
 - Now brief
 - 헬스 어시스트
 
@@ -48,6 +49,7 @@ UN1CA 빌드 시스템을 사용하여 필요한 도구를 자동으로 빌드�
 - 모든 앱에서 듀얼 메신저 지원
 - 커스텀 FlipFont 폰트 지원
 - 야외 모드 지원
+- "AI로 생성된 이미지" 워터마크 제거
 - 4자리 PIN 자동 잠금 해제
 - [BluetoothLibraryPatcher](https://github.com/3arthur6/BluetoothLibraryPatcher) 통합
 - [KnoxPatch](https://github.com/salvogiangri/KnoxPatch) 통합
