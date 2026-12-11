@@ -314,17 +314,6 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
     fi
 fi
 
-# IQtiComposer 지원 확인 (pre-API 36)
-# - "ro.product.first_api_level" < 34 확인 비활성화
-if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
-    if [[ "$TARGET_OS_SINGLE_SYSTEM_IMAGE" == "qssi" ]] && \
-            ! grep -q -r "IQtiComposer" "$WORK_DIR/vendor/etc/vintf"; then
-        PATCHED=true
-        # [b.lt #0x729be8] -> [nop]
-        HEX_PATCH "$WORK_DIR/system/system/bin/surfaceflinger" "9f8a00712b03005400068052" "9f8a00711f2003d500068052"
-    fi
-fi
-
 # schedtune cgroup 컨트롤러 지원 (pre-API 36)
 # - Android 16에서는 4.19 커널 지원이 더 이상 사용되지 않으므로 TARGET_PLATFORM_SDK_VERSION이 36 미만인지 확인
 if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then

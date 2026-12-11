@@ -184,7 +184,7 @@ fi
 #
 #   TARGET_OS_SINGLE_SYSTEM_IMAGE
 #     타겟 기기 SSI를 포함하는 문자열이며, `ro.build.product` 속성과 일치해야 합니다.
-#     현재 "qssi"와 "essi"만 지원됩니다.
+#     현재 "essi"만 지원됩니다.
 #
 #   TARGET_OS_FILE_SYSTEM_TYPE
 #     타겟 기기 펌웨어 파일 시스템을 포함하는 문자열입니다.
