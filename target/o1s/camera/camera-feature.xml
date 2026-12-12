@@ -15,7 +15,7 @@
     <local name="SHOOTING_MODE_HYPER_LAPSE" back="HYPER_LAPSE" front="HYPER_LAPSE" enable="true" more="true" order="8" preview-size="1920x1080" capture-size="1920x1080"/>
     <local name="SHOOTING_MODE_LIVE_FOCUS_VIDEO" back="LIVE_FOCUS_VIDEO" front="LIVE_FOCUS_VIDEO" enable="true" more="true" order="9" preview-size="1920x1080" capture-size="1920x1080"/>
     <local name="SHOOTING_MODE_MULTI_RECORDING" back="MULTI_RECORDING" front="MULTI_RECORDING" enable="true" more="true" order="10" preview-size="1920x1080" capture-size="1920x1080"/>
-    <local name="SHOOTING_MODE_SINGLE_TAKE" back="SINGLE_TAKE" front="SINGLE_TAKE" enable="true" more="true" order="11" preview-size="1440x1080"/>
+    <local name="SHOOTING_MODE_SINGLE_TAKE_VIDEO" back="SINGLE_TAKE_VIDEO" front="SINGLE_TAKE_VIDEO" enable="true" more="true" order="11" preview-size="1440x1080"/>
     <local name="SHOOTING_MODE_QR" back="QR" enable="true" more="false" order="100" preview-size="2400x1080"/>
 
     <!-- Capture resolution - BACK -->
@@ -247,6 +247,7 @@
     <local name="SUPPORT_DOCUMENT_SCAN_NEW_CONCEPT" value="true"/>	
     <local name="SUPPORT_CLOSE_UP_SUGGESTION" value="true"/>
     <local name="SUPPORT_QUICK_SHUTTER" value="true"/>
+    <local name="SUPPORT_SINGLE_TAKE_FILTERED_VIDEOS" value="true"/>
     <local name="SUPPORT_POST_PICTURE_PROCESSING" value="true"/>	
     <local name="SUPPORT_DEFAULT_HEVC" value="true"/>
     <local name="SUPPORT_VIDEO_HIGH_BITRATE" value="true"/>
@@ -255,6 +256,7 @@
     <local name="SUPPORT_EFFECT_VIDEO_SNAPSHOT" value="true"/>
     <local name="SUPPORT_VIDEO_MODE_ZOOM_ROCKER" value="true"/>
     <local name="SUPPORT_LOG_VIDEO" value="true"/>
+    <local name="SUPPORT_PREVIEW_LUT" value="true"/>
     <local name="SUPPORT_STEREO_CAPTURE" value="true"/>
     <local name="SUPPORT_STEREO_CAPTURE_UHD_30" value="true"/>
     <local name="SUPPORT_ADVANCED_ZERO_SHUTTER_LAG" value="true"/>
