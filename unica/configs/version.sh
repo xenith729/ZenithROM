@@ -3,7 +3,7 @@
 
 # 아래에 있는 변수만 수정되어야 합니다.
 VERSION_MAJOR=2
-VERSION_MINOR=0
+VERSION_MINOR=1
 VERSION_PATCH=0
 
 # 아래의 변수는 자동으로 생성됩니다.
