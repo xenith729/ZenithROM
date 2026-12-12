@@ -34,18 +34,6 @@ if [[ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FMRADIO_CONFIG_CHIP_V
         'false'
 fi
 
-# Perfetto 추적 비활성화
-if [ -f "$WORK_DIR/system/system/etc/init/perfetto.rc" ]; then
-    sed -i \
-        -e 's/^\([[:space:]]*\)setprop persist\.traced\.enable 1$/\1# setprop persist.traced.enable 1/g' \
-        -e 's/^\([[:space:]]*\)start traced$/\1# start traced/g' \
-        -e 's/^\([[:space:]]*\)start traced_relay$/\1# start traced_relay/g' \
-        -e 's/^\([[:space:]]*\)start traced_probes$/\1# start traced_probes/g' \
-        -e 's/^\([[:space:]]*\)wait_for_prop sys\.trace\.traced_started 1$/\1# wait_for_prop sys.trace.traced_started 1/g' \
-        "$WORK_DIR/system/system/etc/init/perfetto.rc"
-    SET_PROP_IF_DIFF "system" "persist.traced.enable" "0"
-fi
-
 # 로그 비활성화
 if ! $DEBUG; then
     SET_PROP "system" "logcat.live" "disable"
@@ -53,7 +41,6 @@ if ! $DEBUG; then
     SET_PROP "system" "profiler.force_disable_ulog" "1"
     SET_PROP "system" "ro.kernel.checkjni" "0"
     SET_PROP "system" "ro.kernel.android.checkjni" "0"
-    SET_PROP "system" "persist.android.strictmode" "0"
 fi
 
 # ROM 프롭 지정
@@ -66,13 +53,14 @@ SET_PROP "system" "ro.zenith.device" "$TARGET_CODENAME"
 EVAL "echo \"ro.zenith.device u:object_r:build_prop:s0 exact string\" >> \"$WORK_DIR/system/system/etc/selinux/plat_property_contexts\""
 
 # build.prop 트윅
-SET_PROP_IF_DIFF "vendor" "persist.sys.fuse.passthrough.enable" "true"
-SET_PROP_IF_DIFF "vendor" "ro.apex.updatable" "true"
-SET_PROP_IF_DIFF "vendor" "ro.apk_verity.mode" "2"
-SET_PROP_IF_DIFF "vendor" "ro.incremental.enable" "yes"
-SET_PROP_IF_DIFF "system" "persist.device_config.activity_manager_native_boot.use_freezer" "true"
-SET_PROP_IF_DIFF "system" "persist.device_config.runtime_native_boot.iorap_perfetto_enable" "true"
-SET_PROP_IF_DIFF "system" "persist.sys.fuse.passthrough.enable" "true"
+SET_PROP "vendor" "persist.sys.fuse.passthrough.enable" "true"
+SET_PROP "vendor" "ro.apex.updatable" "true"
+SET_PROP "vendor" "ro.apk_verity.mode" "2"
+SET_PROP "vendor" "ro.incremental.enable" "yes"
+SET_PROP "system" "persist.device_config.activity_manager_native_boot.use_freezer" "true"
+SET_PROP "system" "persist.device_config.runtime_native_boot.iorap_perfetto_enable" "true"
+SET_PROP "system" "persist.sys.fuse.passthrough.enable" "true"
+SET_PROP "system" "ro.config.hw_quickpoweron" "true"
 
 # 워터마크 제거
 IMG_GEN_APPS="
