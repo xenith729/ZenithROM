@@ -68,8 +68,10 @@ _\* USB-C DP 미지원 기기에서는 HDMI를 통한 DeX 사용이 불가능합
 ---
 
 ## 크레딧
-- **[Xenith](https://github.com/xenith729)** - 프로젝트 주도, 빌드 시스템 수정, S21 시리즈 지원, ROM 모드, 패치 제작
-- **[salvogiangri](https://github.com/salvogiangri)** - UN1CA 빌드 시스템, ROM 모드, 패치 제작
+- **[salvogiangri](https://github.com/salvogiangri)** - UN1CA 빌드 시스템 및 One UI 패치 제작
+- **[ExtremeXT](https://github.com/ExtremeXT)** - 32-bit 패치 및 Knox 제거 모드 제작
+- **[xfwdrev](https://github.com/xfwdrev)** - S21 시리즈 패치 제작
+- **[yacinegti](https://github.com/Yacinegti-DZ)** - engmode 패치 제작
 
 ### 원본 UN1CA 크레딧
 A special thanks goes to the following for their invaluable contributions in no particular order:
