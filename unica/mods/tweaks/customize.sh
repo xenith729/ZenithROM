@@ -34,15 +34,6 @@ if [[ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FMRADIO_CONFIG_CHIP_V
         'false'
 fi
 
-# 로그 비활성화
-if ! $DEBUG; then
-    SET_PROP "system" "logcat.live" "disable"
-    SET_PROP "system" "profiler.force_disable_err_rpt" "1"
-    SET_PROP "system" "profiler.force_disable_ulog" "1"
-    SET_PROP "system" "ro.kernel.checkjni" "0"
-    SET_PROP "system" "ro.kernel.android.checkjni" "0"
-fi
-
 # ROM 프롭 지정
 VALUE="$(GET_PROP "$WORK_DIR/system/system/build.prop" "ro.build.display.id")"
 SET_PROP "system" "ro.build.display.id" "ZenithROM $ROM_VERSION for $TARGET_CODENAME ($VALUE)"
@@ -51,6 +42,15 @@ SET_PROP "system" "ro.zenith.version" "$ROM_VERSION"
 EVAL "echo \"ro.zenith.version u:object_r:build_prop:s0 exact string\" >> \"$WORK_DIR/system/system/etc/selinux/plat_property_contexts\""
 SET_PROP "system" "ro.zenith.device" "$TARGET_CODENAME"
 EVAL "echo \"ro.zenith.device u:object_r:build_prop:s0 exact string\" >> \"$WORK_DIR/system/system/etc/selinux/plat_property_contexts\""
+
+# 로그 비활성화
+if ! $DEBUG; then
+    SET_PROP "system" "logcat.live" "disable"
+    SET_PROP "system" "profiler.force_disable_err_rpt" "1"
+    SET_PROP "system" "profiler.force_disable_ulog" "1"
+    SET_PROP "system" "ro.kernel.checkjni" "0"
+    SET_PROP "system" "ro.kernel.android.checkjni" "0"
+fi
 
 # build.prop 트윅
 SET_PROP "vendor" "persist.sys.fuse.passthrough.enable" "true"
