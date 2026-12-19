@@ -31,7 +31,7 @@ APPLY_MODULE() {
         MODAUTH="$(grep "^author" "$MODPATH/module.prop" | sed "s/author=//" | sed "s/, /, @/g")"
     fi
 
-    LOG_STEP_IN "- "@$MODAUTH"의 \"$MODNAME\" 작업 중..."
+    LOG_STEP_IN "- @$MODAUTH 의 \"$MODNAME\" 작업 중..."
 
     if ! grep -q "^SKIPUNZIP=1$" "$MODPATH/customize.sh" 2> /dev/null; then
         if [ -d "$MODPATH/odm" ]; then

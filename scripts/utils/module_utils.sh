@@ -71,21 +71,21 @@ GET_GALAXY_STORE_DOWNLOAD_URL() {
     local SYSTEMID
     local PROTOCOL
 
-    # Galaxy S22 KOR_SINGLEX
-    # Galaxy S25 Ultra KOR_SINGLEX
-    DEVICES=("SM-S901N" "SM-S938N")
+    # Galaxy S26 KOR_SINGLEX
+    # Galaxy S26 Ultra KOR_SINGLEX
+    DEVICES=("SM-S942N" "SM-S948N")
 
     OS="$(GET_PROP "system" "ro.build.version.sdk")"
     ONEUI="$(GET_PROP "system" "ro.build.version.oneui")"
     SYSTEMID="$(date "+%s")"
 
     if [ ! "$OS" ]; then
-        # Android 16으로 설정
-        OS="36"
+        # Android 17로 설정
+        OS="37"
     fi
     if [ ! "$ONEUI" ]; then
-        # One UI 8.0으로 설정
-        ONEUI="80000"
+        # One UI 9.0으로 설정
+        ONEUI="90000"
     fi
 
     PROTOCOL+="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?>"

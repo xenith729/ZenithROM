@@ -68,13 +68,11 @@ GET_SRC_DIR()
 {
     local TOPFILE="unica/configs/version.sh"
     if [ -n "$SRC_DIR" ] && [ -f "$SRC_DIR/$TOPFILE" ]; then
-        # The following circumlocution ensures we remove symlinks from SRC_DIR.
+        # 우회 방식을 통해 SRC_DIR에서 심볼릭 링크를 제거
         (cd "$SRC_DIR"; PWD= /bin/pwd)
     else
         if [ -f "$TOPFILE" ]; then
-            # The following circumlocution (repeated below as well) ensures
-            # that we record the true directory name and not one that is
-            # faked up with symlink names.
+            # 우회 방식을 사용하여 정확한 디렉토리 이름 기록
             PWD= /bin/pwd
         else
             local HERE="$PWD"
@@ -104,7 +102,7 @@ IS_WSL()
 
 SRC_DIR="$(GET_SRC_DIR)"
 if [ ! "$SRC_DIR" ]; then
-    echo "Couldn't locate the top of the tree. Try setting SRC_DIR." >&2
+    echo "트리의 최상위 디렉토리를 찾을 수 없습니다. SRC_DIR을 설정해 보세요." >&2
     exit 1
 else
     source "$SRC_DIR/scripts/utils/log_utils.sh" || exit 1
