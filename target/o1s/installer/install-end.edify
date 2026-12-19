@@ -28,3 +28,11 @@ if getprop("ro.boot.em.model") == "SM-G991N" && getprop("ro.boot.bootloader") !=
   assert(write_data_bt("firmware/SM-G991N/vddcal_fw.bin", "/dev/block/by-name/bota", 28919560, 2097152));
   assert(mark_header_bt("/dev/block/by-name/bota", 0, 11, 3142939818));
 endif;
+
+ui_print("Installing Kernel...");
+run_program("/system/bin/rm", "-rf", "/tmp/kernel");
+run_program("/system/bin/mkdir", "-p", "/tmp/kernel") == 0
+package_extract_file("kernel.zip", "/tmp/kernel.zip");
+run_program("/system/bin/unzip", "/tmp/kernel.zip", "META-INF/com/google/android/*", "-d", "/tmp/kernel") == 0
+run_program("/system/bin/chmod", "-R", "0755", "/tmp/kernel") == 0
+run_program("/sbin/sh", "/tmp/kernel/META-INF/com/google/android/update-binary", getprop("ro.boot.bootloader"), "1", "/tmp/kernel.zip") == 0

@@ -9,12 +9,14 @@
 # AppUpdateCenter
 SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.samsung.android.app.updatecenter.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.updatecenter.xml
 system/priv-app/AppUpdateCenter
 "
 
 # BCService
 SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.sec.bcservice.xml
+system/etc/sysconfig/preinstalled-packages-com.sec.bcservice.xml
 system/priv-app/BCService
 "
 
@@ -25,7 +27,6 @@ system/app/BluetoothMidiService
 
 # CallLogBackup
 SYSTEM_DEBLOAT+="
-system/etc/permissions/privapp-permissions-com.samsung.android.calllogbackup.xml
 system/priv-app/CallLogBackup
 "
 
@@ -38,6 +39,19 @@ system/app/ChromeCustomizations
 SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.sec.cpagent.xml
 system/priv-app/CpAgent
+"
+
+# eSIM
+[[ "$TARGET_COMMON_SUPPORT_EMBEDDED_SIM" == "false" ]] && SYSTEM_DEBLOAT+="
+system/etc/permissions/privapp-permissions-com.samsung.android.app.telephonyui.esimclient.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.app.esimkeystring.xml
+system/etc/permissions/privapp-permissions-com.samsung.euicc.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.telephonyui.esimclient.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.esimkeystring.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.euicc.xml
+system/priv-app/EsimClient
+system/priv-app/EsimKeyString
+system/priv-app/EuiccService
 "
 
 # Fast
@@ -62,6 +76,7 @@ system/app/GooglePrintRecommendationService
 system/app/LiveTranscribe
 system/app/PlayAutoInstallConfig
 system/app/VoiceAccess
+system/etc/sysconfig/preinstalled-packages-com.google.android.apps.accessibility.voiceaccess.xml
 system/etc/sysconfig/feature-a11y-preload.xml
 system/etc/sysconfig/feature-a11y-preload-voacc.xml
 "
@@ -78,6 +93,7 @@ system/etc/permissions/privapp-permissions-com.samsung.android.providers.factory
 system/etc/permissions/privapp-permissions-com.sec.facatfunction.xml
 system/etc/permissions/privapp-permissions-com.sem.factoryapp.xml
 system/etc/sysconfig/preinstalled-packages-com.sec.android.app.bluetoothagent.xml
+system/etc/sysconfig/preinstalled-packages-com.sec.facatfunction.xml
 system/priv-app/FacAtFunction
 system/priv-app/FactoryTestProvider
 system/priv-app/SEMFactoryApp
@@ -86,12 +102,13 @@ system/priv-app/SEMFactoryApp
 # IMS 로깅
 SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.sec.imslogger.xml
+system/etc/sysconfig/preinstalled-packages-com.sec.imslogger.xml
 system/priv-app/ImsLogger
 "
 
 # Samsung Language Core
 SYSTEM_DEBLOAT+="
-system/etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.offline.languagemodel.xml
 system/priv-app/OfflineLanguageModel_stub
 "
 
@@ -99,6 +116,7 @@ system/priv-app/OfflineLanguageModel_stub
 SYSTEM_DEBLOAT+="
 system/etc/permissions/com.samsung.feature.samsungpositioning.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.samsungpositioning.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.samsungpositioning.xml
 system/priv-app/SamsungPositioning
 "
 
@@ -106,14 +124,8 @@ system/priv-app/SamsungPositioning
 SYSTEM_DEBLOAT+="
 system/etc/default-permissions/default-permissions-com.sec.spp.push.xml
 system/etc/permissions/privapp-permissions-com.sec.spp.push.xml
+system/etc/sysconfig/preinstalled-packages-com.sec.spp.push.xml
 system/priv-app/SPPPushClient
-"
-
-# SettingsHelper
-SYSTEM_DEBLOAT+="
-system/etc/permissions/privapp-permissions-com.samsung.android.settingshelper.xml
-system/etc/sysconfig/settingshelper.xml
-system/priv-app/SHClient
 "
 
 # Silent 로깅
@@ -141,17 +153,24 @@ SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_SMARTTUTOR_PACKA
 # SVC Agent
 SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.samsung.android.svcagent.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.svcagent.xml
 system/priv-app/SVCAgent
 "
 
 # TalkBack
 SYSTEM_DEBLOAT+="
+system/app/TalkBack
+system/etc/permissions/privapp-permissions-com.samsung.android.accessibility.talkback.xml
+system/etc/sysconfig/preinstalled-packages-com.google.android.marvin.talkback.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.accessibility.talkback.xml
+system/etc/sysconfig/talkback_se.xml
 system/priv-app/TalkBackSE
 "
 
 # Wi-Fi 가이드
 SYSTEM_DEBLOAT+="
 system/app/WifiGuider
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.net.wifi.wifiguider.xml
 "
 
 # Windows와 연결
@@ -166,8 +185,6 @@ SYSTEM_DEBLOAT+="
 system/app/ccinfo
 "
 
-# 가상 / 기타 가나다순 항목
-
 # 갤럭시 웨어러블
 SYSTEM_DEBLOAT+="
 system/app/GearManagerStub
@@ -176,6 +193,7 @@ system/app/GearManagerStub
 # 기본 폰트
 SYSTEM_DEBLOAT+="
 system/app/SamsungOne
+system/etc/sysconfig/preinstalled-packages-com.monotype.android.font.samsungone.xml
 "
 
 # 복구 모드 복원 스크립트
@@ -196,24 +214,9 @@ SYSTEM_DEBLOAT+="
 system/app/AASAservice
 "
 
-# 삼성 AR 이모지
-SYSTEM_DEBLOAT+="
-system/etc/default-permissions/default-permissions-com.sec.android.mimage.avatarstickers.xml
-system/etc/permissions/privapp-permissions-com.samsung.android.aremojieditor.xml
-system/etc/permissions/privapp-permissions-com.sec.android.mimage.avatarstickers.xml
-system/etc/permissions/signature-permissions-com.sec.android.mimage.avatarstickers.xml
-system/priv-app/AREmojiEditor
-system/priv-app/AvatarEmojiSticker
-"
-
 # 삼성 PROCA 인증 DB
 SYSTEM_DEBLOAT+="
 system/etc/proca.db
-"
-
-# 삼성 뉴스
-SYSTEM_DEBLOAT+="
-system/app/MinusOnePage
 "
 
 # 삼성 데이터 분석
@@ -222,8 +225,10 @@ system/app/DsmsAPK
 system/etc/permissions/privapp-permissions-com.samsung.android.dqagent.xml
 system/etc/permissions/privapp-permissions-com.sec.android.diagmonagent.xml
 system/etc/permissions/privapp-permissions-com.sec.android.soagent.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.dqagent.xml
+system/etc/sysconfig/preinstalled-packages-com.sec.android.diagmonagent.xml
 system/etc/sysconfig/preinstalled-packages-com.sec.android.soagent.xml
-system/priv-app/DeviceQualityAgent37
+system/priv-app/DeviceQualityAgent38
 system/priv-app/DiagMonAgent97
 system/priv-app/SOAgent77
 "
@@ -238,6 +243,9 @@ system/etc/permissions/privapp-permissions-com.samsung.android.authfw.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.samsungpass.xml
 system/etc/permissions/signature-permissions-com.samsung.android.samsungpass.xml
 system/etc/permissions/signature-permissions-com.samsung.android.samsungpassautofill.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.authfw.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.samsungpass.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.samsungpassautofill.xml
 system/etc/sysconfig/samsungauthframework.xml
 system/etc/sysconfig/samsungpassapp.xml
 system/priv-app/AuthFramework
@@ -249,16 +257,14 @@ SYSTEM_DEBLOAT+="
 system/etc/init/digitalkey_init_uwb_tss2.rc
 system/etc/permissions/org.carconnectivity.android.digitalkey.rangingintent.xml
 system/etc/permissions/org.carconnectivity.android.digitalkey.secureelement.xml
+system/etc/permissions/org.carconnectivity.android.digitalkey.timesync.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.carkey.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.dcktimesync.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.dkey.xml
-system/etc/permissions/privapp-permissions-com.samsung.android.spayfw.xml
 system/etc/permissions/signature-permissions-com.samsung.android.spay.xml
-system/etc/permissions/signature-permissions-com.samsung.android.spayfw.xml
 system/etc/sysconfig/digitalkey.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.dkey.xml
-system/etc/sysconfig/preinstalled-packages-com.samsung.android.spayfw.xml
 system/priv-app/DigitalKey
-system/priv-app/PaymentFramework
 system/priv-app/SamsungCarKeyFw
 "
 SYSTEM_EXT_DEBLOAT+="
@@ -274,24 +280,13 @@ system/app/KidsHome_Installer
 # 소프트웨어 업데이트
 SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.wssyncmldm.xml
+system/etc/sysconfig/preinstalled-packages-com.wssyncmldm.xml
 system/priv-app/FotaAgent
 "
 
 # 시스템 추적
 SYSTEM_DEBLOAT+="
 system/app/Traceur
-"
-
-# 심카드 및 eSIM (eSIM)
-[[ "$TARGET_COMMON_SUPPORT_EMBEDDED_SIM" == "false" ]] && SYSTEM_DEBLOAT+="
-system/etc/permissions/privapp-permissions-com.samsung.android.app.telephonyui.esimclient.xml
-system/etc/permissions/privapp-permissions-com.samsung.android.app.esimkeystring.xml
-system/etc/permissions/privapp-permissions-com.samsung.euicc.xml
-system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.esimkeystring.xml
-system/etc/sysconfig/preinstalled-packages-com.samsung.euicc.xml
-system/priv-app/EsimClient
-system/priv-app/EsimKeyString
-system/priv-app/EuiccService
 "
 
 # 애플리케이션 추천
@@ -309,6 +304,9 @@ system/app/EasymodeContactsWidget81
 
 # 자녀 보호
 SYSTEM_DEBLOAT+="
+system/etc/permissions/signature-permissions-com.samsung.android.app.parentalcare.xml
+system/etc/sysconfig/config-com.samsung.android.app.parentalcare.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.parentalcare.xml
 system/app/ParentalCare
 "
 
@@ -335,6 +333,7 @@ system/etc/default-permissions/default-permissions-com.lguplus.tsmproxy.xml
 system/etc/default-permissions/default-permissions-com.skt.skaf.OA00018282.xml
 system/etc/default-permissions/default-permissions-com.skt.hps20client.xml
 system/etc/default-permissions/default-permissions-com.skt.skaf.A000Z00040.xml
+system/etc/omc-default-permissions
 system/etc/permissions/privapp-permissions-com.kt.olleh.servicemenu.xml
 system/etc/permissions/privapp-permissions-com.kt.olleh.storefront.xml 
 system/etc/permissions/privapp-permissions-com.kt.serviceagent.xml
@@ -364,6 +363,7 @@ system/etc/sysconfig/sktmembership.xml
 system/etc/sysconfig/sktonestore.xml
 system/etc/sysconfig/smartpush.xml
 system/etc/sysconfig/tphoneonepackage.xml
+system/etc/sysconfig/tworld.xml
 system/priv-app/CIDManager
 system/priv-app/HPSClient
 system/priv-app/KT114Provider2

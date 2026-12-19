@@ -66,4 +66,7 @@ while IFS= read -r f; do
     EVAL "printf \"\x03\" | dd of=\"$f\" bs=1 seek=123 count=1 conv=notrunc" || return 1
 done < <(find "$TMP_DIR" -type f -name "vbmeta.img")
 
+LOG "- Floppy 커널 추가 중..."
+cp -a "$(dirname "${BASH_SOURCE[0]}")/kernel.zip" "$TMP_DIR/kernel.zip" || return 1
+
 unset REPOSITORY TARS
