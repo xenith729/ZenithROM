@@ -1,0 +1,4 @@
+id=debug
+name=디버깅
+author=salvogiangri, Ocin4ever
+description=항상 ADB를 활성화하고 로그를 저장합니다.
