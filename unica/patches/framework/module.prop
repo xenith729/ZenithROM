@@ -1,4 +1,0 @@
-id=framework
-name=framework 클래스 패치
-author=Xenith
-description=framework.jar의 참조가 많은 클래스를 이동합니다.
