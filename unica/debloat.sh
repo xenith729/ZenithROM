@@ -106,12 +106,6 @@ system/etc/sysconfig/preinstalled-packages-com.sec.imslogger.xml
 system/priv-app/ImsLogger
 "
 
-# Samsung Language Core
-SYSTEM_DEBLOAT+="
-system/etc/sysconfig/preinstalled-packages-com.samsung.android.offline.languagemodel.xml
-system/priv-app/OfflineLanguageModel_stub
-"
-
 # SamsungPositioning
 SYSTEM_DEBLOAT+="
 system/etc/permissions/com.samsung.feature.samsungpositioning.xml
