@@ -7,34 +7,43 @@ TARGET_SCREEN_RESOLUTION="$(printf "%d" "0x$(READ_BYTES_AT "$FW_DIR/$TARGET_FIRM
 TARGET_SCREEN_RESOLUTION+="x"
 TARGET_SCREEN_RESOLUTION+="$(printf "%d" "0x$(READ_BYTES_AT "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/media/bootsamsung.qmg" "8" "2")")"
 
-if [ -d "$MODPATH/$TARGET_SCREEN_RESOLUTION" ]; then
-    LOG "- 2024 부팅 애니메이션 추가 중... ($TARGET_SCREEN_RESOLUTION)"
-    EVAL "cp -a \"$MODPATH/$TARGET_SCREEN_RESOLUTION/\"* \"$WORK_DIR/system/system/media\""
+LOG "- 2024 부팅 애니메이션 추가 중... ($TARGET_SCREEN_RESOLUTION)"
+
+if [ "$TARGET_SCREEN_RESOLUTION" = "1080x2400" ]; then
+    EVAL "cp -a \"$MODPATH/1080x2400/\"* \"$WORK_DIR/system/system/media\""
 else
-    LOGW "$TARGET_SCREEN_RESOLUTION 해상도에 대한 부팅 애니메이션이 존재하지 않습니다. 건너 뜁니다"
+    EVAL "cp -a \"$MODPATH/1080x2340/\"* \"$WORK_DIR/system/system/media\""
 fi
 
 # 2026 오디오 팩
 LOG_STEP_IN "- 2026 오디오 팩 추가 중..."
 DELETE_FROM_WORK_DIR "system" "system/hidden/INTERNAL_SDCARD/Music/Samsung/Over_the_Horizon.m4a"
-ADD_TO_WORK_DIR "m2sksx" "system" \
+ADD_TO_WORK_DIR "gts12pwifixx" "system" \
     "system/hidden/INTERNAL_SDCARD/Music/Samsung/Over_the_Horizon.m4a" 0 0 644 "u:object_r:system_file:s0"
-
-# 항상 ACH 사운드 사용
 DELETE_FROM_WORK_DIR "system" "system/media/audio/notifications"
 DELETE_FROM_WORK_DIR "system" "system/media/audio/ringtones"
-ADD_TO_WORK_DIR "m2sksx" "system" "system/etc/ringtones_count_list.txt" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2sksx" "system" "system/media/audio/notifications" 0 0 755 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2sksx" "system" "system/media/audio/ringtones" 0 0 755 "u:object_r:system_file:s0"
-SET_PROP "vendor" "ro.config.ringtone" "ACH_Galaxy_Bells.ogg"
-SET_PROP "vendor" "ro.config.notification_sound" "ACH_Brightline.ogg"
-SET_PROP "vendor" "ro.config.alarm_alert" "ACH_Morning_Xylophone.ogg"
-SET_PROP "vendor" "ro.config.media_sound" "Media_preview_Over_the_horizon.ogg"
-SET_PROP "vendor" "ro.config.ringtone_2" "ACH_Atomic_Bell.ogg"
-SET_PROP "vendor" "ro.config.notification_sound_2" "ACH_Three_Star.ogg"
-
-ADD_TO_WORK_DIR "m2sksx" "system" \
+if $TARGET_AUDIO_SUPPORT_ACH_RINGTONE; then
+    ADD_TO_WORK_DIR "gts12pwifixx" "system" "system/etc/ringtones_count_list.txt" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "gts12pwifixx" "system" "system/media/audio/notifications" 0 0 755 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "gts12pwifixx" "system" "system/media/audio/ringtones" 0 0 755 "u:object_r:system_file:s0"
+    SET_PROP "vendor" "ro.config.ringtone" "ACH_Galaxy_Bells.ogg"
+    SET_PROP "vendor" "ro.config.notification_sound" "ACH_Brightline.ogg"
+    SET_PROP "vendor" "ro.config.alarm_alert" "ACH_Morning_Xylophone.ogg"
+    SET_PROP "vendor" "ro.config.ringtone_2" "ACH_Atomic_Bell.ogg"
+    SET_PROP "vendor" "ro.config.notification_sound_2" "ACH_Three_Star.ogg"
+else
+    ADD_TO_WORK_DIR "gts12pwifixx" "system" "system/etc/ringtones_count_list.txt" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "gts12pwifixx" "system" "system/media/audio/notifications" 0 0 755 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "gts12pwifixx" "system" "system/media/audio/ringtones" 0 0 755 "u:object_r:system_file:s0"
+    SET_PROP "vendor" "ro.config.ringtone" "Galaxy_Bells.ogg"
+    SET_PROP "vendor" "ro.config.notification_sound" "Brightline.ogg"
+    SET_PROP "vendor" "ro.config.alarm_alert" "Morning_Xylophone.ogg"
+    SET_PROP "vendor" "ro.config.ringtone_2" "Atomic_Bell.ogg"
+    SET_PROP "vendor" "ro.config.notification_sound_2" "Three_Star.ogg"
+fi
+ADD_TO_WORK_DIR "gts12pwifixx" "system" \
     "system/media/audio/ui/Media_preview_Over_the_horizon.ogg" 0 0 644 "u:object_r:system_file:s0"
+SET_PROP "vendor" "ro.config.media_sound" "Media_preview_Over_the_horizon.ogg"
 APPLY_PATCH "system" "system/priv-app/SecSoundPicker/SecSoundPicker.apk" \
     "$MODPATH/brandsound/SecSoundPicker.apk/0001-Enable-SUPPORT_SAMSUNG_BRAND_SOUND_ONEUI_7.patch"
 LOG_STEP_OUT
