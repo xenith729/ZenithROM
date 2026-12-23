@@ -69,7 +69,7 @@ _\* USB-C DP 미지원 기기에서는 HDMI를 통한 DeX 사용이 불가능합
 
 ## 크레딧
 - **[salvogiangri](https://github.com/salvogiangri)** - UN1CA 빌드 시스템 및 One UI 패치 제작
-- **[ExtremeXT](https://github.com/ExtremeXT)** - 32-bit 패치 및 Knox 제거 모드 제작
+- **[ExtremeXT](https://github.com/ExtremeXT)** - ExtremeROM 32-bit 패치, SPF 패치, Knox 제거 모드 제작
 - **[xfwdrev](https://github.com/xfwdrev)** - S21 시리즈 패치 제작
 - **[yacinegti](https://github.com/Yacinegti-DZ)** - engmode 패치 제작
 
