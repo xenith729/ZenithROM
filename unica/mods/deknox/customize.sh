@@ -1,9 +1,12 @@
-SET_PROP_IF_DIFF "vendor" "ro.security.fips.ux" "Disabled"
+SET_PROP_IF_DIFF "vendor" "ro.security.fips.ui" "Disabled"
+DECODE_APK "system" "system/framework/knoxsdk.jar"
+DECODE_APK "system" "system/framework/services.jar"
 
 # KnoxGuard 제거
-DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxGuard"
 DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.kgclient.xml"
 DELETE_FROM_WORK_DIR "system" "system/etc/permissions/signature-permissions-com.samsung.android.kgclient.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.kgclient.xml"
+DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxGuard"
 
 # DualDAR 제거
 DELETE_FROM_WORK_DIR "system" "system/bin/dualdard"
@@ -22,6 +25,7 @@ SMALI_PATCH "system" "system/framework/framework.jar" \
 
 # MPOS 제거
 DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.mpos.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.knox.mpos.xml"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxMposAgent"
 
 SMALI_PATCH "system" "system/framework/knoxsdk.jar" \
@@ -47,10 +51,9 @@ SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     'isMposSupported()Z' 'false'
 
 # HDM 제거
-DELETE_FROM_WORK_DIR "system" "system/priv-app/HdmApk"
 DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.hdmapp.xml"
-
-DECODE_APK "system" "system/framework/knoxsdk.jar"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.hdmapp.xml"
+DELETE_FROM_WORK_DIR "system" "system/priv-app/HdmApk"
 
 HDM_VERSION="$(grep "const.* - .*\\w\"" "$APKTOOL_DIR/system/framework/knoxsdk.jar/smali/com/samsung/android/knox/hdm/HdmManager.smali" | tr -d "\"" | awk '{print $3}' -)"
 HDM_POLICY_TYPE="$(grep "const.* - .*\\w\"" "$APKTOOL_DIR/system/framework/knoxsdk.jar/smali/com/samsung/android/knox/hdm/HdmManager.smali" | tr -d "\"" | awk '{print $5}' -)"
@@ -129,6 +132,7 @@ unset HDM_VERSION HDM_POLICY_TYPE
 
 # Knox ZeroTrust Framework 제거
 DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.zt.framework.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.knox.zt.framework.xml"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxZtFramework"
 
 # Knox Matrix 제거
@@ -136,6 +140,7 @@ DELETE_FROM_WORK_DIR "system" "system/bin/fabric_crypto"
 DELETE_FROM_WORK_DIR "system" "system/etc/init/fabric_crypto.rc"
 DELETE_FROM_WORK_DIR "system" "system/etc/permissions/FabricCryptoLib.xml"
 DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.kmxservice.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.kmxservice.xml"
 DELETE_FROM_WORK_DIR "system" "system/etc/vintf/manifest/fabric_crypto_manifest.xml"
 DELETE_FROM_WORK_DIR "system" "system/framework/FabricCryptoLib.jar"
 DELETE_FROM_WORK_DIR "system" "system/lib64/com.samsung.security.fabric.cryptod-V1-cpp.so"
@@ -152,6 +157,19 @@ DELETE_FROM_WORK_DIR "system" "system/app/BBCAgent"
 DELETE_FROM_WORK_DIR "system" "system/app/MDMApp"
 DELETE_FROM_WORK_DIR "system" "system/app/Rampart"
 DELETE_FROM_WORK_DIR "system" "system/app/UniversalMDMClient"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.knox.vpn.proxyhandler.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.analytics.uploader.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.app.networkfilter.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.attestation.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.er.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.kfbp.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.knnr.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.kpecore.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.pushmanager.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.sandbox.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.klmsagent.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.skms.android.agent.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/Permissions/signature-permissions-com.samsung.android.knox.app.networkfilter.xml"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/EnhancedAttestationAgent"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KPECore"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KLMSAgent"
@@ -165,21 +183,17 @@ DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxSandbox"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/knoxanalyticsagent"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/knoxvpnproxyhandler"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/SKMSAgent"
-DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.knox.vpn.proxyhandler.xml"
-DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.analytics.uploader.xml"
-DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.app.networkfilter.xml"
-DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.attestation.xml"
-DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.er.xml"
-DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.kfbp.xml"
-DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.knnr.xml"
-DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.kpecore.xml"
-DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.pushmanager.xml"
-DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.sandbox.xml"
-DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.skms.android.agent.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.knox.vpn.proxyhandler.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.bbc.bbcagent.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.knox.analytics.uploader.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.knox.app.networkfilter.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.knox.attestation.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.knox.er.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.knox.pushmanager.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.knox.kpecore.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.klmsagent.xml"
+DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.mdm.xml"
 
-unset DONOR
-
-DECODE_APK "system" "system/framework/services.jar"
 SOURCE_FILE_ATTR="$(grep -F ".source" "$APKTOOL_DIR/system/framework/services.jar/smali/android/gsi/GsiProgress.smali")"
 SOURCE_FILE_ATTR="${SOURCE_FILE_ATTR//\./\\\.}"
 SOURCE_FILE_ATTR="${SOURCE_FILE_ATTR//\"/\\\"}"
