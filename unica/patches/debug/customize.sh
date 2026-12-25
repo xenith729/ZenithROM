@@ -1,3 +1,6 @@
+# shellcheck disable=SC2034
+SKIPUNZIP=1
+
 # 디버그 빌드에서만 활성화
 if ! $DEBUG; then
     LOG "\033[0;33m! 디버그 빌드가 아닙니다. 건너 뜁니다\033[0m"; return 0
