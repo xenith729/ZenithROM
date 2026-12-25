@@ -1,8 +1,8 @@
 system 0 0 755 capabilities=0x0
-system/bin 0 2000 751 capabilities=0x0
-system/bin/insthk 0 2000 755 capabilities=0x0
-system/bin/remotedisplay 0 2000 755 capabilities=0x0
-system/bin/surfaceflinger 0 2000 755 capabilities=0x0
+system/bin 0 0 755 capabilities=0x0
+system/bin/insthk 0 0 644 capabilities=0x0
+system/bin/remotedisplay 0 0 644 capabilities=0x0
+system/bin/surfaceflinger 0 0 644 capabilities=0x0
 system/lib 0 0 755 capabilities=0x0
 system/lib/android.hardware.biometrics.face@1.0.so 0 0 644 capabilities=0x0
 system/lib/android.hardware.graphics.extension.composer3-V1-ndk.so 0 0 644 capabilities=0x0
