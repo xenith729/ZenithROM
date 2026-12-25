@@ -73,7 +73,8 @@ GET_GALAXY_STORE_DOWNLOAD_URL() {
 
     # Galaxy S26 KOR_SINGLEX
     # Galaxy S26 Ultra KOR_SINGLEX
-    DEVICES=("SM-S942N" "SM-S948N")
+    # Galaxy S25 Ultra KOR_SINGLEX
+    DEVICES=("SM-S942N" "SM-S948N" "SM-S938N")
 
     OS="$(GET_PROP "system" "ro.build.version.sdk")"
     ONEUI="$(GET_PROP "system" "ro.build.version.oneui")"
@@ -90,7 +91,7 @@ GET_GALAXY_STORE_DOWNLOAD_URL() {
 
     PROTOCOL+="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?>"
     PROTOCOL+="<SamsungProtocol networkType=\"0\" openApiVersion=\"$OS\" deviceModel=\"DEVICE\""
-    PROTOCOL+=" mcc=\"262\" mnc=\"01\" csc=\"KOO\" version=\"7.7\" systemId=\"$SYSTEMID\""
+    PROTOCOL+=" mcc=\"450\" mnc=\"05\" csc=\"KOO\" version=\"7.7\" systemId=\"$SYSTEMID\""
     PROTOCOL+=" deviceFeature=\"locale=ko_KR||abi32=armeabi-v7a:armeabi||abi64=arm64-v8a||oneUiVersion=$ONEUI\">"
     PROTOCOL+="<request id=\"2303\" numParam=\"2\">"
     PROTOCOL+="<param name=\"stduk\">0</param>"
@@ -104,7 +105,7 @@ GET_GALAXY_STORE_DOWNLOAD_URL() {
         if [[ "$PACKAGE" =~ ^[+-]?[0-9]+$ ]]; then
             OUT="$PACKAGE"
         else
-            OUT="$(curl -L -s "https://vas.samsungapps.com/stub/stubUpdateCheck.as?appId=$PACKAGE&versionCode=0&deviceId=$i&mcc=262&mnc=01&csc=EUX&sdkVer=$OS&oneUiVersion=$ONEUI&systemId=$SYSTEMID")"
+            OUT="$(curl -L -s "https://vas.samsungapps.com/stub/stubUpdateCheck.as?appId=$PACKAGE&versionCode=0&deviceId=$i&mcc=450&mnc=05&csc=KOO&sdkVer=$OS&oneUiVersion=$ONEUI&systemId=$SYSTEMID")"
             OUT="$(grep -o -P "(?<=<productId>)[^<]+" <<< "$OUT")"
             if [ ! "$OUT" ]; then
                 continue
