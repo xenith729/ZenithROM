@@ -73,6 +73,21 @@ GET_SYSTEM_EXT() {
 
 CIL_NAME="$(head -n 1 "$WORK_DIR/vendor/etc/selinux/plat_sepolicy_vers.txt")"
 PATCHED=false
+
+# 타겟 펌웨어의 벤더 API 매핑 파일 보완
+TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")"
+
+for f in "$CIL_NAME.cil" "$CIL_NAME.compat.cil"; do
+    if [ ! -f "$WORK_DIR/system/system/etc/selinux/mapping/$f" ] && \
+            [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/etc/selinux/mapping/$f" ]; then
+        ADD_TO_WORK_DIR "$FW_DIR/$TARGET_FIRMWARE_PATH" "system" "system/etc/selinux/mapping/$f" 0 0 644 "u:object_r:sepolicy_file:s0"
+    fi
+    if [ ! -f "$WORK_DIR/$(GET_SYSTEM_EXT)/etc/selinux/mapping/$f" ] && \
+            [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/system_ext/etc/selinux/mapping/$f" ]; then
+        ADD_TO_WORK_DIR "$FW_DIR/$TARGET_FIRMWARE_PATH" "system_ext" "etc/selinux/mapping/$f" 0 0 644 "u:object_r:system_file:s0"
+    fi
+done
+
 VENDOR_API_LIST="$(find "$WORK_DIR/$(GET_SYSTEM_EXT)/etc/selinux/mapping" -type f -printf "%f\n" | \
                     sed '/.compat./d' | sed 's/.cil//' | sed 's/\./_/' | sort)"
 # ]
@@ -115,5 +130,5 @@ if ! $PATCHED; then
     LOG "\033[0;33m! 아무 작업도 하지 않음\033[0m"
 fi
 
-unset ENTRIES DUPLICATES CIL_NAME PATCHED VENDOR_API_LIST
+unset ENTRIES DUPLICATES CIL_NAME PATCHED VENDOR_API_LIST TARGET_FIRMWARE_PATH
 unset -f GET_SYSTEM_EXT
