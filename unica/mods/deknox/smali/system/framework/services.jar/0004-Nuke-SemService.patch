@@ -11,10 +11,11 @@ Signed-off-by: ExtremeXT <75576145+ExtremeXT@users.noreply.github.com>
 diff --git a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali b/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali
 --- a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali
 +++ b/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali
-@@ -26,29 +26,6 @@
+@@ -25,29 +25,6 @@
+     invoke-static {}, Lcom/android/server/utils/TimingsTraceAndSlog;->newAsyncLog()Lcom/android/server/utils/TimingsTraceAndSlog;
  
      move-result-object v1
- 
+-
 -    const-string/jumbo v2, "SemService"
 -
 -    invoke-virtual {v1, v2}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
@@ -37,10 +38,9 @@ diff --git a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.sm
 -
 -    :goto_0
 -    invoke-virtual {v1}, Landroid/util/TimingsTraceLog;->traceEnd()V
--
-     const-string v2, "Blockchain Service"
  
-     invoke-virtual {v1, v2}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
+     const-string/jumbo v2, "SemAuthnrService"
+ 
 
 -- 
 2.51.0
