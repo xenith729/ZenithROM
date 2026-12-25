@@ -43,14 +43,19 @@ system/priv-app/CpAgent
 
 # eSIM
 [[ "$TARGET_COMMON_SUPPORT_EMBEDDED_SIM" == "false" ]] && SYSTEM_DEBLOAT+="
+system/etc/autoinstalls/autoinstalls-com.google.android.euicc.xml
+system/etc/default-permissions/default-permissions-com.google.android.euicc.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.app.telephonyui.esimclient.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.app.esimkeystring.xml
 system/etc/permissions/privapp-permissions-com.samsung.euicc.xml
+system/etc/permissions/privapp-permissions-com.samsung.euicc.mep.xml
+system/etc/permissions/privapp-permissions-google-euicc.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.telephonyui.esimclient.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.esimkeystring.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.euicc.xml
 system/priv-app/EsimClient
 system/priv-app/EsimKeyString
+system/priv-app/EuiccGoogle
 system/priv-app/EuiccService
 "
 
