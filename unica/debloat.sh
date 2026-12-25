@@ -163,7 +163,7 @@ system/etc/permissions/privapp-permissions-com.samsung.android.accessibility.tal
 system/etc/sysconfig/preinstalled-packages-com.google.android.marvin.talkback.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.accessibility.talkback.xml
 system/etc/sysconfig/talkback_se.xml
-system/priv-app/TalkBackSE
+system/priv-app/TalkbackSE
 "
 
 # Wi-Fi 가이드
@@ -378,8 +378,6 @@ system/priv-app/OneStoreService
 system/priv-app/SKTHiddenMenu
 system/priv-app/SKTOneStore
 system/priv-app/SmartPush_64
-system/priv-app/SwiftkeyIme
-system/priv-app/SwiftkeySetting
 system/priv-app/TPhoneOnePackage
 system/priv-app/TService
 system/priv-app/UsimRegistrationKOR
