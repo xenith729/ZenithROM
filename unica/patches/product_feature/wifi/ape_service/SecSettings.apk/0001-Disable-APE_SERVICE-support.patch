@@ -7,10 +7,10 @@ Subject: [PATCH] Disable APE_SERVICE support
  .../settings/wifi/develop/ApePreferenceController.smali    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/smali_classes2/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali b/smali_classes2/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali
+diff --git a/smali_classes4/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali b/smali_classes4/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali
 index d30ea52..f052f5c 100644
---- a/smali_classes2/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali
-+++ b/smali_classes2/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali
+--- a/smali_classes4/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali
++++ b/smali_classes4/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali
 @@ -6,7 +6,7 @@
  # static fields
  .field private static final SETTINGS_DEVELOPER_APE:Ljava/lang/String; = "sem_wifi_ape_enabled_labs"

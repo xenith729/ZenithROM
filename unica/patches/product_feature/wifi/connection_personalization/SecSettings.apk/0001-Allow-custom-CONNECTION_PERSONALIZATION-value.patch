@@ -8,10 +8,10 @@ UN1CA: this patch is not complete! Please check unica/patches/product_feature/cu
  .../wifi/develop/compatibility/btm/BtmController.smali | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/smali_classes2/com/samsung/android/settings/wifi/develop/compatibility/btm/BtmController.smali b/smali_classes2/com/samsung/android/settings/wifi/develop/compatibility/btm/BtmController.smali
+diff --git a/smali_classes4/com/samsung/android/settings/wifi/develop/compatibility/btm/BtmController.smali b/smali_classes4/com/samsung/android/settings/wifi/develop/compatibility/btm/BtmController.smali
 index 00a5558..0893613 100644
---- a/smali_classes2/com/samsung/android/settings/wifi/develop/compatibility/btm/BtmController.smali
-+++ b/smali_classes2/com/samsung/android/settings/wifi/develop/compatibility/btm/BtmController.smali
+--- a/smali_classes4/com/samsung/android/settings/wifi/develop/compatibility/btm/BtmController.smali
++++ b/smali_classes4/com/samsung/android/settings/wifi/develop/compatibility/btm/BtmController.smali
 @@ -25,7 +25,7 @@
  .method public getAvailabilityStatus()I
      .locals 1
