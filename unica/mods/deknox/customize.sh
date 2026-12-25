@@ -38,7 +38,7 @@ SMALI_PATCH "system" "system/priv-app/ManagedProvisioning/ManagedProvisioning.ap
     "smali/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
     'isMposSupported()Z' 'false'
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-    "smali_classes4/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
+    "smali_classes3/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
     'isMposSupported()Z' 'false'
 SMALI_PATCH "system" "system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk" \
     "smali_classes2/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
@@ -47,7 +47,7 @@ SMALI_PATCH "system_ext" "priv-app/StorageManager/StorageManager.apk" \
     "smali/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
     'isMposSupported()Z' 'false'
 SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "smali_classes4/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
+    "smali_classes5/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
     'isMposSupported()Z' 'false'
 
 # HDM 제거
@@ -55,8 +55,9 @@ DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.sa
 DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.hdmapp.xml"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/HdmApk"
 
-HDM_VERSION="$(grep "const.* - .*\\w\"" "$APKTOOL_DIR/system/framework/knoxsdk.jar/smali/com/samsung/android/knox/hdm/HdmManager.smali" | tr -d "\"" | awk '{print $3}' -)"
-HDM_POLICY_TYPE="$(grep "const.* - .*\\w\"" "$APKTOOL_DIR/system/framework/knoxsdk.jar/smali/com/samsung/android/knox/hdm/HdmManager.smali" | tr -d "\"" | awk '{print $5}' -)"
+HDM_MANAGER="$APKTOOL_DIR/system/framework/knoxsdk.jar/smali/com/samsung/android/knox/hdm/HdmManager.smali"
+HDM_VERSION="$(grep -o 'const-string v[0-9]*, "[0-9][0-9.]*"' "$HDM_MANAGER" | sed 's/.*"\(.*\)"/\1/' | head -n 1)"
+HDM_POLICY_TYPE="$(grep -o 'const-string v[0-9]*, " - [0-9][0-9A-Za-z_.]*"' "$HDM_MANAGER" | sed 's/.* - \(.*\)"/\1/' | head -n 1)"
 
 SMALI_PATCH "system" "system/framework/knoxsdk.jar" \
     "smali/com/samsung/android/knox/hdm/HdmManager.smali" "replaceall" \
@@ -98,12 +99,12 @@ SMALI_PATCH "system" "system/priv-app/ManagedProvisioning/ManagedProvisioning.ap
     "HDM_POLICY_TYPE" \
     > /dev/null
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-    "smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali" "replaceall" \
+    "smali_classes3/com/samsung/android/knox/hdm/HdmManager.smali" "replaceall" \
     "$HDM_VERSION" \
     "HDM_VERSION" \
     > /dev/null
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-    "smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali" "replaceall" \
+    "smali_classes3/com/samsung/android/knox/hdm/HdmManager.smali" "replaceall" \
     "$HDM_POLICY_TYPE" \
     "HDM_POLICY_TYPE" \
     > /dev/null
@@ -221,7 +222,7 @@ SMALI_PATCH "system" "system/priv-app/ManagedProvisioning/ManagedProvisioning.ap
     "smali/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
     'isBldpEventSupported()Z' 'false'
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-    "smali_classes4/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
+    "smali_classes3/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
     'isBldpEventSupported()Z' 'false'
 SMALI_PATCH "system" "system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk" \
     "smali_classes2/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
@@ -230,7 +231,7 @@ SMALI_PATCH "system_ext" "priv-app/StorageManager/StorageManager.apk" \
     "smali/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
     'isBldpEventSupported()Z' 'false'
 SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "smali_classes4/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
+    "smali_classes5/com/samsung/android/knox/integrity/EnhancedAttestationPolicy.smali" "return" \
     'isBldpEventSupported()Z' 'false'
 
 # TODO 아래 기능 우회

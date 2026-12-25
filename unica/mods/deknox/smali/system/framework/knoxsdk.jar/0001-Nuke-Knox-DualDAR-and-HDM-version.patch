@@ -17,7 +17,7 @@ index 4fe51e3..2e58ce5 100644
  .method public static greylist getDualDARVersion()Ljava/lang/String;
      .locals 1
  
--    const-string v0, "1.8.0"
+-    const-string v0, "1.9.0"
 +    const/4 v0, 0x0
  
      return-object v0
@@ -26,54 +26,92 @@ diff --git a/smali/com/samsung/android/knox/hdm/HdmManager.smali b/smali/com/sam
 index 0e2254b..285c431 100644
 --- a/smali/com/samsung/android/knox/hdm/HdmManager.smali
 +++ b/smali/com/samsung/android/knox/hdm/HdmManager.smali
-@@ -35,7 +35,7 @@
+@@ -35,82 +35,9 @@
  .end method
  
  .method public static greylist getHdmVersion()Ljava/lang/String;
 -    .locals 4
-+    .locals 2
- 
-     sget-object v0, Lcom/samsung/android/knox/hdm/HdmManager;->TAG:Ljava/lang/String;
- 
-@@ -43,40 +43,7 @@
- 
-     invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
- 
--    const-string v0, "ro.vendor.hdm.hdm_supported_subsystem"
+-
+-    sget-object v0, Lcom/samsung/android/knox/hdm/HdmManager;->TAG:Ljava/lang/String;
+-
+-    const-string v1, "getHdmVersion() on HdmManager.java"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    const-string v0, "ro.vendor.hdm.version.tlc"
 -
 -    const-string v1, "none"
 -
 -    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 -
--    move-result-object v2
+-    move-result-object v0
 -
--    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 -
 -    move-result v2
 -
 -    if-nez v2, :cond_0
 -
--    new-instance v2, Ljava/lang/StringBuilder;
+-    goto :goto_0
 -
--    const-string v3, "HDM_VERSION - "
+-    :cond_0
+-    const-string v0, "HDM_VERSION"
 -
--    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-    :goto_0
+-    const-string v2, "ro.vendor.hdm.hdm_supported_subsystem"
 -
--    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-    invoke-static {v2, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v3
+-
+-    if-nez v3, :cond_1
+-
+-    new-instance v3, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v0, " - "
+-
+-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-static {v2, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 -
 -    move-result-object v0
 -
--    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 -
--    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 -
 -    move-result-object v0
 -
 -    return-object v0
 -
--    :cond_0
--    const-string v0, "HDM_VERSION - HDM_POLICY_TYPE"
+-    :cond_1
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v0, " - HDM_POLICY_TYPE"
+-
+-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
++    .locals 1
++
 +    const/4 v0, 0x0
  
      return-object v0
  .end method
+
+-- 
+2.51.0

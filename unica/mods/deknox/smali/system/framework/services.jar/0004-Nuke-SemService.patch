@@ -8,10 +8,9 @@ Signed-off-by: ExtremeXT <75576145+ExtremeXT@users.noreply.github.com>
 .../SystemServer$$ExternalSyntheticLambda10.smali  | 23 ----------------------
  1 file changed, 23 deletions(-)
 
-diff --git a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda10.smali b/smali/com/android/server/SystemServer$$ExternalSyntheticLambda10.smali
-index 9d32eb3..dabfc0c 100644
---- a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda10.smali
-+++ b/smali/com/android/server/SystemServer$$ExternalSyntheticLambda10.smali
+diff --git a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali b/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali
+--- a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali
++++ b/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali
 @@ -26,29 +26,6 @@
  
      move-result-object v1
@@ -39,6 +38,9 @@ index 9d32eb3..dabfc0c 100644
 -    :goto_0
 -    invoke-virtual {v1}, Landroid/util/TimingsTraceLog;->traceEnd()V
 -
-     const-string/jumbo v2, "SemAuthnrService"
+     const-string v2, "Blockchain Service"
  
      invoke-virtual {v1, v2}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
+
+-- 
+2.51.0

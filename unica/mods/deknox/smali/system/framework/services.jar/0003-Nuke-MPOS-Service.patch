@@ -8,11 +8,10 @@ Signed-off-by: ExtremeXT <75576145+ExtremeXT@users.noreply.github.com>
 .../SystemServer$$ExternalSyntheticLambda10.smali  | 29 ----------------------
  1 file changed, 29 deletions(-)
 
-diff --git a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda10.smali b/smali/com/android/server/SystemServer$$ExternalSyntheticLambda10.smali
-index ed4497b..9d32eb3 100644
---- a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda10.smali
-+++ b/smali/com/android/server/SystemServer$$ExternalSyntheticLambda10.smali
-@@ -131,35 +131,6 @@
+diff --git a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali b/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali
+--- a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali
++++ b/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali
+@@ -162,35 +162,6 @@
      invoke-virtual {v1}, Landroid/util/TimingsTraceLog;->traceEnd()V
  
      :cond_0
@@ -48,3 +47,6 @@ index ed4497b..9d32eb3 100644
      const-string p0, "Email Keystore Service"
  
      invoke-virtual {v1, p0}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
+
+-- 
+2.51.0

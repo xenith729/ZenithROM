@@ -9,10 +9,9 @@ smali/com/android/server/SystemServer.smali | 6 +-----
  1 file changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/smali/com/android/server/SystemServer.smali b/smali/com/android/server/SystemServer.smali
-index 45327d6..f8482ec 100644
 --- a/smali/com/android/server/SystemServer.smali
 +++ b/smali/com/android/server/SystemServer.smali
-@@ -10092,11 +10092,7 @@
+@@ -10354,11 +10354,7 @@
  
      invoke-virtual {v2}, Landroid/util/TimingsTraceLog;->traceEnd()V
  
@@ -20,8 +19,11 @@ index 45327d6..f8482ec 100644
 -
 -    move-result v0
 -
--    if-nez v0, :cond_3a
-+    goto :cond_3a
+-    if-nez v0, :cond_3b
++    goto :cond_3b
  
      const-string/jumbo v0, "StartKnoxGuard"
  
+
+-- 
+2.51.0
