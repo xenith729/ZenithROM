@@ -1,4 +1,5 @@
 SOURCE_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$SOURCE_FIRMWARE")"
+TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")"
 
 if [[ "$(sha1sum "$WORK_DIR/system/system/apex/com.android.bt.apex" | cut -d " " -f 1)" != \
         "$(sha1sum "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/apex/com.android.bt.apex" | cut -d " " -f 1)" ]]; then
@@ -239,12 +240,29 @@ else
     fi
 fi
 
-# VaultKeeper 지원 비활성화
-# 패치 전: [tbnz w8, #0, #0xXXXXXX]
-# 패치 후: [b #0xXXXXXX]
-LOG "- apex_payload/lib64/libbluetooth_jni.so에 \"56523948050037330080\" 값을 \"5652392a000014330080\" 값으로 패치 중..."
-HEX_PATCH "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" \
-    "56523948050037330080" "5652392a000014330080" > /dev/null
+# VaultKeeper
+SOURCE_LIB="$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/lib64"
+TARGET_LIB="$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64"
+PAYLOAD_LIB="$TMP_DIR/unknown/apex_payload/lib64"
+LOG "- VaultKeeper 라이브러리 교체 중..."
+
+rm -f "$PAYLOAD_LIB/libvkmanager.so"
+
+cp -f "$TARGET_LIB/libvkmanager.so" "$PAYLOAD_LIB/"
+cp -f "$TARGET_LIB/vendor.samsung.hardware.security.vaultkeeper@2.0.so" "$PAYLOAD_LIB/"
+cp -f "$SOURCE_LIB/libhidlbase.so" "$PAYLOAD_LIB/"
+
+for lib in \
+    libvkmanager.so \
+    vendor.samsung.hardware.security.vaultkeeper@2.0.so \
+    libhidlbase.so; do
+
+    sed -i "\|^lib64/${lib//./\\.} |d" "$TMP_DIR/unknown/fs_config-apex_payload"
+    sed -i "\|^/lib64/${lib//./\\.} |d" "$TMP_DIR/unknown/file_context-apex_payload"
+
+    echo "lib64/$lib 0 0 644 capabilities=0x0" >> "$TMP_DIR/unknown/fs_config-apex_payload"
+    echo "/lib64/$lib u:object_r:system_lib_file:s0" >> "$TMP_DIR/unknown/file_context-apex_payload"
+done
 
 BUILD_APK_IN_APEX "$BT_APK_IN_APEX"
 BUILD_APK_IN_APEX "$TMP_DIR/unknown/apex_payload/javalib/framework-bluetooth.jar"
