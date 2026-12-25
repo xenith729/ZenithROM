@@ -18,14 +18,14 @@ fi
 # 2026 오디오 팩
 LOG_STEP_IN "- 2026 오디오 팩 추가 중..."
 DELETE_FROM_WORK_DIR "system" "system/hidden/INTERNAL_SDCARD/Music/Samsung/Over_the_Horizon.m4a"
-ADD_TO_WORK_DIR "gts12pwifixx" "system" \
+ADD_TO_WORK_DIR "m2sksx" "system" \
     "system/hidden/INTERNAL_SDCARD/Music/Samsung/Over_the_Horizon.m4a" 0 0 644 "u:object_r:system_file:s0"
 DELETE_FROM_WORK_DIR "system" "system/media/audio/notifications"
 DELETE_FROM_WORK_DIR "system" "system/media/audio/ringtones"
 if $TARGET_AUDIO_SUPPORT_ACH_RINGTONE; then
-    ADD_TO_WORK_DIR "gts12pwifixx" "system" "system/etc/ringtones_count_list.txt" 0 0 644 "u:object_r:system_file:s0"
-    ADD_TO_WORK_DIR "gts12pwifixx" "system" "system/media/audio/notifications" 0 0 755 "u:object_r:system_file:s0"
-    ADD_TO_WORK_DIR "gts12pwifixx" "system" "system/media/audio/ringtones" 0 0 755 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "m2sksx" "system" "system/etc/ringtones_count_list.txt" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "m2sksx" "system" "system/media/audio/notifications" 0 0 755 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "m2sksx" "system" "system/media/audio/ringtones" 0 0 755 "u:object_r:system_file:s0"
     SET_PROP "vendor" "ro.config.ringtone" "ACH_Galaxy_Bells.ogg"
     SET_PROP "vendor" "ro.config.notification_sound" "ACH_Brightline.ogg"
     SET_PROP "vendor" "ro.config.alarm_alert" "ACH_Morning_Xylophone.ogg"
@@ -41,7 +41,7 @@ else
     SET_PROP "vendor" "ro.config.ringtone_2" "Atomic_Bell.ogg"
     SET_PROP "vendor" "ro.config.notification_sound_2" "Three_Star.ogg"
 fi
-ADD_TO_WORK_DIR "gts12pwifixx" "system" \
+ADD_TO_WORK_DIR "m2sksx" "system" \
     "system/media/audio/ui/Media_preview_Over_the_horizon.ogg" 0 0 644 "u:object_r:system_file:s0"
 SET_PROP "vendor" "ro.config.media_sound" "Media_preview_Over_the_horizon.ogg"
 APPLY_PATCH "system" "system/priv-app/SecSoundPicker/SecSoundPicker.apk" \
