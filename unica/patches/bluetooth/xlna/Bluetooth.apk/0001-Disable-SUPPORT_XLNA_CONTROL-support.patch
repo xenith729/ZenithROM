@@ -4,41 +4,33 @@ Date: Thu, 23 Jul 2026 17:59:07 +0200
 Subject: [PATCH] Disable SUPPORT_XLNA_CONTROL support
 
 ---
- .../bluetooth/btservice/AdapterService.smali  |  8 --
- .../com/android/bluetooth/le_scan/ScanManager.smali | 45 +---
- 2 files changed, 3 insertions(+), 56 deletions(-)
-
+ .../bluetooth/btservice/AdapterService.smali       |  8 -----
+ .../android/bluetooth/le_scan/ScanManager.smali    | 40 +---------------------
+ 2 files changed, 1 insertion(+), 47 deletions(-)
 diff --git a/smali/com/android/bluetooth/btservice/AdapterService.smali b/smali/com/android/bluetooth/btservice/AdapterService.smali
-index 0000000..0000000 100644
+index 24d2cfd..caec557 100644
 --- a/smali/com/android/bluetooth/btservice/AdapterService.smali
 +++ b/smali/com/android/bluetooth/btservice/AdapterService.smali
-@@ -15553,18 +15553,10 @@
+@@ -16311,14 +16311,6 @@
  
-     iput-object p0, v6, Lcom/android/bluetooth/btservice/AdapterService;->mTelephonyManager:Landroid/telephony/TelephonyManager;
+     invoke-virtual {p0}, Lcom/android/bluetooth/btservice/AdapterService;->sarBackoffEnable()V
  
-     invoke-virtual {v6}, Lcom/android/bluetooth/btservice/AdapterService;->sarBackoffEnable()V
- 
--    iget-object p0, v6, Lcom/android/bluetooth/btservice/AdapterService;->mSensorManager:Landroid/hardware/SensorManager;
+-    iget-object v0, p0, Lcom/android/bluetooth/btservice/AdapterService;->mSensorManager:Landroid/hardware/SensorManager;
 -
--    invoke-virtual {p0, v4}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
+-    invoke-virtual {v0, v11}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
 -
--    move-result-object p0
+-    move-result-object v0
 -
--    iput-object p0, v6, Lcom/android/bluetooth/btservice/AdapterService;->mAccelerSensor:Landroid/hardware/Sensor;
+-    iput-object v0, p0, Lcom/android/bluetooth/btservice/AdapterService;->mAccelerSensor:Landroid/hardware/Sensor;
 -
      invoke-static {}, Lcom/android/bluetooth/btservice/AdapterService;->invalidateBluetoothCaches()V
  
-     new-instance p0, Lcom/android/bluetooth/btservice/AdapterService$2;
- 
-     invoke-direct {p0, v6}, Lcom/android/bluetooth/btservice/AdapterService$2;-><init>(Lcom/android/bluetooth/btservice/AdapterService;)V
-
+     invoke-virtual {p0}, Lcom/android/bluetooth/btservice/AdapterService;->cacheLeAudioAllowlistDevicesFromProp()V
 diff --git a/smali/com/android/bluetooth/le_scan/ScanManager.smali b/smali/com/android/bluetooth/le_scan/ScanManager.smali
-index 0000000..0000000 100644
+index d809af6..1d6ab8e 100644
 --- a/smali/com/android/bluetooth/le_scan/ScanManager.smali
 +++ b/smali/com/android/bluetooth/le_scan/ScanManager.smali
-@@ -10456,51 +10456,11 @@
-     :cond_2
-     return-void
+@@ -7824,45 +7824,7 @@
  .end method
  
  .method public startLNAControl(II)V
@@ -57,13 +49,11 @@ index 0000000..0000000 100644
 -    return-void
 -
 -    :cond_0
--    invoke-virtual {p0}, Lcom/android/bluetooth/le_scan/ScanManager;->isScreenOn()Z
--
--    move-result v0
+-    iget-boolean v0, p0, Lcom/android/bluetooth/le_scan/ScanManager;->mScreenOn:Z
 -
 -    if-nez v0, :cond_1
 -
--    invoke-static {p1, p2}, Lcom/android/bluetooth/le_scan/ScanManager;->getDutyCycle(II)I
+-    invoke-static {p1, p2}, Lcom/samsung/ble/SecScanUtil;->getDutyCycle(II)I
 -
 -    move-result p1
 -
@@ -87,8 +77,5 @@ index 0000000..0000000 100644
  
      return-void
  .end method
- 
- .method public final startOffloadScan()V
-
 -- 
 2.55.0
