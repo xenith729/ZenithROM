@@ -10,12 +10,10 @@ SMALI_PATCH "system" "system/framework/framework.jar" \
     'ro.product.device' \
     'ro.product.vendor.device'
 
-# shellcheck disable=SC2016
 # RescueParty 비활성화
 SMALI_PATCH "system" "system/framework/services.jar" \
-    "smali/com/android/server/RescueParty.smali" "return" \
-    '-$$Nest$smisDisabled()Z' \
-    'true'
+    "smali/com/android/server/SecRescueParty.smali" "null" \
+    'secRescuePartyRegisterHealthObserver(Landroid/content/Context;)V'
 
 # FreecessController에서 더 나은 모델 감지
 SMALI_PATCH "system" "system/framework/services.jar" \
