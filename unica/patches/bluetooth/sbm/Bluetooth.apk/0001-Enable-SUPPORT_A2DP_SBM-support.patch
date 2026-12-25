@@ -4,23 +4,23 @@ Date: Thu, 23 Jul 2026 17:56:32 +0200
 Subject: [PATCH] Enable SUPPORT_A2DP_SBM support
 
 ---
- .../android/bluetooth/a2dp/A2dpService.smali  | 4 +++-
- 1 file changed, 2 insertions(+)
+ smali/com/android/bluetooth/a2dp/A2dpService.smali | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/smali/com/android/bluetooth/a2dp/A2dpService.smali b/smali/com/android/bluetooth/a2dp/A2dpService.smali
 index 855e311..c94b325 100644
 --- a/smali/com/android/bluetooth/a2dp/A2dpService.smali
 +++ b/smali/com/android/bluetooth/a2dp/A2dpService.smali
-@@ -935,7 +935,9 @@
-     new-instance p1, Lcom/android/bluetooth/a2dp/A2dpSbmManager;
+@@ -905,7 +905,9 @@
+     iget-object p3, p0, Lcom/android/bluetooth/a2dp/A2dpService;->mAudioManager:Landroid/media/AudioManager;
  
-     iget-object p2, p0, Lcom/android/bluetooth/a2dp/A2dpService;->mAudioManager:Landroid/media/AudioManager;
+     invoke-virtual {p0}, Lcom/android/bluetooth/profile/ProfileService;->getAdapterService()Lcom/android/bluetooth/btservice/AdapterService;
  
-     iget-object p3, p0, Lcom/android/bluetooth/btservice/ProfileService;->mAdapterService:Lcom/android/bluetooth/btservice/AdapterService;
+     move-result-object p4
  
-+    const/4 v1, 0x1
++    const/4 p1, 0x1
 +
-     invoke-direct {p1, v1, p2, p3}, Lcom/android/bluetooth/a2dp/A2dpSbmManager;-><init>(ZLandroid/media/AudioManager;Lcom/android/bluetooth/btservice/AdapterService;)V
-
+     invoke-direct {p2, p1, p3, p4}, Lcom/android/bluetooth/a2dp/A2dpSbmManager;-><init>(ZLandroid/media/AudioManager;Lcom/android/bluetooth/btservice/AdapterService;)V
+ 
 -- 
 2.55.0
