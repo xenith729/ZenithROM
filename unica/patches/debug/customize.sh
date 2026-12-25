@@ -7,7 +7,18 @@ if ! $DEBUG; then
 fi
 
 # 캐시 파티션에 logcat 저장
-ADD_TO_WORK_DIR "$MODPATH" "vendor" "etc/init/init.debug.rc" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "$MODPATH" "vendor" "etc/init/init.debug.rc" 0 0 644 "u:object_r:vendor_configs_file:s0"
+
+PLAT_POLICY="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
+if [ -f "$PLAT_POLICY" ] && ! grep -q "ZenithROM logcat_cache" "$PLAT_POLICY"; then
+    {
+        echo ""
+        echo "; ZenithROM logcat_cache"
+        echo "(allow shell cache_file (dir (search open read getattr write add_name remove_name)))"
+        echo "(allow shell cache_file (file (open read write create getattr map ioctl unlink append)))"
+    } >> "$PLAT_POLICY"
+fi
+unset PLAT_POLICY
 
 # 부팅 중 adbd 시작
 # https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/dev/how_adbd_starts.md
