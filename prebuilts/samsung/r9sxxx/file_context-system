@@ -36,3 +36,8 @@
 /system/lib64/libgui\.so u:object_r:system_lib_file:s0
 /system/lib64/libhwui\.so u:object_r:system_lib_file:s0
 /system/lib64/libui\.so u:object_r:system_lib_file:s0
+/system/saiv u:object_r:system_file:s0
+/system/saiv/smartcropping_2\.0 u:object_r:system_file:s0
+/system/saiv/smartcropping_2\.0/db u:object_r:system_file:s0
+/system/saiv/smartcropping_2\.0/db/smartcrop_saliency_deploy\.prototxt u:object_r:system_file:s0
+/system/saiv/smartcropping_2\.0/db/smartcrop_saliency_train u:object_r:system_file:s0
