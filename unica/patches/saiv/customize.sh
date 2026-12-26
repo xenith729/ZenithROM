@@ -170,42 +170,24 @@ if [[ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_DOCUMENTSCAN_S
                 [ "$TARGET_PLATFORM_SDK_VERSION" -lt "$SOURCE_PLATFORM_SDK_VERSION" ]; then
             ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" \
                 "system" "system/saiv/image_understanding/db/smartscan_rectifier/deep_dewarp_cnn.sni" 0 0 644 "u:object_r:system_file:s0"
-            if [ -f "$FW_DIR/$SOURCE_FIRMWARE_PATH/vendor/saiv/image_understanding/db/smartscan_rectifier/deep_dewarp_cnn.onnx" ]; then
-                ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" \
-                    "vendor" "saiv/image_understanding/db/smartscan_rectifier/deep_dewarp_cnn.onnx" 0 0 644 "u:object_r:vendor_snap_file:s0"
-            else
-                LOG "- 소스 펌웨어에 deep_dewarp_cnn.onnx가 존재하지 않습니다; 타겟 모델을 사용합니다"
-            fi
-        fi
-    else
-        if [ -d "$WORK_DIR/system/system/saiv/image_understanding/db/smartscan_rectifier" ]; then
-            DELETE_FROM_WORK_DIR "system" "system/saiv/image_understanding/db/smartscan_rectifier"
-        fi
-        if [ -d "$WORK_DIR/vendor/saiv/image_understanding/db/smartscan_rectifier" ]; then
-            DELETE_FROM_WORK_DIR "vendor" "saiv/image_understanding/db/smartscan_rectifier"
         fi
     fi
 fi
 
 # SEC_PRODUCT_FEATURE_VISION_CONFIG_SMART_CROPPING_SOLUTION
-if [ -d "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/saiv/smartcropping_2.0/db" ]; then
-    if [ ! -d "$WORK_DIR/system/system/saiv/smartcropping_2.0" ] || \
-            [ "$TARGET_PLATFORM_SDK_VERSION" -lt "$SOURCE_PLATFORM_SDK_VERSION" ]; then
-        if [ -d "$WORK_DIR/system/system/saiv/smartcropping_2.0" ]; then
-            DELETE_FROM_WORK_DIR "system" "system/saiv/smartcropping_2.0"
-        fi
-        ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/saiv/smartcropping_2.0/db/smartcrop_saliency_deploy.prototxt" 0 0 644 "u:object_r:system_file:s0"
-        ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/saiv/smartcropping_2.0/db/smartcrop_saliency_train" 0 0 644 "u:object_r:system_file:s0"
+if [ ! -d "$WORK_DIR/system/system/saiv/smartcropping_2.0" ] || \
+        [ "$TARGET_PLATFORM_SDK_VERSION" -lt "$SOURCE_PLATFORM_SDK_VERSION" ]; then
+    if [ -d "$WORK_DIR/system/system/saiv/smartcropping_2.0" ]; then
+        DELETE_FROM_WORK_DIR "system" "system/saiv/smartcropping_2.0"
     fi
+    ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/saiv/imageCropper" 0 2000 755 "u:object_r:system_file:s0"
 fi
-if [ -f "$FW_DIR/$SOURCE_FIRMWARE_PATH/vendor/saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite" ]; then
-    if [ ! -d "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector" ] || \
-            [ "$TARGET_PLATFORM_SDK_VERSION" -lt "$SOURCE_PLATFORM_SDK_VERSION" ]; then
-        if [ -d "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector" ]; then
-            DELETE_FROM_WORK_DIR "vendor" "saiv/image_understanding/db/sce_detector"
-        fi
-        ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite" 0 0 644 "u:object_r:vendor_snap_file:s0"
+if [ ! -d "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector" ] || \
+        [ "$TARGET_PLATFORM_SDK_VERSION" -lt "$SOURCE_PLATFORM_SDK_VERSION" ]; then
+    if [ -d "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector" ]; then
+        DELETE_FROM_WORK_DIR "vendor" "saiv/image_understanding/db/sce_detector"
     fi
+    ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/saiv/imageCropper" 0 2000 755 "u:object_r:system_file:s0"
 fi
 
 # SEC_PRODUCT_FEATURE_CAMERA_CONFIG_STRIDE_OCR_VERSION
