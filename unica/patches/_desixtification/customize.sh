@@ -140,7 +140,6 @@ if compgen -G "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib/*.so" > /dev/null
 
     ADD_TO_WORK_DIR "r11sxxx" "system" "system/apex/com.android.i18n.apex"
     ADD_TO_WORK_DIR "r11sxxx" "system" "system/apex/com.android.runtime.apex"
-    ADD_TO_WORK_DIR "r11sxxx" "system" "system/apex/com.google.android.tzdata6.apex"
     ADD_TO_WORK_DIR "r11sxxx" "system" "system/bin/bootstrap/linker"
     ADD_TO_WORK_DIR "r11sxxx" "system" "system/bin/bootstrap/linker_asan"
     LOG_STEP_OUT
