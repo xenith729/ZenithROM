@@ -94,4 +94,12 @@ else
     fi
 fi
 
+for POLICY in "siop_default" "ssrm_default" "$TARGET_DVFSAPP_CONFIG_SSRM_POLICY_FILENAME"; do
+    POLICY="$APKTOOL_DIR/system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk/assets/$POLICY.xml"
+    if [ -f "$POLICY" ]; then
+        sed -i -E '/<(MW|DEX)[[:space:]]/d' "$POLICY"
+    fi
+done
+unset POLICY
+
 unset -f _LOG
