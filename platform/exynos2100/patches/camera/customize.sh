@@ -15,6 +15,7 @@ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libsnap_aidl.snap.sams
 DELETE_FROM_WORK_DIR "system" "system/lib64/libenn_wrapper_system.so"
 
 # 카메라 라이브러리 추가
+ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libeden_rt_stub.edensdk.samsung.so" 0 0 655 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libFacialStickerEngine.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libFood.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 EVAL "echo \"libFood.camera.samsung.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-camera.samsung.txt\""
