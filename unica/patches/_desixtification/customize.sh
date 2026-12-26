@@ -48,7 +48,7 @@ BUILD_RUNTIME_APEX() {
     local CERT_PREFIX="aosp"
     local SALT
 
-    LOG_STEP_IN "- 64-bit linkerconfig가 일치하는 혼합 runtime APEX 빌드 중..."
+    LOG_STEP_IN "- runtime APEX 수정 중..."
 
     rm -rf "$TMP_ROOT" "$TMP_SOURCE"
 
