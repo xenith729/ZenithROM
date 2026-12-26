@@ -75,7 +75,6 @@ app/YouTube
 priv-app/AndroidDeveloperVerifier
 priv-app/FamilyLinkParentalControls
 "
-
 SYSTEM_DEBLOAT+="
 system/app/GooglePrintRecommendationService
 system/app/LiveTranscribe
@@ -84,6 +83,9 @@ system/app/VoiceAccess
 system/etc/sysconfig/preinstalled-packages-com.google.android.apps.accessibility.voiceaccess.xml
 system/etc/sysconfig/feature-a11y-preload.xml
 system/etc/sysconfig/feature-a11y-preload-voacc.xml
+"
+SYSTEM_EXT_DEBLOAT+="
+priv-app/GoogleFeedback
 "
 
 # HwModuleTest
