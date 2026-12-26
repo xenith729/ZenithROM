@@ -6,5 +6,5 @@ service logcat_cache /system/bin/logcat -b all -f /cache/logcat.txt -v threadtim
     class main
     user root
     group system
-    seclabel u:r:shell:s0
+    seclabel u:r:su:s0
     disabled
