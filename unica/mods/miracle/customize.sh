@@ -57,6 +57,17 @@ SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_VIDEO_CONFIG_VIDEO_CLIPPING_MO
     "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_VIDEO_CONFIG_VIDEO_CLIPPING_MODE"),unifiedclipper,foundational_segmentation"
 LOG_STEP_OUT
 
+# AI Core
+LOG_STEP_IN "- Samsung AI Core 수정 중..."
+DECODE_APK "system" "system/priv-app/SamsungAiCore/SamsungAiCore.apk"
+LOG "libSSNeuralCoreVNDK.so 패치 중..."
+HEX_PATCH "$APKTOOL_DIR/system/priv-app/SamsungAiCore/SamsungAiCore.apk/lib/arm64-v8a/libSSNeuralCoreVNDK.so" \
+    "88020012" "28008052" > /dev/null
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "lib64/libenn_user_lib.so" 0 0 644 "u:object_r:vendor_file:s0"
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "lib64/libenn_engine_lib.so" 0 0 644 "u:object_r:vendor_file:s0"
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "lib64/libenn_common_utils.so" 0 0 644 "u:object_r:vendor_file:s0"
+LOG_STEP_OUT
+
 # Log 촬영
 if grep -q "SUPPORT_LOG_VIDEO" "$WORK_DIR/system/system/cameradata/camera-feature.xml" 2> /dev/null; then
     LOG_STEP_IN "- Log 촬영 활성화 중..."
@@ -87,13 +98,6 @@ SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_DPU_READBACK"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_TOUCH_FAST_RESPONSE" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_MMFW_SUPPORT_VIDEOSERACH" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_MMFW_SUPPORT_VIDEO_SEARCH" "TRUE"
-LOG_STEP_OUT
-
-# AI Core
-DECODE_APK "system" "system/priv-app/SamsungAiCore/SamsungAiCore.apk"
-LOG_STEP_IN "- libSSNeuralCoreVNDK.so 패치 중..."
-HEX_PATCH "$APKTOOL_DIR/system/priv-app/SamsungAiCore/SamsungAiCore.apk/lib/arm64-v8a/libSSNeuralCoreVNDK.so" \
-    "88020012" "28008052" > /dev/null
 LOG_STEP_OUT
 
 unset TARGET_FIRMWARE_PATH TARGET_SCREEN_RESOLUTION
