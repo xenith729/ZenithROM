@@ -40,15 +40,56 @@ EXTRACT_APEX_PAYLOAD() {
     rm -rf "$TMP_ROOT/tmp_out" "$TMP_ROOT/unknown/apex_payload.img"
 }
 
-BUILD_RUNTIME_APEX() {
+REPLACE_RUNTIME_APEX() {
+    local TMP_ROOT="$1"
+    local TMP_SOURCE="$2"
+
+    LOG "- /bin/linkerconfig 교체 중..."
+    cp -f "$TMP_SOURCE/unknown/apex_payload/bin/linkerconfig" \
+        "$TMP_ROOT/unknown/apex_payload/bin/linkerconfig"
+}
+
+REPLACE_I18N_APEX() {
+    local TMP_ROOT="$1"
+    local TMP_SOURCE="$2"
+    local BASE_STEM SOURCE_STEM LIST
+
+    LOG "- 64-bit ICU 라이브러리 교체 중..."
+    cp -a "$TMP_SOURCE/unknown/apex_payload/lib64/." "$TMP_ROOT/unknown/apex_payload/lib64/"
+
+    LOG "- core-icu4j.jar 교체 중..."
+    cp -f "$TMP_SOURCE/unknown/apex_payload/javalib/core-icu4j.jar" \
+        "$TMP_ROOT/unknown/apex_payload/javalib/core-icu4j.jar"
+
+    LOG "- ICU 데이터 추가 중..."
+    cp -f "$TMP_SOURCE/unknown/apex_payload/etc/icu/"*.dat \
+        "$TMP_ROOT/unknown/apex_payload/etc/icu/"
+
+    BASE_STEM="$(basename "$(find "$TMP_ROOT/unknown/apex_payload/etc/icu" -maxdepth 1 -name "icudt*.dat"
+        head -n 1)" .dat)"
+    SOURCE_STEM="$(basename "$(find "$TMP_SOURCE/unknown/apex_payload/etc/icu" -maxdepth 1 -name "icudt*.dat"
+        head -n 1)" .dat)"
+    if [[ "$BASE_STEM" != "$SOURCE_STEM" ]]; then
+        for LIST in file_context-apex_payload fs_config-apex_payload; do
+            grep -F "$BASE_STEM" "$TMP_ROOT/unknown/$LIST" \
+                | sed "s|$BASE_STEM|$SOURCE_STEM|g" >> "$TMP_ROOT/unknown/$LIST"
+            sort -o "$TMP_ROOT/unknown/$LIST" "$TMP_ROOT/unknown/$LIST"
+        done
+    fi
+}
+
+BUILD_MIXED_APEX() {
     local APEX="$1"
     local SOURCE_APEX="$2"
-    local TMP_ROOT="$TMP_DIR/runtime_apex"
-    local TMP_SOURCE="$TMP_DIR/runtime_apex_source"
+    local APEX_KEY="$3"
+    local REPLACE_FUNC="$4"
+    local APEX_NAME="${APEX##*/}"
+    local TMP_ROOT="$TMP_DIR/${APEX_NAME%.apex}_apex"
+    local TMP_SOURCE="$TMP_DIR/${APEX_NAME%.apex}_apex_source"
     local CERT_PREFIX="aosp"
     local SALT
 
-    LOG_STEP_IN "- runtime APEX 수정 중..."
+    LOG_STEP_IN "- ${APEX_KEY} 혼합 APEX 빌드 중..."
 
     rm -rf "$TMP_ROOT" "$TMP_SOURCE"
 
@@ -60,9 +101,7 @@ BUILD_RUNTIME_APEX() {
     EXTRACT_APEX_PAYLOAD "$TMP_ROOT"
     EXTRACT_APEX_PAYLOAD "$TMP_SOURCE"
 
-    LOG "- /bin/linkerconfig 교체 중..."
-    cp -f "$TMP_SOURCE/unknown/apex_payload/bin/linkerconfig" \
-        "$TMP_ROOT/unknown/apex_payload/bin/linkerconfig"
+    "$REPLACE_FUNC" "$TMP_ROOT" "$TMP_SOURCE"
     rm -rf "$TMP_SOURCE"
 
     LOG "- apex_payload.img 빌드 중..."
@@ -76,7 +115,7 @@ BUILD_RUNTIME_APEX() {
     # https://android.googlesource.com/platform/system/apex/+/refs/tags/android-16.0.0_r4/apexer/apexer.py#689
     SALT="$(sha256sum "$TMP_ROOT/unknown/apex_manifest.pb" | cut -d " " -f 1)"
     # https://android.googlesource.com/platform/system/apex/+/refs/tags/android-16.0.0_r4/apexer/apexer.py#682
-    EVAL "avbtool add_hashtree_footer --do_not_generate_fec --algorithm \"SHA256_RSA4096\" --hash_algorithm \"sha256\" --key \"$SRC_DIR/security/avb/testkey_rsa4096.pem\" --prop \"apex.key:com.android.runtime\" --salt \"$SALT\" --image \"$TMP_ROOT/unknown/apex_payload.img\""
+    EVAL "avbtool add_hashtree_footer --do_not_generate_fec --algorithm \"SHA256_RSA4096\" --hash_algorithm \"sha256\" --key \"$SRC_DIR/security/avb/testkey_rsa4096.pem\" --prop \"apex.key:$APEX_KEY\" --salt \"$SALT\" --image \"$TMP_ROOT/unknown/apex_payload.img\""
     # https://android.googlesource.com/platform/build/+/refs/tags/android-16.0.0_r4/tools/releasetools/common.py#3775
     EVAL "avbtool extract_public_key --key \"$SRC_DIR/security/avb/testkey_rsa4096.pem\" --output \"$TMP_ROOT/unknown/apex_pubkey\""
 
@@ -111,9 +150,15 @@ if compgen -G "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib/*.so" > /dev/null
     ADD_TO_WORK_DIR "r11sxxx" "system" "system/bin/bootstrap/linker_asan"
     LOG_STEP_OUT
 
-    BUILD_RUNTIME_APEX \
+    BUILD_MIXED_APEX \
         "$WORK_DIR/system/system/apex/com.android.runtime.apex" \
-        "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/apex/com.android.runtime.apex"
+        "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/apex/com.android.runtime.apex" \
+        "com.android.runtime" "REPLACE_RUNTIME_APEX"
+
+    BUILD_MIXED_APEX \
+        "$WORK_DIR/system/system/apex/com.android.i18n.apex" \
+        "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/apex/com.android.i18n.apex" \
+        "com.android.i18n" "REPLACE_I18N_APEX"
 
     LOG_STEP_IN "- 심볼릭 링크 생성 중..."
     ln -sf "/apex/com.android.runtime/bin/linker" "$WORK_DIR/system/system/bin/linker"
@@ -144,4 +189,4 @@ if compgen -G "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib/*.so" > /dev/null
 fi
 
 unset SOURCE_FIRMWARE_PATH
-unset -f EXTRACT_APEX_PAYLOAD BUILD_RUNTIME_APEX
+unset -f EXTRACT_APEX_PAYLOAD REPLACE_RUNTIME_APEX REPLACE_I18N_APEX BUILD_MIXED_APEX
