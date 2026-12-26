@@ -44,7 +44,6 @@ REPLACE_RUNTIME_APEX() {
     local TMP_ROOT="$1"
     local TMP_SOURCE="$2"
 
-    LOG "- /bin/linkerconfig 교체 중..."
     cp -f "$TMP_SOURCE/unknown/apex_payload/bin/linkerconfig" \
         "$TMP_ROOT/unknown/apex_payload/bin/linkerconfig"
 }
@@ -54,22 +53,18 @@ REPLACE_I18N_APEX() {
     local TMP_SOURCE="$2"
     local BASE_STEM SOURCE_STEM LIST
 
-    LOG "- 64-bit ICU 라이브러리 교체 중..."
     cp -a "$TMP_SOURCE/unknown/apex_payload/lib64/." "$TMP_ROOT/unknown/apex_payload/lib64/"
 
-    LOG "- core-icu4j.jar 교체 중..."
     cp -f "$TMP_SOURCE/unknown/apex_payload/javalib/core-icu4j.jar" \
         "$TMP_ROOT/unknown/apex_payload/javalib/core-icu4j.jar"
 
-    LOG "- ICU 데이터 추가 중..."
+    BASE_STEM="$(grep -o 'icudt[0-9]*l' "$TMP_ROOT/unknown/fs_config-apex_payload" | head -n 1)"
+    SOURCE_STEM="$(basename "$(find "$TMP_SOURCE/unknown/apex_payload/etc/icu" -maxdepth 1 -name "icudt*.dat" | head -n 1)" .dat)"
+
     cp -f "$TMP_SOURCE/unknown/apex_payload/etc/icu/"*.dat \
         "$TMP_ROOT/unknown/apex_payload/etc/icu/"
 
-    BASE_STEM="$(basename "$(find "$TMP_ROOT/unknown/apex_payload/etc/icu" -maxdepth 1 -name "icudt*.dat"
-        head -n 1)" .dat)"
-    SOURCE_STEM="$(basename "$(find "$TMP_SOURCE/unknown/apex_payload/etc/icu" -maxdepth 1 -name "icudt*.dat"
-        head -n 1)" .dat)"
-    if [[ "$BASE_STEM" != "$SOURCE_STEM" ]]; then
+    if [[ -n "$BASE_STEM" && "$BASE_STEM" != "$SOURCE_STEM" ]]; then
         for LIST in file_context-apex_payload fs_config-apex_payload; do
             grep -F "$BASE_STEM" "$TMP_ROOT/unknown/$LIST" \
                 | sed "s|$BASE_STEM|$SOURCE_STEM|g" >> "$TMP_ROOT/unknown/$LIST"
@@ -89,7 +84,7 @@ BUILD_MIXED_APEX() {
     local CERT_PREFIX="aosp"
     local SALT
 
-    LOG_STEP_IN "- ${APEX_KEY} 혼합 APEX 빌드 중..."
+    LOG_STEP_IN "- ${APEX_KEY} APEX 수정 중..."
 
     rm -rf "$TMP_ROOT" "$TMP_SOURCE"
 
