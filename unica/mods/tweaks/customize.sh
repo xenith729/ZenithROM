@@ -2,7 +2,7 @@
 LOG_STEP_IN "- SecSettings.apk에서 BSOH 활성화 중..."
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_BATTERY_SUPPORT_BSOH_SETTINGS" "TRUE"
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-    "smali/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryInfoUtils.smali" "return" \
+    "smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryInfoUtils.smali" "return" \
     'isAvailableBatteryRegulatory(Landroid/content/Context;)Z' \
     'true'
 LOG_STEP_OUT
