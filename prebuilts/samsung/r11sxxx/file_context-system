@@ -125,7 +125,7 @@
 /system/lib/libbinder_ndk\.so u:object_r:system_lib_file:s0
 /system/lib/libblas\.so u:object_r:system_lib_file:s0
 /system/lib/libbufferstats\.so u:object_r:system_lib_file:s0
-/system/lib/libc++\.so u:object_r:system_lib_file:s0
+/system/lib/libc\+\+\.so u:object_r:system_lib_file:s0
 /system/lib/libc\.so u:object_r:system_lib_file:s0
 /system/lib/libcamera_client\.so u:object_r:system_lib_file:s0
 /system/lib/libcamera_metadata\.so u:object_r:system_lib_file:s0
