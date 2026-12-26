@@ -44,6 +44,14 @@ ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib/vendor.samsung.hardware.biometrics
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib/vendor.samsung.hardware.biometrics.face@3.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
 
+LOG_STEP_IN "- HIDL security 라이브러리 추가 중..."
+DELETE_FROM_WORK_DIR "system" "system/lib64/libsec_semTlc.so"
+DELETE_FROM_WORK_DIR "system" "system/lib64/libsec_semAidl.so"
+ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libsec_semTlc.so"
+ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libsec_semHal.so"
+ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/vendor.samsung.hardware.security.sem@1.0.so"
+LOG_STEP_OUT
+
 LOG_STEP_IN "- keymaster 4.0 라이브러리 추가 중..."
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib/android.hardware.keymaster@3.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib/android.hardware.keymaster@4.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
