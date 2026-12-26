@@ -1,20 +1,10 @@
 # 설정에서 배터리 상세 정보 표시
 LOG_STEP_IN "- SecSettings.apk에서 BSOH 활성화 중..."
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_BATTERY_SUPPORT_BSOH_SETTINGS" "TRUE"
-
-DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
-
-FTP="
-system/priv-app/SecSettings/SecSettings.apk/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryRegulatoryPreferenceController.smali
-system/priv-app/SecSettings/SecSettings.apk/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/SecBatteryFirstUseDatePreferenceController.smali
-system/priv-app/SecSettings/SecSettings.apk/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/SecBatteryInfoFragment.smali
-"
-MODEL="$(GET_PROP "system" "ro.product.system.model")"
-
-for f in $FTP; do
-    sed -i "s/SM-A236B/$MODEL/g" "$APKTOOL_DIR/$f"
-done
-
+SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "smali/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryInfoUtils.smali" "return" \
+    'isAvailableBatteryRegulatory(Landroid/content/Context;)Z' \
+    'true'
 LOG_STEP_OUT
 
 # 디바이스 순정 모델 번호 표시
@@ -54,13 +44,19 @@ fi
 
 # build.prop 트윅
 SET_PROP "vendor" "persist.sys.fuse.passthrough.enable" "true"
-SET_PROP "vendor" "ro.apex.updatable" "true"
 SET_PROP "vendor" "ro.apk_verity.mode" "2"
 SET_PROP "vendor" "ro.incremental.enable" "yes"
+SET_PROP "product" "pm.dexopt.first-boot" "verify"
+SET_PROP "product" "pm.dexopt.boot-after-ota" "verify"
+SET_PROP "product" "pm.dexopt.boot-after-mainline-update" "verify"
+SET_PROP "product" "ro.lmk.use_psi" "true"
+SET_PROP "system" "apexd.config.use_fiemap" "false"
+SET_PROP "system" "dalvik.vm.dex2oat64.enabled" "true"
+SET_PROP "system" "dalvik.vm.systemuicompilerfilter" "speed"
+SET_PROP "system" "dalvik.vm.systemservercompilerfilter" "speed"
+SET_PROP "system" "debug.hwui.skia_atrace_enabled" "false"
+SET_PROP "system" "persist.device_config.runtime_native.usap_pool_enabled" "true"
 SET_PROP "system" "persist.device_config.activity_manager_native_boot.use_freezer" "true"
-SET_PROP "system" "persist.device_config.runtime_native_boot.iorap_perfetto_enable" "true"
-SET_PROP "system" "persist.sys.fuse.passthrough.enable" "true"
-SET_PROP "system" "ro.config.hw_quickpoweron" "true"
 
 # 워터마크 제거
 IMG_GEN_APPS="
