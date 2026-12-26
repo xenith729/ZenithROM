@@ -61,4 +61,14 @@ _FOR_EACH_EXYNOS_INIT "/setprop persist\.data\.df\.agg\.dl_size /d"
 _FOR_EACH_EXYNOS_INIT "/setprop ro\.crypto\.fuse_sdcard /d"
 LOG_STEP_OUT
 
+# ueventd.rc 위치 업데이트
+LOG_STEP_IN "- ueventd.rc 수정 중..."
+if [ -f "$WORK_DIR/vendor/ueventd.rc" ] &&
+    [ ! -f "$WORK_DIR/vendor/etc/ueventd.rc" ]; then
+    cp -p "$WORK_DIR/vendor/ueventd.rc" "$WORK_DIR/vendor/etc/ueventd.rc"
+    DELETE_FROM_WORK_DIR "vendor" "ueventd.rc"
+    SET_METADATA "vendor" "etc/ueventd.rc" 0 0 644 "u:object_r:vendor_configs_file:s0"
+fi
+LOG_STEP_OUT
+
 unset -f _FOR_EACH_EXYNOS_INIT _SED_DELETE_IF_EXISTS
