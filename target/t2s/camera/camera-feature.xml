@@ -239,29 +239,28 @@
     
     <!-- Extra features by Xenith -->
     <local name="SUPPORT_TAP_AND_HOLD_CAMERA_BUTTON" value="true" />
-    <local name="SUPPORT_BOKEH_FOCUSED_REGION" value="true"/>  
+    <local name="SUPPORT_BOKEH_FOCUSED_REGION" value="true"/>
     <local name="SUPPORT_VIDEO_BOKEH_EFFECT" value="true"/>
     <local name="SUPPORT_CONTROL_VIDEO_BOKEH_EFFECT_IN_RECORDING" value="true"/>
     <local name="SUPPORT_LIVE_FOCUS_BACK_CAMERA_ANGLE_CHANGE_BY_ZOOM" value="true"/>
     <local name="SUPPORT_PORTRAIT_FILTER" value="true" />
     <local name="SUPPORT_BEAUTY_BRIGHTEN" value="true"/>
-    <local name="SUPPORT_LIVE_BEAUTY_IN_AUTO_MODE" value="true"/>	
+    <local name="SUPPORT_LIVE_BEAUTY_IN_AUTO_MODE" value="true"/>
     <local name="SUPPORT_FILTER_COMBINE" value="true"/>
     <local name="SUPPORT_MOTION_PHOTO_BEFORE_AND_AFTER_AS_DEFAULT_CAPTURE_MODE" value="true"/>
     <local name="SUPPORT_VIDEO_AUTO_FPS" value="true"/>
-    <local name="SUPPORT_ZOOM_SHORTCUT_WITH_LENS_BUTTON" value="true"/>	
-    <local name="SUPPORT_VDIS_CENTER_CROP_FOR_PREVIEW_RECORDING" value="true" />	
-    <local name="SUPPORT_DOCUMENT_SCAN_NEW_CONCEPT" value="true"/>	
+    <local name="SUPPORT_ZOOM_SHORTCUT_WITH_LENS_BUTTON" value="true"/>
+    <local name="SUPPORT_VDIS_CENTER_CROP_FOR_PREVIEW_RECORDING" value="true" />
+    <local name="SUPPORT_DOCUMENT_SCAN_NEW_CONCEPT" value="true"/>
     <local name="KEEP_CHANGED_EV_AFTER_ZOOM" value="true"/>
     <local name="SUPPORT_QUICK_SHUTTER" value="true"/>
-    <local name="SUPPORT_PRO_VIDEO_TELE_LENS_60FPS" value="true"/>
     <local name="SUPPORT_PRO_WHITE_BALANCE_TINT" value="true"/>
     <local name="SUPPORT_BACK_TELE_PRO" value="true"/>
     <local name="SUPPORT_SINGLE_TAKE_FILTERED_VIDEOS" value="true"/>
     <local name="SUPPORT_SLOW_MOTION_MULTI_LENS" value="true"/>
     <local name="SUPPORT_POST_PICTURE_PROCESSING" value="true"/>
-    <local name="SUPPORT_FORCED_SHOT_INTERVAL_FOR_BACK_HIGH_RESOLUTION" value="true"/>	
-    <local name="SUPPORT_DISPLAY_FRAME_RATE_60HZ" value="true"/>	
+    <local name="SUPPORT_FORCED_SHOT_INTERVAL_FOR_BACK_HIGH_RESOLUTION" value="true"/>
+    <local name="SUPPORT_DISPLAY_FRAME_RATE_60HZ" value="true"/>
     <local name="SUPPORT_DEFAULT_HEVC" value="true"/>
     <local name="SUPPORT_VIDEO_HIGH_BITRATE" value="true"/>
     <local name="SUPPORT_VIDEO_AUTO_FPS_OPTION" value="true"/>
@@ -270,11 +269,11 @@
     <local name="SUPPORT_VIDEO_MODE_ZOOM_ROCKER" value="true"/>
     <local name="SUPPORT_LOG_VIDEO" value="true"/>
     <local name="SUPPORT_PREVIEW_LUT" value="true"/>
-    <local name="SUPPORT_STEREO_CAPTURE" value="true"/>	
+    <local name="SUPPORT_STEREO_CAPTURE" value="true"/>
     <local name="SUPPORT_ADVANCED_ZERO_SHUTTER_LAG" value="true"/>
     <local name="SUPPORT_FOOD_CROP_ZOOM_X2" value="true"/>
     <local name="SUPPORT_HYPER_LAPSE_CROP_ZOOM_X2" value="true"/>
-    <local name="SUPPORT_NIGHT_CROP_ZOOM_X2" value="true"/>	
+    <local name="SUPPORT_NIGHT_CROP_ZOOM_X2" value="true"/>
     <local name="SUPPORT_FRAME_WATERMARK" value="true"/>
     <local name="SUPPORT_CAMERA_ASSISTANT_ADAPTIVE_PIXEL" value="true"/>
     <local name="SUPPORT_CAMERA_ASSISTANT_ANAMORPHIC_LENS" value="true"/>
