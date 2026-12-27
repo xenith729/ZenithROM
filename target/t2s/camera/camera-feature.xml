@@ -243,6 +243,7 @@
     <local name="SUPPORT_VIDEO_BOKEH_EFFECT" value="true"/>
     <local name="SUPPORT_CONTROL_VIDEO_BOKEH_EFFECT_IN_RECORDING" value="true"/>
     <local name="SUPPORT_LIVE_FOCUS_BACK_CAMERA_ANGLE_CHANGE_BY_ZOOM" value="true"/>
+    <local name="SUPPORT_PORTRAIT_CROP_ZOOM_X2" value="false"/>
     <local name="SUPPORT_PORTRAIT_FILTER" value="true" />
     <local name="SUPPORT_BEAUTY_BRIGHTEN" value="true"/>
     <local name="SUPPORT_LIVE_BEAUTY_IN_AUTO_MODE" value="true"/>
@@ -271,15 +272,11 @@
     <local name="SUPPORT_PREVIEW_LUT" value="true"/>
     <local name="SUPPORT_STEREO_CAPTURE" value="true"/>
     <local name="SUPPORT_ADVANCED_ZERO_SHUTTER_LAG" value="true"/>
-    <local name="SUPPORT_FOOD_CROP_ZOOM_X2" value="true"/>
-    <local name="SUPPORT_HYPER_LAPSE_CROP_ZOOM_X2" value="true"/>
-    <local name="SUPPORT_NIGHT_CROP_ZOOM_X2" value="true"/>
     <local name="SUPPORT_FRAME_WATERMARK" value="true"/>
     <local name="SUPPORT_CAMERA_ASSISTANT_ADAPTIVE_PIXEL" value="true"/>
     <local name="SUPPORT_CAMERA_ASSISTANT_ANAMORPHIC_LENS" value="true"/>
     <local name="SUPPORT_CAMERA_ASSISTANT_ANAMORPHIC_LENS_HW_SCALER" value="true"/>
     <local name="SUPPORT_CAMERA_ASSISTANT_AUDIO_MONITORING" value="true"/>
-    <local name="SUPPORT_CAMERA_ASSISTANT_CROP_ZOOM_X2" value="true"/>
     <local name="SUPPORT_CAMERA_ASSISTANT_DIGITAL_ZOOM_UPSCALE" value="true"/>
     <local name="SUPPORT_CAMERA_ASSISTANT_DOF_ADAPTER" value="true"/>
     <local name="SUPPORT_CAMERA_ASSISTANT_STEREO_CAPTURE" value="true"/>
