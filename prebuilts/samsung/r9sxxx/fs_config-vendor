@@ -1,4 +1,12 @@
 vendor 0 0 755 capabilities=0x0
+vendor/etc 0 0 755 capabilities=0x0
+vendor/etc/saiv 0 0 755 capabilities=0x0
+vendor/etc/saiv/image_understanding 0 0 755 capabilities=0x0
+vendor/etc/saiv/image_understanding/db 0 0 755 capabilities=0x0
+vendor/etc/saiv/image_understanding/db/SS_segmenter 0 0 755 capabilities=0x0
+vendor/etc/saiv/image_understanding/db/SS_segmenter/SS_segmenter_cnn.info 0 0 644 capabilities=0x0
+vendor/etc/saiv/image_understanding/db/SS_segmenter/SS_segmenter_cnn.prototxt 0 0 644 capabilities=0x0
+vendor/etc/saiv/image_understanding/db/SS_segmenter/SS_segmenter_cnn_light.caffemodel 0 0 644 capabilities=0x0
 vendor/saiv 0 0 755 capabilities=0x0
 vendor/saiv/image_understanding 0 0 755 capabilities=0x0
 vendor/saiv/image_understanding/db 0 0 755 capabilities=0x0
