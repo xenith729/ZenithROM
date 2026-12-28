@@ -1,0 +1,52 @@
+# Vendor HAL 업데이트
+LOG_STEP_IN "- Vendor HAL 업데이트 중..."
+DELETE_FROM_WORK_DIR "vendor" "bin/hw/vendor.samsung.hardware.vibrator@2.2-service"
+DELETE_FROM_WORK_DIR "vendor" "bin/hw/vendor.samsung.hardware.sysinput@1.2-service"
+DELETE_FROM_WORK_DIR "vendor" "bin/hw/vendor.samsung.hardware.snap@1.2-service"
+DELETE_FROM_WORK_DIR "vendor" "etc/audio_policy_configuration_sec.xml"
+DELETE_FROM_WORK_DIR "vendor" "etc/init/vendor.samsung.hardware.sysinput@1.2-service.rc"
+DELETE_FROM_WORK_DIR "vendor" "etc/init/vendor.samsung.hardware.vibrator@2.2-service.rc"
+DELETE_FROM_WORK_DIR "vendor" "lib/hw/android.hardware.graphics.mapper@2.0-impl.so"
+DELETE_FROM_WORK_DIR "vendor" "lib/hw/vendor.samsung.hardware.snap@1.2-impl.so"
+DELETE_FROM_WORK_DIR "vendor" "lib/vendor.samsung.hardware.snap@1.0.so"
+DELETE_FROM_WORK_DIR "vendor" "lib/vendor.samsung.hardware.snap@1.1.so"
+DELETE_FROM_WORK_DIR "vendor" "lib/vendor.samsung.hardware.snap@1.2.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/vendor.samsung.hardware.snap@1.0.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/vendor.samsung.hardware.snap@1.1.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/vendor.samsung.hardware.snap@1.2.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/vendor.samsung.hardware.vibrator@2.0.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/vendor.samsung.hardware.vibrator@2.1.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/vendor.samsung.hardware.vibrator@2.2.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/hw/android.hardware.graphics.mapper@2.0-impl.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/hw/vendor.samsung.hardware.snap@1.2-impl.so"
+LOG_STEP_OUT
+
+# Light HAL 업데이트
+LOG_STEP_IN "- Light HAL 업데이트 중..."
+ADD_TO_WORK_DIR "r9sxxx" "vendor" "bin/hw/vendor.samsung.hardware.light-service"
+ADD_TO_WORK_DIR "r9sxxx" "vendor" "lib64/android.hardware.light-V1-ndk_platform.so"
+ADD_TO_WORK_DIR "r9sxxx" "vendor" "lib64/vendor.samsung.hardware.light-V1-ndk_platform.so"
+LOG_STEP_OUT
+
+# RenderScript 제거
+LOG_STEP_IN "- RenderScript 제거 중..."
+DELETE_FROM_WORK_DIR "vendor" "bin/bcc_mali"
+DELETE_FROM_WORK_DIR "vendor" "lib/libmalicore.bc"
+DELETE_FROM_WORK_DIR "vendor" "lib/libclcore.bc"
+DELETE_FROM_WORK_DIR "vendor" "lib/libclcore_neon.bc"
+DELETE_FROM_WORK_DIR "vendor" "lib/libRSDriverArm.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/libLLVM_android_mali.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/libbcc_mali.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/libbccArm.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/libclcore.bc"
+DELETE_FROM_WORK_DIR "vendor" "lib64/libmalicore.bc"
+DELETE_FROM_WORK_DIR "vendor" "lib64/libRSDriverArm.so"
+LOG_STEP_OUT
+
+# SELinux 규칙 수정
+LOG "- SNAP AIDL SELinux 규칙 수정 중..."
+sed -i "s/(allow snap_hidl hal_snap_service (service_manager (find)))/(allow snap_hidl hal_snap_service (service_manager (add find)))/g" "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+
+# JSQZ 노드 권한 수정
+LOG "- JSQZ 노드 권한 수정 중..."
+echo "/dev/jsqz                 0660   mediacodec     camera" >> $WORK_DIR/vendor/ueventd.rc

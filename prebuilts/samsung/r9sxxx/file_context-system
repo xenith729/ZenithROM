@@ -3,6 +3,9 @@
 /system/bin/insthk u:object_r:system_file:s0
 /system/bin/remotedisplay u:object_r:system_file:s0
 /system/bin/surfaceflinger u:object_r:system_file:s0
+/system/cameradata u:object_r:system_file:s0
+/system/cameradata/singletake u:object_r:system_file:s0
+/system/cameradata/singletake/service-feature\.xml u:object_r:system_file:s0
 /system/lib u:object_r:system_file:s0
 /system/lib/android\.hardware\.biometrics\.face@1\.0\.so u:object_r:system_lib_file:s0
 /system/lib/android\.hardware\.graphics\.extension\.composer3-V1-ndk\.so u:object_r:system_lib_file:s0
@@ -31,10 +34,14 @@
 /system/lib/vendor\.samsung_slsi\.hardware\.graphics\.extension\.composer3-V4-ndk\.so u:object_r:system_lib_file:s0
 /system/lib/wfd_log\.so u:object_r:system_lib_file:s0
 /system/lib64 u:object_r:system_file:s0
+/system/lib64/libSwIsp_core\.camera\.samsung\.so u:object_r:system_lib_file:s0
+/system/lib64/libSwIsp_wrapper_v1\.camera\.samsung\.so u:object_r:system_lib_file:s0
 /system/lib64/lib_nativeJni\.dk\.samsung\.so u:object_r:system_lib_file:s0
 /system/lib64/libdk_native_keymaster\.so u:object_r:system_lib_file:s0
+/system/lib64/libeden_nn_on_system\.so u:object_r:system_lib_file:s0
 /system/lib64/libgui\.so u:object_r:system_lib_file:s0
 /system/lib64/libhwui\.so u:object_r:system_lib_file:s0
+/system/lib64/libsnap_aidl\.snap\.samsung\.so u:object_r:system_lib_file:s0
 /system/lib64/libui\.so u:object_r:system_lib_file:s0
 /system/saiv u:object_r:system_file:s0
 /system/saiv/smartcropping_2\.0 u:object_r:system_file:s0
