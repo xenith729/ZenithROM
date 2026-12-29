@@ -107,9 +107,10 @@ LOG_STEP_OUT
 
 # ueventd.rc 위치 업데이트
 LOG_STEP_IN "- ueventd.rc 수정 중..."
-if [ -f "$WORK_DIR/vendor/ueventd.rc" ] &&
-    [ ! -f "$WORK_DIR/vendor/etc/ueventd.rc" ]; then
-    cp -p "$WORK_DIR/vendor/ueventd.rc" "$WORK_DIR/vendor/etc/ueventd.rc"
+if [ -f "$WORK_DIR/vendor/ueventd.rc" ]; then
+    if [ ! -f "$WORK_DIR/vendor/etc/ueventd.rc" ]; then
+        cp -p "$WORK_DIR/vendor/ueventd.rc" "$WORK_DIR/vendor/etc/ueventd.rc"
+    fi
     DELETE_FROM_WORK_DIR "vendor" "ueventd.rc"
     SET_METADATA "vendor" "etc/ueventd.rc" 0 0 644 "u:object_r:vendor_configs_file:s0"
 fi
