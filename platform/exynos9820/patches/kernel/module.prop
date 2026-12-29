@@ -1,0 +1,4 @@
+id=kernel
+name=커널
+author=ExtremeXT
+description=ROM에 ExtremeKernel 지원을 추가합니다.
