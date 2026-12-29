@@ -293,7 +293,7 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
         PATCHED=true
         # [b.eq #0xXXXXXX] -> [nop]
         # - android::net::MobileBBController::hotspotOn(const std::string)
-        HEX_PATCH "$WORK_DIR/system/system/bin/netd" "1f01096be0010054" "1f01096b1f2003d5"
+        HEX_PATCH "$WORK_DIR/system/system/bin/netd" "1f010a6bc8fdff90087510916111899a" "ff030a6bc8fdff90087510916111899a"
         # - android::net::MobileBBController::isMBBPathsPresent()
         HEX_PATCH "$WORK_DIR/system/system/bin/netd" "1f01096b20010054" "1f01096b1f2003d5"
     fi
@@ -426,7 +426,7 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
 fi
 
 # OMX 하드웨어 비디오 코덱 지원 (pre-API 35)
-# - COLOR_FormatYUV420Flexible을 COLOR_FormatSurface/OMX_COLOR_FormatAndroidOpaque로 교체w
+# - COLOR_FormatYUV420Flexible을 COLOR_FormatSurface/OMX_COLOR_FormatAndroidOpaque로 교체
 #   (https://android.googlesource.com/platform/frameworks/av/+/android-16.0.0_r2/media/libstagefright/omx/OMXNodeInstance.cpp#1687)
 # - RECORDING_MODE_HDR10_PLUS/RECORDING_MODE_PRO_HDR10_PLUS에 대한 ACodec HEVC 제한 비활성화
 if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
