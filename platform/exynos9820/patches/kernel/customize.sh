@@ -5,5 +5,5 @@ for i in "boot" "dtb" "dtbo"; do
         EVAL "rm -f \"$WORK_DIR/kernel/$i.img\""
     fi
 
-    EVAL "mv \"$MODPATH/image/$i.img\" \"$WORK_DIR/kernel/$i.img\""
+    EVAL "cp -a \"$MODPATH/image/$i.img\" \"$WORK_DIR/kernel/$i.img\""
 done
