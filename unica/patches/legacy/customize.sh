@@ -151,8 +151,6 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
             "V3_0" \
             "V2_0" \
             > /dev/null
-        SMALI_PATCH "system" "system/framework/services.jar" \
-            "smali/com/android/server/biometrics/sensors/face/aidl/SemFaceServiceExImpl\$\$ExternalSyntheticLambda6.smali" "remove"
         LOG "- /system/system/framework/services.jar에서 \"smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFace.smali\" 제거 중..."
         EVAL "rm \"$APKTOOL_DIR/system/framework/services.jar/smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFace.smali\""
         LOG "- /system/system/framework/services.jar에서 \"smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFace\$Proxy.smali\" 제거 중..."
