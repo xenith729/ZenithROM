@@ -7,6 +7,7 @@
 *.apk binary
 *.apex binary
 *.bin binary
+*.img binary
 *.so binary
 *.jar binary
 *.pk8 binary
