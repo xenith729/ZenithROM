@@ -111,7 +111,7 @@ if [ -f "$WORK_DIR/vendor/ueventd.rc" ]; then
     if [ ! -f "$WORK_DIR/vendor/etc/ueventd.rc" ]; then
         cp -p "$WORK_DIR/vendor/ueventd.rc" "$WORK_DIR/vendor/etc/ueventd.rc"
     fi
-    DELETE_FROM_WORK_DIR "vendor" "ueventd.rc"
+    rm -f "$WORK_DIR/vendor/ueventd.rc"
     SET_METADATA "vendor" "etc/ueventd.rc" 0 0 644 "u:object_r:vendor_configs_file:s0"
 fi
 LOG_STEP_OUT
