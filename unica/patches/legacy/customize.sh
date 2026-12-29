@@ -434,30 +434,24 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
             grep -q -P -z '<MediaCodec\s[^>]*name="c2\.(?!android\.|sec\.)[^"]*"(?:(?!</?MediaCodec[\s>])[\s\S])*?="video/'; then
         PATCHED=true
         SMALI_PATCH "system" "system/app/MotionPhoto/MotionPhoto.apk" \
-            "smali/com/samsung/android/motionphoto/utils/v2/video/VideoTranscoder.smali" "replace" \
-            'configVideoEncoderParameters(Landroid/media/MediaFormat;Lcom/samsung/android/motionphoto/utils/v2/video/VideoTranscodingTask;)V' \
-            'const p2, 0x7f420888' \
-            'const p2, 0x7f000789'
+            "smali/com/samsung/android/motionphoto/utils/v2/video/transcoding/VideoTrackTranscoder.smali" "replace" \
+            'getVideoEncodingFormat(Lcom/samsung/android/motionphoto/utils/v2/video/VideoTranscodingTask;)Landroid/media/MediaFormat;' \
+            'const v1, 0x7f420888' \
+            'const v1, 0x7f000789'
         SMALI_PATCH "system" "system/app/MotionPhoto/MotionPhoto.apk" \
             "smali/com/samsung/android/sum/core/filter/EncoderFilter.smali" "replace" \
             'configCodec(Lcom/samsung/android/sum/core/message/Message;)V' \
             'const v4, 0x7f420888' \
             'const v4, 0x7f000789'
-        if xxd -p -c 0 "$WORK_DIR/system/system/lib/libstagefright.so" | grep -q "ceec002848d1724c0620"; then
+        if xxd -p -c 0 "$WORK_DIR/system/system/lib/libstagefright.so" | grep -q "002879d1264c0620"; then
             HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
-                "ceec002848d1724c0620" "ceec002848e0724c0620"
-        elif xxd -p -c 0 "$WORK_DIR/system/system/lib/libstagefright.so" | grep -q "aaea002879d1264c0620"; then
-            HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
-                "aaea002879d1264c0620" "aaea002879e0264c0620"
+                "002879d1264c0620" "002879e0264c0620"
         else
             ABORT "제공된 libstagefright.so에 대해 적용 가능한 패치가 존재하지 않습니다."
         fi
-        if xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -q "70690594205100347a9a40f9"; then
+        if xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -q "59f5059400470034e8af40b9"; then
             HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
-                "70690594205100347a9a40f9" "706905941f2003d57a9a40f9"
-        elif xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -q "864d0594604d00347a9a40f9"; then
-            HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
-                "864d0594604d00347a9a40f9" "864d05941f2003d57a9a40f9"
+                "59f5059400470034e8af40b9" "59f505941f2003d5e8af40b9"
         else
             ABORT "제공된 libstagefright.so에 대해 적용 가능한 패치가 존재하지 않습니다."
         fi
