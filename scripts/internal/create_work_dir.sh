@@ -9,7 +9,7 @@ SOURCE_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" 
 TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")"
 
 COPY_SOURCE_FIRMWARE() {
-    local SOURCE_FOLDERS="product system"
+    local SOURCE_FOLDERS="odm product system"
     for f in $SOURCE_FOLDERS; do
         if [ -d "$FW_DIR/$SOURCE_FIRMWARE_PATH/$f" ]; then
             LOG "- 소스 펌웨어에서 /$f 복사 중..."
@@ -108,7 +108,7 @@ COPY_SOURCE_FIRMWARE() {
 }
 
 COPY_TARGET_FIRMWARE() {
-    local TARGET_FOLDERS="odm odm_dlkm system_dlkm vendor vendor_dlkm"
+    local TARGET_FOLDERS="odm_dlkm system_dlkm vendor vendor_dlkm"
     for f in $TARGET_FOLDERS; do
         if [ -d "$FW_DIR/$TARGET_FIRMWARE_PATH/$f" ]; then
             LOG "- 타겟 펌웨어에서 /$f 복사 중..."
@@ -126,13 +126,6 @@ COPY_TARGET_FIRMWARE() {
                 LOG_STEP_OUT
             fi
         else
-            if [[ "$f" == "odm" ]] && [ -d "$FW_DIR/$SOURCE_FIRMWARE_PATH/odm" ]; then
-                LOG "- 소스 펌웨어에서 /odm 복사 중..."
-                EVAL "rsync -a --mkpath --delete \"$FW_DIR/$SOURCE_FIRMWARE_PATH/odm\" \"$WORK_DIR\"" || exit 1
-                EVAL "cp -a \"$FW_DIR/$SOURCE_FIRMWARE_PATH/file_context-odm\" \"$WORK_DIR/configs/file_context-odm\"" || exit 1
-                EVAL "cp -a \"$FW_DIR/$SOURCE_FIRMWARE_PATH/fs_config-odm\" \"$WORK_DIR/configs/fs_config-odm\"" || exit 1
-                continue
-            fi
             [ -d "$WORK_DIR/$f" ] && rm -rf "${WORK_DIR:?}/$f"
             [ -f "$WORK_DIR/configs/file_context-$f" ] && rm -f "$WORK_DIR/configs/file_context-$f"
             [ -f "$WORK_DIR/configs/fs_config-$f" ] && rm -f "$WORK_DIR/configs/fs_config-$f"
