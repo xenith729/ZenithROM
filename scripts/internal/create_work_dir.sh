@@ -14,18 +14,19 @@ COPY_SOURCE_FIRMWARE() {
         if [ -d "$FW_DIR/$SOURCE_FIRMWARE_PATH/$f" ]; then
             LOG "- 소스 펌웨어에서 /$f 복사 중..."
             EVAL "rsync -a --mkpath --delete --exclude=\"*system_ext*\" \"$FW_DIR/$SOURCE_FIRMWARE_PATH/$f\" \"$WORK_DIR\"" || exit 1
-            if [[ "$f" == "odm" ]]; then
-                sed "/system_ext/d" "$FW_DIR/$SOURCE_FIRMWARE_PATH/file_context-$f" | \
-                    sed '/precompiled_sepolicy\.system_ext_sepolicy_and_mapping\.sha256/d' \
-                    > "$WORK_DIR/configs/file_context-$f"
-                if ! grep -qF '/odm/etc/selinux/precompiled_sepolicy\.system_ext_sepolicy_and_mapping\.sha256' "$WORK_DIR/configs/file_context-$f"; then
-                    echo '/odm/etc/selinux/precompiled_sepolicy\.system_ext_sepolicy_and_mapping\.sha256 u:object_r:vendor_configs_file:s0' \
-                        >> "$WORK_DIR/configs/file_context-$f"
-                fi
-            else
-                sed "/system_ext/d" "$FW_DIR/$SOURCE_FIRMWARE_PATH/file_context-$f" > "$WORK_DIR/configs/file_context-$f"
-            fi
+            sed "/system_ext/d" "$FW_DIR/$SOURCE_FIRMWARE_PATH/file_context-$f" > "$WORK_DIR/configs/file_context-$f"
             sed "/system_ext/d" "$FW_DIR/$SOURCE_FIRMWARE_PATH/fs_config-$f" > "$WORK_DIR/configs/fs_config-$f"
+
+            if [[ "$f" == "odm" ]]; then
+                FILE="odm/etc/selinux/precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256"
+
+                sed -i '/precompiled_sepolicy\.system_ext_sepolicy_and_mapping\.sha256/d' "$WORK_DIR/configs/file_context-$f"
+                echo "/${FILE//./\\.} u:object_r:vendor_configs_file:s0" >> "$WORK_DIR/configs/file_context-$f"
+
+                if ! grep -qF "$FILE " "$WORK_DIR/configs/fs_config-$f"; then
+                    echo "$FILE 0 0 0644" >> "$WORK_DIR/configs/fs_config-$f"
+                fi
+            fi
             if [[ "$f" == "product" ]]; then
                 LOG_STEP_IN
                 SET_PROP "product" "ro.product.product.name" "$(GET_PROP "$FW_DIR/$TARGET_FIRMWARE_PATH/product/etc/build.prop" "ro.product.product.name")"
