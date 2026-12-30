@@ -152,6 +152,9 @@ if ! $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
         "smali_classes3/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali" "return" \
         "getAvailabilityStatus()I" \
         "3"
+else
+    APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "$MODPATH/resolution/SecSettings.apk/0001-Backport-legacy-DYN_RESOLUTION_CONTROL-code.patch"
 fi
 
 # SEC_PRODUCT_FEATURE_COMMON_SUPPORT_EMBEDDED_SIM
