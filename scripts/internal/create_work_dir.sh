@@ -126,6 +126,13 @@ COPY_TARGET_FIRMWARE() {
                 LOG_STEP_OUT
             fi
         else
+            if [[ "$f" == "odm" ]] && [ -d "$FW_DIR/$SOURCE_FIRMWARE_PATH/odm" ]; then
+                LOG "- 소스 펌웨어에서 /odm 복사 중..."
+                EVAL "rsync -a --mkpath --delete \"$FW_DIR/$SOURCE_FIRMWARE_PATH/odm\" \"$WORK_DIR\"" || exit 1
+                EVAL "cp -a \"$FW_DIR/$SOURCE_FIRMWARE_PATH/file_context-odm\" \"$WORK_DIR/configs/file_context-odm\"" || exit 1
+                EVAL "cp -a \"$FW_DIR/$SOURCE_FIRMWARE_PATH/fs_config-odm\" \"$WORK_DIR/configs/fs_config-odm\"" || exit 1
+                continue
+            fi
             [ -d "$WORK_DIR/$f" ] && rm -rf "${WORK_DIR:?}/$f"
             [ -f "$WORK_DIR/configs/file_context-$f" ] && rm -f "$WORK_DIR/configs/file_context-$f"
             [ -f "$WORK_DIR/configs/fs_config-$f" ] && rm -f "$WORK_DIR/configs/fs_config-$f"
