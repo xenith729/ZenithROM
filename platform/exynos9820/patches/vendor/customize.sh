@@ -59,3 +59,26 @@ fi
 # JSQZ 노드 권한 수정
 LOG "- JSQZ 노드 권한 수정 중..."
 echo "/dev/jsqz                 0660   mediacodec     camera" >> $WORK_DIR/vendor/ueventd.rc
+
+# vendor odm build.prop 수정
+VENDOR_ODM_PROP="$WORK_DIR/vendor/vendor/odm/etc/build.prop"
+
+mkdir -p "$(dirname "$VENDOR_ODM_PROP")"
+touch "$VENDOR_ODM_PROP"
+
+for PROP in \
+    "ro.vendor.product.cpu.abilist=arm64-v8a" \
+    "ro.vendor.product.cpu.abilist32=" \
+    "ro.vendor.product.cpu.abilist64=arm64-v8a" \
+    "ro.zygote=zygote64" \
+    "dalvik.vm.dex2oat64.enabled=true"
+do
+    KEY="${PROP%%=*}"
+    if grep -q "^${KEY}=" "$VENDOR_ODM_PROP"; then
+        sed -i "s|^${KEY}=.*|${PROP}|" "$VENDOR_ODM_PROP"
+    else
+        echo "$PROP" >> "$VENDOR_ODM_PROP"
+    fi
+done
+
+unset VENDOR_ODM_PROP
