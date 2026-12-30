@@ -6,37 +6,37 @@ Subject: [PATCH] Add back right cutout support
 Change-Id: Ib98ccd4e8ac8844953f4c91cf82e2f8eb96f720c
 Signed-off-by: ExtremeXT <75576145+ExtremeXT@users.noreply.github.com>
 ---
- ...SysUIComponentImpl$SwitchingProvider.smali |  10 ++---
- ...omponent$ReferenceSysUIComponentImpl.smali |  22 ++++++++++++++
- .../phone/IndicatorGardenAlgorithm.smali      |  79 ++++-
- .../IndicatorGardenAlgorithmFactory.smali     |  21 +-
- .../IndicatorGardenAlgorithmRightCutout.smali | 321 ++++++++++++++++++
- 5 files changed, 444 insertions(+), 9 deletions(-)
- create mode 100644 smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithmRightCutout.smali
 
 diff --git a/smali_classes2/com/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl$SwitchingProvider.smali b/smali_classes2/com/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl$SwitchingProvider.smali
-index c8e8df5..f818a38 100644
+index 93d89e7..64b3c20 100644
 --- a/smali_classes2/com/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl$SwitchingProvider.smali
 +++ b/smali_classes2/com/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl$SwitchingProvider.smali
-@@ -109177,9 +109177,13 @@
+@@ -109173,13 +109173,19 @@
  
-     invoke-virtual {v0}, Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl;->indicatorGardenAlgorithmSidelingCenterCutout()Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmSidelingCenterCutout;
+     move-result-object v4
+ 
+-    iget-object v0, v0, Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl$SwitchingProvider;->referenceSysUIComponentImpl:Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl;
++    iget-object v5, v0, Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl$SwitchingProvider;->referenceSysUIComponentImpl:Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl;
+ 
+-    invoke-virtual {v0}, Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl;->indicatorGardenAlgorithmSidelingCenterCutout()Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmSidelingCenterCutout;
++    invoke-virtual {v5}, Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl;->indicatorGardenAlgorithmSidelingCenterCutout()Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmSidelingCenterCutout;
  
 -    move-result-object v0
--
--    invoke-direct {v1, v2, v3, v4, v0}, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmFactory;-><init>(Lcom/android/systemui/statusbar/phone/IndicatorCutoutUtil;Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmNoCutout;Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmCenterCutout;Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmSidelingCenterCutout;)V
 +    move-result-object v5
 +
-+    invoke-virtual {v0}, Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl;->indicatorGardenAlgorithmRightCutout()Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmRightCutout;
++    iget-object v6, v0, Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl$SwitchingProvider;->referenceSysUIComponentImpl:Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl;
++
++    invoke-virtual {v6}, Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl;->indicatorGardenAlgorithmRightCutout()Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmRightCutout;
 +
 +    move-result-object v6
-+
+ 
+-    invoke-direct {v1, v2, v3, v4, v0}, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmFactory;-><init>(Lcom/android/systemui/statusbar/phone/IndicatorCutoutUtil;Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmNoCutout;Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmCenterCutout;Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmSidelingCenterCutout;)V
 +    invoke-direct/range {v1 .. v6}, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmFactory;-><init>(Lcom/android/systemui/statusbar/phone/IndicatorCutoutUtil;Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmNoCutout;Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmCenterCutout;Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmSidelingCenterCutout;Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmRightCutout;)V
  
      return-object v1
  
 diff --git a/smali_classes2/com/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl.smali b/smali_classes2/com/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl.smali
-index 14e44bd..b837f12 100644
+index c6ddb9a..dd1a1eb 100644
 --- a/smali_classes2/com/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl.smali
 +++ b/smali_classes2/com/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl.smali
 @@ -28117,6 +28117,28 @@
@@ -69,7 +69,7 @@ index 14e44bd..b837f12 100644
      .locals 4
  
 diff --git a/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithm.smali b/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithm.smali
-index 40eb725..129127c 100644
+index a71a53b..c3cc9d6 100644
 --- a/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithm.smali
 +++ b/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithm.smali
 @@ -363,6 +363,53 @@
@@ -126,9 +126,8 @@ index 40eb725..129127c 100644
  .method public hasCameraBottomMargin()Z
      .locals 0
  
- 
 diff --git a/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithmFactory.smali b/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithmFactory.smali
-index a1914f1..0279aa3 100644
+index 04ff4b0..71f3a05 100644
 --- a/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithmFactory.smali
 +++ b/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithmFactory.smali
 @@ -10,11 +10,13 @@
@@ -189,7 +188,7 @@ index a1914f1..0279aa3 100644
      return-object p0
 diff --git a/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithmRightCutout.smali b/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithmRightCutout.smali
 new file mode 100644
-index 00000000..84209118
+index 0000000..8420911
 --- /dev/null
 +++ b/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithmRightCutout.smali
 @@ -0,0 +1,321 @@
