@@ -123,4 +123,11 @@ HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c0071ac050054" "1f8c00711
 HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c00716c000054" "1f8c00711f2003d5"
 LOG_STEP_OUT
 
+# /metadata 지원
+LOG_STEP_IN "- /metadata tmpfs 마운트 지원 추가 중..."
+if [ -f "$WORK_DIR/system/system/etc/init/aconfigd.rc" ] && ! grep -q "mount tmpfs tmpfs /metadata" "$WORK_DIR/system/system/etc/init/aconfigd.rc"; then
+    sed -i '/^on early-init$/a\    mount tmpfs tmpfs /metadata nodev noexec nosuid mode=0755,uid=0,gid=1000\n    restorecon /metadata' "$WORK_DIR/system/system/etc/init/aconfigd.rc"
+fi
+LOG_STEP_OUT
+
 unset -f _FOR_EACH_EXYNOS_INIT _SED_DELETE_IF_EXISTS
