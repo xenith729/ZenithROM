@@ -116,4 +116,11 @@ if [ -f "$WORK_DIR/vendor/ueventd.rc" ]; then
 fi
 LOG_STEP_OUT
 
+# gralloc2 지원
+LOG_STEP_IN "- gralloc2 지원 추가 중..."
+HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c0071ac030054" "1f8c00711f2003d5"
+HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c0071ac050054" "1f8c00711f2003d5"
+HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c00716c000054" "1f8c00711f2003d5"
+LOG_STEP_OUT
+
 unset -f _FOR_EACH_EXYNOS_INIT _SED_DELETE_IF_EXISTS
