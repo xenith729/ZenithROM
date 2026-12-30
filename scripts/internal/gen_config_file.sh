@@ -182,6 +182,14 @@ fi
 #     타겟 기기 system_dlkm 파티션의 크기(바이트)를 포함하는 정수입니다.
 #     TARGET_USE_DYNAMIC_PARTITIONS가 true로 설정된 경우 사용되지 않습니다.
 #
+#   TARGET_PRISM_PARTITION_SIZE
+#     타겟 기기 prism 파티션의 크기(바이트)를 포함하는 정수입니다.
+#     기본값은 "73015296"입니다.
+#
+#   TARGET_OPTICS_PARTITION_SIZE
+#     타겟 기기 optics 파티션의 크기(바이트)를 포함하는 정수입니다.
+#     기본값은 "16924672"입니다.
+#
 #   TARGET_OS_SINGLE_SYSTEM_IMAGE
 #     타겟 기기 SSI를 포함하는 문자열이며, `ro.build.product` 속성과 일치해야 합니다.
 #     현재 "essi"만 지원됩니다.
@@ -506,6 +514,8 @@ fi
         GET_BUILD_VAR "TARGET_VENDOR_DLKM_PARTITION_SIZE" "none"
         GET_BUILD_VAR "TARGET_ODM_DLKM_PARTITION_SIZE" "none"
         GET_BUILD_VAR "TARGET_SYSTEM_DLKM_PARTITION_SIZE" "none"
+        GET_BUILD_VAR "TARGET_PRISM_PARTITION_SIZE" "73015296"
+        GET_BUILD_VAR "TARGET_OPTICS_PARTITION_SIZE" "16924672"
     fi
     GET_BUILD_VAR "TARGET_OS_SINGLE_SYSTEM_IMAGE"
     GET_BUILD_VAR "TARGET_OS_FILE_SYSTEM_TYPE" "erofs"
