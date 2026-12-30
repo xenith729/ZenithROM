@@ -175,6 +175,13 @@ elif [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libnfc_sec_jni.so" 
     fi
 fi
 
+# SEC_PRODUCT_FEATURE_NFC_CHIP_NAME:=GEMALTO
+# 구형 NFC 라이브러리로 교체
+if [ "$TARGET_SECURITY_CONFIG_ESE_CHIP_VENDOR" = "GEMALTO" ]; then 
+    DELETE_FROM_WORK_DIR "system" "system/lib/libnfc_vendor_extn_st.so"
+    ADD_TO_WORK_DIR "r11sxxx" "system" "system/lib/libnfc_sec_jni.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "r11sxxx" "system" "system/lib64/libnfc_sec_jni.so" 0 0 644 "u:object_r:system_lib_file:s0"
+fi
 
 # SEC_PRODUCT_FEATURE_NFC_CONFIG_ANTENNA_POSITION
 NFC_SETTINGS_APK="system/priv-app/SecSettings/SecSettings.apk"
