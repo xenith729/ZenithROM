@@ -9,7 +9,7 @@ SOURCE_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" 
 TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")"
 
 COPY_SOURCE_FIRMWARE() {
-    local SOURCE_FOLDERS="odm product system prism optics"
+    local SOURCE_FOLDERS="odm prism optics product system"
     for f in $SOURCE_FOLDERS; do
         if [ -d "$FW_DIR/$SOURCE_FIRMWARE_PATH/$f" ]; then
             LOG "- 소스 펌웨어에서 /$f 복사 중..."
