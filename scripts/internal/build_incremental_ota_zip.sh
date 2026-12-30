@@ -216,6 +216,8 @@ GENERATE_UPDATER_SCRIPT() {
     [ -f "$TMP_DIR/vendor_dlkm.transfer.list" ] && PARTITION_COUNT=$((PARTITION_COUNT + 1))
     [ -f "$TMP_DIR/odm_dlkm.transfer.list" ] && PARTITION_COUNT=$((PARTITION_COUNT + 1))
     [ -f "$TMP_DIR/system_dlkm.transfer.list" ] && PARTITION_COUNT=$((PARTITION_COUNT + 1))
+    [ -f "$TMP_DIR/prism.transfer.list" ] && PARTITION_COUNT=$((PARTITION_COUNT + 1))
+    [ -f "$TMP_DIR/optics.transfer.list" ] && PARTITION_COUNT=$((PARTITION_COUNT + 1))
 
     {
         PRINT_ASSERTIONS "$TARGET_BUILD_INFO" || exit 1
