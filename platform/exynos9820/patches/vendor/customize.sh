@@ -47,6 +47,15 @@ LOG_STEP_OUT
 LOG "- SNAP AIDL SELinux 규칙 수정 중..."
 sed -i "s/(allow snap_hidl hal_snap_service (service_manager (find)))/(allow snap_hidl hal_snap_service (service_manager (add find)))/g" "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 
+# Exynos ION SELinux 수정
+LOG "- Exynos ION SELinux 권한 수정 중..."
+if ! grep -q "^/dev/ion[[:space:]]" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"; then
+    sed -i "/^\/dev\/ionfd2phys[[:space:]]/i /dev/ion                u:object_r:ion_device:s0" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
+fi
+if ! grep -q "(allow surfaceflinger_31_0 ion_device_31_0 " "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"; then
+    echo "(allow surfaceflinger_31_0 ion_device_31_0 (chr_file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+fi
+
 # JSQZ 노드 권한 수정
 LOG "- JSQZ 노드 권한 수정 중..."
 echo "/dev/jsqz                 0660   mediacodec     camera" >> $WORK_DIR/vendor/ueventd.rc
