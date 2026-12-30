@@ -3,22 +3,16 @@ From: ZenithROM <dev@zenithrom.local>
 Date: Wed, 30 Dec 2026 00:00:00 +0900
 Subject: [PATCH] Start DropBoxManagerService earlier
 
-Register the "dropbox" service at the start of startOtherServices so that
-WTF reports queued during boot can be saved instead of failing with
-"No service published for: dropbox".
-
 ---
- smali/com/android/server/SystemServer.smali | 24 ++++++++++--------------
+ smali/com/android/server/SystemServer.smali | 24 ++++++++++++------------
  1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/smali/com/android/server/SystemServer.smali b/smali/com/android/server/SystemServer.smali
-index 1111111..2222222 100644
 --- a/smali/com/android/server/SystemServer.smali
 +++ b/smali/com/android/server/SystemServer.smali
-@@ -5954,6 +5954,18 @@
- 
+@@ -5955,3 +5955,15 @@
      invoke-virtual {v0}, Lcom/android/server/SystemServiceManager;->updateOtherServicesStartIndex()V
- 
+
 +    const-string/jumbo v0, "StartDropBoxManager"
 +
 +    invoke-virtual {v2, v0}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
@@ -32,12 +26,7 @@ index 1111111..2222222 100644
 +    invoke-virtual {v2}, Landroid/util/TimingsTraceLog;->traceEnd()V
 +
      iget-object v6, v1, Lcom/android/server/SystemServer;->mSystemContext:Landroid/content/Context;
- 
-     const-string/jumbo v0, "config.disable_systemtextclassifier"
-@@ -6756,18 +6768,6 @@
- 
-     invoke-virtual {v2}, Landroid/util/TimingsTraceLog;->traceEnd()V
- 
+@@ -6759,13 +6771,1 @@
 -    const-string/jumbo v0, "StartDropBoxManager"
 -
 -    invoke-virtual {v2, v0}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
@@ -51,8 +40,5 @@ index 1111111..2222222 100644
 -    invoke-virtual {v2}, Landroid/util/TimingsTraceLog;->traceEnd()V
 -
      const-string/jumbo v0, "StartEnhancedConfirmationService"
- 
-     invoke-virtual {v2, v0}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
 -- 
 2.43.0
-
