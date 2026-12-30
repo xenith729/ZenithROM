@@ -14,6 +14,7 @@ LATEST_FIRMWARE=""
 DOWNLOADED_FIRMWARE=""
 BL_TAR=""
 AP_TAR=""
+CSC_TAR=""
 
 TMP_DIR="$(mktemp -d)"
 
@@ -57,7 +58,7 @@ EXTRACT_KERNEL_BINARIES() {
 
 EXTRACT_OS_PARTITIONS() {
     # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/common.py#131
-    local FILES="system.img vendor.img product.img system_ext.img odm.img vendor_dlkm.img odm_dlkm.img system_dlkm.img"
+    local FILES="system.img vendor.img product.img system_ext.img odm.img vendor_dlkm.img odm_dlkm.img system_dlkm.img prism.img optics.img"
 
     LOG_STEP_IN "- OS 파티션 추출 중..."
 
@@ -146,6 +147,25 @@ EXTRACT_OS_PARTITIONS() {
 
         EVAL "sudo umount \"$TMP_DIR\"" || exit 1
         rm -f "$FW_DIR/${MODEL}_${CSC}/$f"
+    done
+
+    LOG_STEP_OUT
+}
+
+EXTRACT_CSC_PARTITIONS() {
+    local FILES="prism.img optics.img"
+
+    [ -f "$CSC_TAR" ] || {
+        LOGE "CSC TAR 파일을 찾을 수 없습니다."
+        return 1
+    }
+
+    LOG_STEP_IN "- CSC 파티션 추출 중..."
+
+    for f in $FILES; do
+        EXTRACT_FILE_FROM_TAR "$CSC_TAR" "$f" || return 1
+        [ -f "$FW_DIR/${MODEL}_${CSC}/$f" ] || continue
+        UNSPARSE_IMAGE "$FW_DIR/${MODEL}_${CSC}/$f" || return 1
     done
 
     LOG_STEP_OUT
@@ -386,6 +406,7 @@ for i in "${FIRMWARES[@]}"; do
 
     BL_TAR="$(find "$ODIN_DIR/${MODEL}_${CSC}" -name "BL_$(cut -d "/" -f 1 -s <<< "$DOWNLOADED_FIRMWARE")*.md5" | sort -r | head -n 1)"
     AP_TAR="$(find "$ODIN_DIR/${MODEL}_${CSC}" -name "AP_$(cut -d "/" -f 1 -s <<< "$DOWNLOADED_FIRMWARE")*.md5" | sort -r | head -n 1)"
+    CSC_TAR="$(find "$ODIN_DIR/${MODEL}_${CSC}" -name "CSC_$(cut -d "/" -f 1 -s <<< "$DOWNLOADED_FIRMWARE")*.md5" | sort -r | head -n 1)"
 
     if [ ! "$BL_TAR" ]; then
         LOG "\033[0;31m! BL tar 파일을 찾을 수 없습니다.\033[0m"
@@ -397,6 +418,7 @@ for i in "${FIRMWARES[@]}"; do
 
     EXTRACT_KERNEL_BINARIES
     EXTRACT_OS_PARTITIONS
+    EXTRACT_CSC_PARTITIONS
     EXTRACT_AVB_BINARIES
 
     echo -n "$DOWNLOADED_FIRMWARE" > "$FW_DIR/${MODEL}_${CSC}/.extracted"
