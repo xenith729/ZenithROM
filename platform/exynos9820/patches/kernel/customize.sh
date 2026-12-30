@@ -1,9 +1,19 @@
-for i in "boot" "dtb" "dtbo"; do
-    LOG "- $i.img 교체 중..."
+KERNEL_REPO="https://github.com/GoRhanHee-World/android_kernel_samsung_exynos9820/releases"
 
-    if [[ -f "$WORK_DIR/kernel/$i.img" ]]; then
-        EVAL "rm -f \"$WORK_DIR/kernel/$i.img\""
-    fi
+REPLACE_KERNEL_BINARIES()
+{
+    ZIP_LINK="$KERNEL_REPO/download/${TARGET_CODENAME}-20261226/ExtremeKRNL-GoRhanHee-stock-20261226-826d3d49-${TARGET_CODENAME}.zip"
+    LOG "- $(basename "$ZIP_LINK") 다운로드 중..."
+    curl -L -s -o "$TMP_DIR/krnl.zip" "$ZIP_LINK"
 
-    EVAL "cp -a \"$MODPATH/image/$i.img\" \"$WORK_DIR/kernel/$i.img\""
-done
+    LOG "- ExtremeKernel 추가 중..."
+    echo $WORK_DIR
+    rm -f "$WORK_DIR/kernel/"*.img
+    unzip -q -j "$TMP_DIR/krnl.zip" \
+        "files/boot.img" "files/dtbo.img" "files/dtb.img" \
+        -d "$WORK_DIR/kernel"
+
+    rm -rf "$TMP_DIR"
+}
+
+REPLACE_KERNEL_BINARIES
