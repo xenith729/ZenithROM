@@ -41,6 +41,12 @@ system/etc/permissions/privapp-permissions-com.sec.cpagent.xml
 system/priv-app/CpAgent
 "
 
+# CSC
+PRISM_DEBLOAT+="
+media
+sipdb
+"
+
 # eSIM
 [[ "$TARGET_COMMON_SUPPORT_EMBEDDED_SIM" == "false" ]] && SYSTEM_DEBLOAT+="
 system/etc/autoinstalls/autoinstalls-com.google.android.euicc.xml
