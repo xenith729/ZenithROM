@@ -42,16 +42,6 @@ DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.security.hdc
 DELETE_FROM_WORK_DIR "system" "system/lib64/wfd_log.so"
 LOG_STEP_OUT
 
-# 오디오 HAL 업데이트
-LOG_STEP_IN "- 오디오 HAL 업데이트 중..."
-DELETE_FROM_WORK_DIR "vendor" "lib/android.hardware.audio.common@5.0-util.so"
-DELETE_FROM_WORK_DIR "vendor" "lib/hw/android.hardware.audio.effect@5.0-impl.so"
-DELETE_FROM_WORK_DIR "vendor" "lib/hw/android.hardware.audio@5.0-impl.so"
-DELETE_FROM_WORK_DIR "vendor" "lib64/android.hardware.audio.common@5.0-util.so"
-DELETE_FROM_WORK_DIR "vendor" "lib64/hw/android.hardware.audio.effect@5.0-impl.so"
-DELETE_FROM_WORK_DIR "vendor" "lib64/hw/android.hardware.audio@5.0-impl.so"
-LOG_STEP_OUT
-
 # 순정 NFC 케이스 기능 지원 추가
 LOG_STEP_IN "- 순정 NFC 케이스 기능 지원 추가 중..."
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feature.cover.sview.xml" 0 0 644 "u:object_r:system_file:s0"

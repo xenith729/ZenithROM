@@ -28,6 +28,16 @@ ADD_TO_WORK_DIR "r9sxxx" "vendor" "lib64/android.hardware.light-V1-ndk_platform.
 ADD_TO_WORK_DIR "r9sxxx" "vendor" "lib64/vendor.samsung.hardware.light-V1-ndk_platform.so"
 LOG_STEP_OUT
 
+# Audio HAL 업데이트
+LOG_STEP_IN "- Audio HAL 업데이트 중..."
+DELETE_FROM_WORK_DIR "vendor" "lib/android.hardware.audio.common@5.0-util.so"
+DELETE_FROM_WORK_DIR "vendor" "lib/hw/android.hardware.audio.effect@5.0-impl.so"
+DELETE_FROM_WORK_DIR "vendor" "lib/hw/android.hardware.audio@5.0-impl.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/android.hardware.audio.common@5.0-util.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/hw/android.hardware.audio.effect@5.0-impl.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/hw/android.hardware.audio@5.0-impl.so"
+LOG_STEP_OUT
+
 # RenderScript 제거
 LOG_STEP_IN "- RenderScript 제거 중..."
 DELETE_FROM_WORK_DIR "vendor" "bin/bcc_mali"
