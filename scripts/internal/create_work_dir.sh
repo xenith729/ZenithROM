@@ -29,7 +29,6 @@ COPY_SOURCE_FIRMWARE() {
             fi
             if [[ "$f" == "product" ]]; then
                 LOG_STEP_IN
-                if [[ "$f" == "product" ]]; then
                 PRODUCT_NAME=$(GET_PROP "$FW_DIR/$TARGET_FIRMWARE_PATH/product/etc/build.prop" "ro.product.product.name")
                 [[ -z "$PRODUCT_NAME" ]] && PRODUCT_NAME=$(GET_PROP "$FW_DIR/$TARGET_FIRMWARE_PATH/system/etc/build.prop" "ro.product.system.name")
                 SET_PROP "product" "ro.product.product.name" "$PRODUCT_NAME"
