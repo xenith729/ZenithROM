@@ -105,3 +105,13 @@ if [ -f "$WORK_DIR/system/system/etc/init/aconfigd.rc" ] && ! grep -q "mount tmp
     sed -i '/^on early-init$/a\    mount tmpfs tmpfs /metadata nodev noexec nosuid mode=0755,uid=0,gid=1000\n    restorecon /metadata' "$WORK_DIR/system/system/etc/init/aconfigd.rc"
 fi
 LOG_STEP_OUT
+
+# fs-verity 비활성화
+LOG_STEP_IN "- /system/framework/services.jar에서 fs-verity 비활성화 중..."
+SMALI_PATCH "system" "system/framework/services.jar" \
+    "smali_classes2/com/android/server/security/FileIntegrity.smali" "null" \
+    "setUpFsVerity(Landroid/os/ParcelFileDescriptor;)V"
+SMALI_PATCH "system" "system/framework/services.jar" \
+    "smali_classes2/com/android/server/security/FileIntegrity.smali" "null" \
+    "setUpFsVerity(Ljava/io/File;)V"
+LOG_STEP_OUT
