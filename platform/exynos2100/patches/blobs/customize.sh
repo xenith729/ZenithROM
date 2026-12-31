@@ -1,3 +1,4 @@
+# OK Google 음성 인식
 LOG_STEP_IN "- OK Google Hotword Enrollment 블롭 추가 중..."
 DELETE_FROM_WORK_DIR "product" "priv-app/HotwordEnrollmentOKGoogleEx4CORTEXM55"
 DELETE_FROM_WORK_DIR "product" "priv-app/HotwordEnrollmentXGoogleEx4CORTEXM55"
@@ -5,10 +6,15 @@ ADD_TO_WORK_DIR "r9sxxx" "product" "priv-app/HotwordEnrollmentOKGoogleEx3CORTEXM
 ADD_TO_WORK_DIR "r9sxxx" "product" "priv-app/HotwordEnrollmentXGoogleEx3CORTEXM4/HotwordEnrollmentXGoogleEx3CORTEXM4.apk" 0 0 644 "u:object_r:system_file:s0"
 LOG_STEP_OUT
 
+# 순정 GPU 드라이버
+LOG_STEP_IN "- 순정 GPU 드라이버 추가 중..."
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/DevGPUDriver-EX2100/DevGPUDriver-EX2100.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/GameDriver-EX2100/GameDriver-EX2100.apk" 0 0 644 "u:object_r:system_file:s0"
+LOG_STEP_OUT
+
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/android.hardware.sensor.hifi_sensors.xml" 0 0 644 "u:object_r:system_file:s0"
 
+# 32-bit 무선 디스플레이
 LOG_STEP_IN "- 32-bit WFD 블롭 추가 중..."
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/bin/insthk" 0 2000 755 "u:object_r:insthk_exec:s0"
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/bin/remotedisplay" 0 2000 755 "u:object_r:remotedisplay_exec:s0"
@@ -38,13 +44,15 @@ DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.security.hdc
 DELETE_FROM_WORK_DIR "system" "system/lib64/wfd_log.so"
 LOG_STEP_OUT
 
-LOG_STEP_IN "- HIDL face biometrics 라이브러리 추가 중..."
+# HIDL 얼굴 인식 라이브러리
+LOG_STEP_IN "- HIDL 얼굴 인식 라이브러리 추가 중..."
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib/android.hardware.biometrics.face@1.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib/vendor.samsung.hardware.biometrics.face@2.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib/vendor.samsung.hardware.biometrics.face@3.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
 
-LOG_STEP_IN "- HIDL security 라이브러리 추가 중..."
+# HIDL 보안 라이브러리
+LOG_STEP_IN "- HIDL 보안 라이브러리 추가 중..."
 DELETE_FROM_WORK_DIR "system" "system/lib64/libsec_semTlc.so"
 DELETE_FROM_WORK_DIR "system" "system/lib64/libsec_semAidl.so"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libsec_semTlc.so"
@@ -52,6 +60,7 @@ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libsec_semHal.so"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/vendor.samsung.hardware.security.sem@1.0.so"
 LOG_STEP_OUT
 
+# keymaster 4.0 라이브러리
 LOG_STEP_IN "- keymaster 4.0 라이브러리 추가 중..."
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib/android.hardware.keymaster@3.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib/android.hardware.keymaster@4.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
