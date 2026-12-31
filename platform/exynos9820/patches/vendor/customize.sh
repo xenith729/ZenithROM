@@ -43,23 +43,17 @@ DELETE_FROM_WORK_DIR "vendor" "lib64/libmalicore.bc"
 DELETE_FROM_WORK_DIR "vendor" "lib64/libRSDriverArm.so"
 LOG_STEP_OUT
 
-# SNAP AIDL SELinux 수정
-LOG_STEP_IN "- SNAP AIDL SELinux 규칙 수정 중..."
+# SELinux 규칙 수정
+LOG_STEP_IN "- /vendor/etc/selinux/vendor_sepolicy.cil에서 SELinux 규칙 수정 중..."
 sed -i "s/(allow snap_hidl hal_snap_service (service_manager (find)))/(allow snap_hidl hal_snap_service (service_manager (add find)))/g" "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-LOG_STEP_OUT
-
-# Exynos ION SELinux 수정
-LOG_STEP_IN "- Exynos ION SELinux 규칙 수정 중..."
-if ! grep -q "^/dev/ion[[:space:]]" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"; then
-    sed -i "/^\/dev\/ionfd2phys[[:space:]]/i /dev/ion                u:object_r:ion_device:s0" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
-fi
-if ! grep -q "(allow surfaceflinger_31_0 ion_device_31_0 " "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"; then
-    echo "(allow surfaceflinger_31_0 ion_device_31_0 (chr_file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-fi
+echo "(allow surfaceflinger_31_0 ion_device_31_0 (chr_file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+echo "(allow system_server_31_0 ap_device (dir (search)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+echo "(allow system_server_31_0 ap_device (file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+sed -i "/^\/dev\/ionfd2phys[[:space:]]/i /dev/ion                u:object_r:ion_device:s0" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
 LOG_STEP_OUT
 
 # JSQZ 노드 권한 수정
-LOG_STEP_IN "- JSQZ 노드 권한 수정 중..."
+LOG_STEP_IN "- /vendor/etc/ueventd.rc에서 JSQZ 노드 권한 수정 중..."
 echo "/dev/jsqz                 0660   mediacodec     camera" >> $WORK_DIR/vendor/etc/ueventd.rc
 LOG_STEP_OUT
 
@@ -84,5 +78,6 @@ do
         echo "$PROP" >> "$VENDOR_ODM_PROP"
     fi
 done
+LOG_STEP_OUT
 
 unset VENDOR_ODM_PROP
