@@ -1,4 +1,4 @@
 id=csc
 name=CSC 모드
-author=salvogiangri
+author=salvogiangri, Xenith
 description=추가 CSC 기능을 활성화하기 위해 프레임워크 훅을 추가합니다.
