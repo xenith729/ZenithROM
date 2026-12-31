@@ -70,27 +70,41 @@ LOG_STEP_IN "- /vendor/etc/ueventd.rc에서 JSQZ 노드 권한 수정 중..."
 echo "/dev/jsqz                 0660   mediacodec     camera" >> $WORK_DIR/vendor/etc/ueventd.rc
 LOG_STEP_OUT
 
+# cpuset 추가
+LOG_STEP_IN "- /vendor/etc/init/init.exynos9820.rc에 cpuset 추가 중..."
+for cpuset in "sf" "foreground-boost"; do
+    LOG "- $cpuset cpuset 추가 중..."
+    {
+        echo ""
+        echo "on init"
+        echo "    mkdir /dev/cpuset/$c"
+        echo "    copy /dev/cpuset/cpus /dev/cpuset/$c/cpus"
+        echo "    copy /dev/cpuset/mems /dev/cpuset/$c/mems"
+        echo "    chown system system /dev/cpuset/$c"
+        for f in "tasks" "cgroup.procs" "cpus"; do
+            echo "    chown system system /dev/cpuset/$c/$f"
+            echo "    chmod 0664 /dev/cpuset/$c/$f"
+        done
+    } >> "$WORK_DIR/vendor/etc/init/init.exynos9820.rc"
+done
+LOG_STEP_OUT
+
 # /vendor/odm/etc/build.prop 수정
 LOG_STEP_IN "- /vendor/odm/etc/build.prop 수정 중..."
-VENDOR_ODM_PROP="$WORK_DIR/vendor/odm/etc/build.prop"
+touch "$WORK_DIR/vendor/odm/etc/build.prop"
 
-mkdir -p "$(dirname "$VENDOR_ODM_PROP")"
-touch "$VENDOR_ODM_PROP"
-
-for PROP in \
+for prop in \
     "ro.odm.product.cpu.abilist=arm64-v8a" \
     "ro.odm.product.cpu.abilist32=" \
     "ro.odm.product.cpu.abilist64=arm64-v8a" \
     "ro.zygote=zygote64" \
     "dalvik.vm.dex2oat64.enabled=true"
 do
-    KEY="${PROP%%=*}"
-    if grep -q "^${KEY}=" "$VENDOR_ODM_PROP"; then
-        sed -i "s|^${KEY}=.*|${PROP}|" "$VENDOR_ODM_PROP"
+    key="${prop%%=*}"
+    if grep -q "^${key}=" "$WORK_DIR/vendor/odm/etc/build.prop"; then
+        sed -i "s|^${key}=.*|${prop}|" "$WORK_DIR/vendor/odm/etc/build.prop"
     else
-        echo "$PROP" >> "$VENDOR_ODM_PROP"
+        echo "$prop" >> "$WORK_DIR/vendor/odm/etc/build.prop"
     fi
 done
 LOG_STEP_OUT
-
-unset VENDOR_ODM_PROP
