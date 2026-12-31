@@ -29,7 +29,7 @@ diff --git a/smali_classes2/com/android/server/wm/WindowManagerService.smali b/s
 index 23f57bd..f01b68a 100644
 --- a/smali_classes2/com/android/server/wm/WindowManagerService.smali
 +++ b/smali_classes2/com/android/server/wm/WindowManagerService.smali
-@@ -10423,7 +10423,7 @@
+@@ -10423,6 +10423,6 @@
      iput-boolean v8, v2, Lcom/android/server/wm/DisplayContent;->mDisplayScalingDisabled:Z
  
      :cond_10
