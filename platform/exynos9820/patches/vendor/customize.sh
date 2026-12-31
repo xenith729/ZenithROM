@@ -54,13 +54,16 @@ DELETE_FROM_WORK_DIR "vendor" "lib64/libRSDriverArm.so"
 LOG_STEP_OUT
 
 # SELinux 규칙 수정
-LOG_STEP_IN "- /vendor/etc/selinux/vendor_sepolicy.cil에서 SELinux 규칙 수정 중..."
+LOG_STEP_IN "- /vendor에서 SELinux 규칙 수정 중..."
 sed -i "s/(allow snap_hidl hal_snap_service (service_manager (find)))/(allow snap_hidl hal_snap_service (service_manager (add find)))/g" "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 echo "(allow surfaceflinger_31_0 ion_device_31_0 (chr_file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 echo "(allow system_server_31_0 ap_device (dir (search)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 echo "(allow system_server_31_0 ap_device (file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 sed -i "/^\/dev\/ionfd2phys[[:space:]]/i /dev/ion                u:object_r:ion_device:s0" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
+echo "/data/vendor/LogVideofilters(/.*)? u:object_r:LogVideofilters_data_file:s0" >> "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
 LOG_STEP_OUT
+
+printf '\non boot\n    restorecon_recursive /data/vendor/LogVideofilters\n' >> "$WORK_DIR/system/system/etc/init/hw/init.rc"
 
 # JSQZ 노드 권한 수정
 LOG_STEP_IN "- /vendor/etc/ueventd.rc에서 JSQZ 노드 권한 수정 중..."
