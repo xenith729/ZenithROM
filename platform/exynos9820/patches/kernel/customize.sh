@@ -3,6 +3,7 @@ KERNEL_REPO="https://github.com/GoRhanHee-World/android_kernel_samsung_exynos982
 REPLACE_KERNEL_BINARIES()
 {
     ZIP_LINK="$KERNEL_REPO/download/${TARGET_CODENAME}-20261226/ExtremeKRNL-GoRhanHee-stock-20261226-826d3d49-${TARGET_CODENAME}.zip"
+    mkdir -p "$TMP_DIR"
     LOG "- $(basename "$ZIP_LINK") 다운로드 중..."
     curl -L -s -o "$TMP_DIR/krnl.zip" "$ZIP_LINK"
 
