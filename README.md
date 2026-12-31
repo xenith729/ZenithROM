@@ -74,7 +74,7 @@ _\* USB-C DP 미지원 기기에서는 HDMI를 통한 DeX 사용이 불가능합
 - **[xfwdrev](https://github.com/xfwdrev)** - S21 시리즈 패치 제작 | UN1CA에서
 - **[ExtremeXT](https://github.com/ExtremeXT)** - 32-bit 패치 및 SPF Virtual Vib 패치, Deknox 모드, S10 시리즈 패치 제작 | ExtremeROM에서
 - **[yacinegti](https://github.com/Yacinegti-DZ)** - engmode 패치 제작 | Project-Berkyt에서
-- **[GoRhanHee](https://github.com/GoRhanHee)** - S10 시리즈 벤더 패치, ExtremeKernel 제작 | UN1CA Unofficial에서
+- **[GoRhanHee](https://github.com/GoRhanHee)** - S10 시리즈 벤더 패치, 해상도 패치 일부, ExtremeKernel 제작 | UN1CA Unofficial에서
 - **[Flopster101](https://github.com/Flopster101)** - S21 시리즈 FloppyKernel 제작
 
 ### 원본 UN1CA 크레딧
