@@ -61,7 +61,7 @@ LOG "- JSQZ 노드 권한 수정 중..."
 echo "/dev/jsqz                 0660   mediacodec     camera" >> $WORK_DIR/vendor/ueventd.rc
 
 # vendor odm build.prop 수정
-VENDOR_ODM_PROP="$WORK_DIR/vendor/vendor/odm/etc/build.prop"
+VENDOR_ODM_PROP="$WORK_DIR/vendor/odm/etc/build.prop"
 
 mkdir -p "$(dirname "$VENDOR_ODM_PROP")"
 touch "$VENDOR_ODM_PROP"
