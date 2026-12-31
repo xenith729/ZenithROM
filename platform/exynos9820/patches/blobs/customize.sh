@@ -1,3 +1,4 @@
+# OK Google 음성 인식
 LOG_STEP_IN "- OK Google Hotword Enrollment 블롭 추가 중..."
 DELETE_FROM_WORK_DIR "product" "priv-app/HotwordEnrollmentOKGoogleEx4CORTEXM55"
 DELETE_FROM_WORK_DIR "product" "priv-app/HotwordEnrollmentXGoogleEx4CORTEXM55"
@@ -5,11 +6,13 @@ ADD_TO_WORK_DIR "r9sxxx" "product" "priv-app/HotwordEnrollmentOKGoogleEx3CORTEXM
 ADD_TO_WORK_DIR "r9sxxx" "product" "priv-app/HotwordEnrollmentXGoogleEx3CORTEXM4/HotwordEnrollmentXGoogleEx3CORTEXM4.apk" 0 0 644 "u:object_r:system_file:s0"
 LOG_STEP_OUT
 
+# 순정 GPU 드라이버
 LOG_STEP_IN "- 순정 GPU 드라이버 추가 중..."
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/GameDriver-EX9820/GameDriver-EX9820.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/DevGPUDriver-EX9820/DevGPUDriver-EX9820.apk" 0 0 644 "u:object_r:system_file:s0"
 LOG_STEP_OUT
 
+# 32-bit 무선 디스플레이
 LOG_STEP_IN "- 32-bit WFD 블롭 추가 중..."
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/bin/insthk" 0 2000 755 "u:object_r:insthk_exec:s0"
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/bin/remotedisplay" 0 2000 755 "u:object_r:remotedisplay_exec:s0"
@@ -39,6 +42,7 @@ DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.security.hdc
 DELETE_FROM_WORK_DIR "system" "system/lib64/wfd_log.so"
 LOG_STEP_OUT
 
+# 오디오 HAL 업데이트
 LOG_STEP_IN "- 오디오 HAL 업데이트 중..."
 DELETE_FROM_WORK_DIR "vendor" "lib/android.hardware.audio.common@5.0-util.so"
 DELETE_FROM_WORK_DIR "vendor" "lib/hw/android.hardware.audio.effect@5.0-impl.so"
@@ -48,7 +52,8 @@ DELETE_FROM_WORK_DIR "vendor" "lib64/hw/android.hardware.audio.effect@5.0-impl.s
 DELETE_FROM_WORK_DIR "vendor" "lib64/hw/android.hardware.audio@5.0-impl.so"
 LOG_STEP_OUT
 
-LOG_STEP_IN "- 순정 NFC 케이스 기능 추가 중..."
+# 순정 NFC 케이스 기능 지원 추가
+LOG_STEP_IN "- 순정 NFC 케이스 기능 지원 추가 중..."
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feature.cover.sview.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feature.cover.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feature.nfc_authentication_cover.xml" 0 0 644 "u:object_r:system_file:s0"
@@ -64,7 +69,8 @@ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/LedBackCoverAppBeyo
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/privapp-permissions-com.samsung.android.app.ledbackcover.xml" 0 0 644 "u:object_r:system_file:s0"
 LOG_STEP_OUT
 
-LOG_STEP_IN "- 순정 컷아웃 지원 추가 중..."
+# 순정 컷아웃 지원 추가
+LOG_STEP_IN "- /system_ext/priv-app/SystemUI/SystemUI.apk에 순정 컷아웃 지원 추가 중..."
 DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk"
 cp -a "$MODPATH/assets/"* "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/"
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
