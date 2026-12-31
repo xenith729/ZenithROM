@@ -165,10 +165,10 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
 fi
 
 # 구형 SehLights HAL 지원 (pre-API 35)
-# - [lsr wD, wS, #0x18] 명령어가 있는지 확인하여, 더 최신 버전의 HAL이 이미 적용되어 있는지 확인
+# - ISehLights AIDL 인터페이스 해시가 구형인지 확인 및 적용
 if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
     if [ -f "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.light-service" ] && \
-            ! xxd -p -c 4 "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.light-service" | grep -q "1853$"; then
+            grep -aq "899cb62340d2e99ab901d1da95d82a8155bbc555" "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.light-service"; then
         PATCHED=true
         APPLY_PATCH "system" "system/framework/services.jar" \
             "$MODPATH/lights/services.jar/0001-Backport-legacy-SehLights-HAL-code.patch"
