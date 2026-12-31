@@ -1,20 +1,22 @@
-KERNEL_REPO="https://github.com/GoRhanHee-World/android_kernel_samsung_exynos9820/releases"
+KERNEL_REPO="https://github.com/GoRhanHee-World/android_kernel_samsung_exynos9820/releases/download/${TARGET_CODENAME}"
+KERNEL_ZIP=$(find "$ZIP_DIR" -maxdepth 1 -name "ExtremeKRNL-GoRhanHee-stock-20261226-*-${TARGET_CODENAME}.zip" -print -quit)
+KERNEL_LINK="${KERNEL_REPO}/${KERNEL_ZIP##*/}"
 
-REPLACE_KERNEL_BINARIES()
-{
-    ZIP_LINK="$KERNEL_REPO/download/${TARGET_CODENAME}-20261226/ExtremeKRNL-GoRhanHee-stock-20261226-826d3d49-${TARGET_CODENAME}.zip"
-    mkdir -p "$TMP_DIR"
-    LOG "- $(basename "$ZIP_LINK") 다운로드 중..."
-    curl -L -s -o "$TMP_DIR/krnl.zip" "$ZIP_LINK"
+LOG_STEP_IN "- ExtremeKernel 추가 중..."
+mkdir -p "$TMP_DIR"
 
-    LOG "- ExtremeKernel 추가 중..."
-    echo $WORK_DIR
-    rm -f "$WORK_DIR/kernel/"*.img
-    unzip -q -j "$TMP_DIR/krnl.zip" \
-        "files/boot.img" "files/dtbo.img" "files/dtb.img" \
-        -d "$WORK_DIR/kernel"
+LOG "- $(basename "$KERNEL_LINK") 다운로드 중..."
+curl -L -s -o "$TMP_DIR/krnl.zip" "$ZIP_LINK"
 
-    rm -rf "$TMP_DIR"
-}
+for i in "boot" "dtbo" "dtb"; do
+    LOG "- $i.img 추가 중..."
 
-REPLACE_KERNEL_BINARIES
+    unzip -o -q "$TMP_DIR/krnl.zip" "files/$i.img" -d "$TMP_DIR"
+
+    if [[ -f "$WORK_DIR/kernel/$i.img" ]]; then
+        rm -f "$WORK_DIR/kernel/$i.img"
+    fi
+
+    mv "$TMP_DIR/files/$i.img" "$WORK_DIR/kernel/$i.img"
+done
+LOG_STEP_OUT
