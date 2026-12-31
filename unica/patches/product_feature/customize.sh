@@ -114,7 +114,13 @@ if [[ "$SOURCE_COMMON_CONFIG_MDNIE_MODE" != "$TARGET_COMMON_CONFIG_MDNIE_MODE" ]
 fi
 
 # SEC_PRODUCT_FEATURE_COMMON_CONFIG_DYN_RESOLUTION_CONTROL
-if ! $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
+if $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL && [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
+    APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "$MODPATH/resolution/SecSettings.apk/0001-Backport-legacy-DYN_RESOLUTION_CONTROL-code.patch"
+    EVAL "sed -i \"/static fields/,+3d\" \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/smali_classes4/com/samsung/android/settings/display/ScreenResolutionFragment.smali\""
+    SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "smali_classes4/com/samsung/android/settings/display/controller/ScreenResolutionPreferenceController\$2.smali" "remove"
+elif ! $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
     SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_DYN_RESOLUTION_CONTROL" --delete
         
     ADD_TO_WORK_DIR "e1sksx" "system" "system/media/battery_error.spi" 0 0 644 "u:object_r:system_file:s0"
@@ -152,9 +158,6 @@ if ! $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
         "smali_classes3/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali" "return" \
         "getAvailabilityStatus()I" \
         "3"
-else
-    APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-        "$MODPATH/resolution/SecSettings.apk/0001-Backport-legacy-DYN_RESOLUTION_CONTROL-code.patch"
 fi
 
 # SEC_PRODUCT_FEATURE_COMMON_SUPPORT_EMBEDDED_SIM
