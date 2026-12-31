@@ -67,9 +67,9 @@ mkdir -p "$(dirname "$VENDOR_ODM_PROP")"
 touch "$VENDOR_ODM_PROP"
 
 for PROP in \
-    "ro.vendor.product.cpu.abilist=arm64-v8a" \
-    "ro.vendor.product.cpu.abilist32=" \
-    "ro.vendor.product.cpu.abilist64=arm64-v8a" \
+    "ro.odm.product.cpu.abilist=arm64-v8a" \
+    "ro.odm.product.cpu.abilist32=" \
+    "ro.odm.product.cpu.abilist64=arm64-v8a" \
     "ro.zygote=zygote64" \
     "dalvik.vm.dex2oat64.enabled=true"
 do
