@@ -332,7 +332,7 @@ index f5876fd..5c7f70c 100644
  .field public static final sHandler:Landroid/os/Handler;
  
  
-@@ -330,26 +328,6 @@
+@@ -330,26 +328,8 @@
  
      invoke-virtual {p1, v0}, Landroid/content/res/Configuration;->updateFrom(Landroid/content/res/Configuration;)I
  
@@ -356,6 +356,8 @@ index f5876fd..5c7f70c 100644
 -
 -    invoke-static {p1}, Lcom/samsung/android/settings/display/SecDisplayUtils;->initSupportedResolutionData(Landroid/view/Display;)V
 -
++    const/4 v0, 0x0
++
      const-string p1, "screen_resolution_seekbar"
  
      invoke-virtual {p0, p1}, Lcom/android/settings/core/InstrumentedPreferenceFragment;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
