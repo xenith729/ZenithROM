@@ -43,6 +43,12 @@ HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
 HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
     "a8035eb8e90340b9a8273e29" "08008252e90340b9a8273e29"
 
+# 동영상 모드 크래시 수정
+# - ACodec::reconfigEncoder4OtherApps -> false
+LOG "- 동영상 모드 크래시 패치 중..."
+HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+    "3f2303d5ff4305d1fd7b11a9fc9300f9" "e0031f2ac0035fd6fd7b11a9fc9300f9"
+
 # 싱글테이크 블롭 추가
 DELETE_FROM_WORK_DIR "vendor" "etc/singletake"
 ADD_TO_WORK_DIR "r9sxxx" "vendor" "etc/singletake"
