@@ -31,12 +31,34 @@ ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libFeature.polarr.so" 0 0 644 "u
 ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libTracking.polarr.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
 
+# HDR 라이브러리 추가
+LOG_STEP_IN "- HDR 라이브러리 추가 중..."
+ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libhigh_dynamic_range.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/liblow_light_hdr.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
+EVAL "echo \"libhigh_dynamic_range.arcsoft.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt\""
+EVAL "echo \"liblow_light_hdr.arcsoft.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt\""
+LOG_STEP_OUT
+
+# 이미지 클리퍼 라이브러리 추가
+LOG_STEP_IN "- 이미지 클리퍼 라이브러리 추가 중..."
+ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libobjectcapture.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libobjectcapture_jni.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
+LOG_STEP_OUT
+
 # 야간 모드 수정
 LOG_STEP_IN "- 야간 모드 수정 중..."
 DELETE_FROM_WORK_DIR "vendor" "saiv/swisp_1.0"
 ADD_TO_WORK_DIR "r9sxxx" "vendor" "saiv/swisp_1.0"
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libSwIsp_core.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libSwIsp_wrapper_v1.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
+LOG_STEP_OUT
+
+# SamsungCamera.apk에서 프로 모드 망원 크래시 패치
+LOG_STEP_IN "- /system/priv-app/SamsungCamera/SamsungCamera.apk에서 프로 모드 망원 크래시 패치 중..."
+SMALI_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+    "smali_classes4/ge/d.smali" "replace" \
+    "a(Ll9/q2;Ll9/q2;Z)Landroid/util/Range;" \
+    "if-nez p0, :cond_0" "goto :cond_0"
 LOG_STEP_OUT
 
 # libstagefright.so 패치

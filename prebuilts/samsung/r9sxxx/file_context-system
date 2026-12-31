@@ -40,7 +40,11 @@
 /system/lib64/libdk_native_keymaster\.so u:object_r:system_lib_file:s0
 /system/lib64/libeden_nn_on_system\.so u:object_r:system_lib_file:s0
 /system/lib64/libgui\.so u:object_r:system_lib_file:s0
+/system/lib64/libhigh_dynamic_range\.arcsoft\.so u:object_r:system_lib_file:s0
 /system/lib64/libhwui\.so u:object_r:system_lib_file:s0
+/system/lib64/liblow_light_hdr\.arcsoft\.so u:object_r:system_lib_file:s0
+/system/lib64/libobjectcapture\.arcsoft\.so u:object_r:system_lib_file:s0
+/system/lib64/libobjectcapture_jni\.arcsoft\.so u:object_r:system_lib_file:s0
 /system/lib64/libsnap_aidl\.snap\.samsung\.so u:object_r:system_lib_file:s0
 /system/lib64/libui\.so u:object_r:system_lib_file:s0
 /system/saiv u:object_r:system_file:s0
