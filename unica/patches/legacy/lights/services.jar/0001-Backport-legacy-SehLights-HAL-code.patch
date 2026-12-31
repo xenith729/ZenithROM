@@ -298,3 +298,28 @@ index c068114a..f70b4bba 100644
  
      iget-object p0, p0, Lvendor/samsung/hardware/light/ISehLights$Stub$Proxy;->mRemote:Landroid/os/IBinder;
  
+diff --git a/smali/com/android/server/lights/LightsService.smali b/smali/com/android/server/lights/LightsService.smali
+--- a/smali/com/android/server/lights/LightsService.smali
++++ b/smali/com/android/server/lights/LightsService.smali
+@@ -51,7 +51,7 @@
+ 
+     invoke-static {v1, v0}, Lcom/android/server/power/Slog;->dk(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    sget-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_USE_LIGHTS_HAL_EXTENSION:Z
++    const/4 v0, 0x1
+ 
+     const/4 v2, 0x0
+ 
+diff --git a/smali/com/android/server/display/LocalDisplayAdapter$LocalDisplayDevice.smali b/smali/com/android/server/display/LocalDisplayAdapter$LocalDisplayDevice.smali
+--- a/smali/com/android/server/display/LocalDisplayAdapter$LocalDisplayDevice.smali
++++ b/smali/com/android/server/display/LocalDisplayAdapter$LocalDisplayDevice.smali
+@@ -433,6 +433,8 @@
+ 
+     move-result p1
+ 
++    const/4 p1, 0x0
++
+     iput-boolean p1, p5, Lcom/android/server/display/LocalDisplayAdapter$BacklightAdapter;->mUseSurfaceControlBrightness:Z
+ 
+     iput-boolean p8, p5, Lcom/android/server/display/LocalDisplayAdapter$BacklightAdapter;->mIsFirstDisplay:Z
+ 
