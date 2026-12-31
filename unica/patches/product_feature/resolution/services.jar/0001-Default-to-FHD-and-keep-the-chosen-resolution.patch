@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: GoRhanHee <gorhanhee01@gmail.com>
+Date: Tue, 29 Dec 2026 01:30:00 +0900
+Subject: [PATCH] Default to FHD+ and keep the chosen resolution
+
+The panel always boots at WQHD+. Until a resolution is chosen, stock scales it
+down to FHD+ (size and density), but the source leaves this off as its panel
+switches the mode itself.
+
+The forced size is cleared on every boot when no display mode was ever stored,
+which is always the case here.
+---
+diff --git a/smali/com/android/server/display/DisplayManagerService$LocalService.smali b/smali/com/android/server/display/DisplayManagerService$LocalService.smali
+index bab800e..9e5eca2 100644
+--- a/smali/com/android/server/display/DisplayManagerService$LocalService.smali
++++ b/smali/com/android/server/display/DisplayManagerService$LocalService.smali
+@@ -2068,9 +2068,7 @@
+ .method public final isLoadedUserPreferredResolution()Z
+     .locals 0
+ 
+-    iget-object p0, p0, Lcom/android/server/display/DisplayManagerService$LocalService;->this$0:Lcom/android/server/display/DisplayManagerService;
+-
+-    iget-boolean p0, p0, Lcom/android/server/display/DisplayManagerService;->mIsLoadedUserPreferredResolution:Z
++    const/4 p0, 0x1
+ 
+     return p0
+ .end method
+diff --git a/smali_classes2/com/android/server/wm/WindowManagerService.smali b/smali_classes2/com/android/server/wm/WindowManagerService.smali
+index 23f57bd..f01b68a 100644
+--- a/smali_classes2/com/android/server/wm/WindowManagerService.smali
++++ b/smali_classes2/com/android/server/wm/WindowManagerService.smali
+@@ -10423,7 +10423,7 @@
+     iput-boolean v8, v2, Lcom/android/server/wm/DisplayContent;->mDisplayScalingDisabled:Z
+ 
+     :cond_10
+-    sget-boolean v4, Lcom/samsung/android/rune/CoreRune;->FW_DYNAMIC_RESOLUTION_CONTROL:Z
++    const/4 v4, 0x1
+ 
+     if-eqz v4, :cond_1c
+ 

@@ -119,6 +119,8 @@ if $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL && [ "$TARGET_PLATFORM_SDK_VERS
         "$MODPATH/resolution/SecSettings.apk/0001-Backport-legacy-DYN_RESOLUTION_CONTROL-code.patch"
     SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
         "smali_classes3/com/samsung/android/settings/display/controller/ScreenResolutionPreferenceController\$2.smali" "remove"
+    APPLY_PATCH "system" "system/framework/services.jar" \
+        "$MODPATH/resolution/services.jar/0001-Default-to-FHD-and-keep-the-chosen-resolution.patch"
 elif ! $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
     SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_DYN_RESOLUTION_CONTROL" --delete
         
