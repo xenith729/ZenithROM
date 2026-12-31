@@ -1,5 +1,5 @@
 diff --git a/smali/com/android/settings/DisplaySettings$4.smali b/smali/com/android/settings/DisplaySettings$4.smali
-index 5fd21dc..0106bea 100644
+index 5fd21dc..4d7ebd4 100644
 --- a/smali/com/android/settings/DisplaySettings$4.smali
 +++ b/smali/com/android/settings/DisplaySettings$4.smali
 @@ -169,45 +169,6 @@
@@ -209,6 +209,15 @@ index 5fd21dc..0106bea 100644
  
      :goto_a
      if-nez v7, :cond_11
+@@ -472,7 +439,7 @@
+ 
+     const-string v1, "font_style_index"
+ 
+-    move/from16 v2, v17
++    const/4 v2, 0x0
+ 
+     invoke-static {v6, v1, v2}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
 @@ -1346,12 +1313,4 @@
  
      return-void
