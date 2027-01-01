@@ -55,14 +55,23 @@ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/libsecfr_model.so" 0 0 6
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/libteecl.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/libteecl.teegris.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/hw/face.default.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libFaceService.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libsecfr_engine.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libsecfr_model.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libteecl.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libteecl.teegris.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/hw/face.default.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/BioFaceService/BioFaceService.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "$MODPATH/files" "system" "system/lib64/libFaceService.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "$MODPATH/files" "system" "system/lib64/libface_shim.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "$MODPATH/files" "system" "system/lib64/libstagefright_foundation_face.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "$MODPATH/files" "system" "system/lib64/libutils_face.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
+
+EVAL "sed -i 's|</config>|\t<allowed-system-preload package=\"com.samsung.android.bio.face.service\"/>\n</config>|' \
+    \"$WORK_DIR/system/system/etc/sysconfig/allowed-system-preload-apps.xml\""
+EVAL "cat >> \"$WORK_DIR/system/system/system_ext/etc/selinux/system_ext_sepolicy.cil\" <<'EOF'
+    (allow system_app faced_service (service_manager (add find)))
+EOF"
 
 # NFC 케이스
 LOG_STEP_IN "- NFC 케이스 블롭 추가 중..."
