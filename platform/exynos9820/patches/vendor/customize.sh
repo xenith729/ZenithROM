@@ -59,15 +59,19 @@ sed -i "s/(allow snap_hidl hal_snap_service (service_manager (find)))/(allow sna
 echo "(allow surfaceflinger_31_0 ion_device_31_0 (chr_file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 echo "(allow system_server_31_0 ap_device (dir (search)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 echo "(allow system_server_31_0 ap_device (file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
-sed -i "/^\/dev\/ionfd2phys[[:space:]]/i /dev/ion                u:object_r:ion_device:s0" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
+echo "(allow system_app LogVideofilters_data_file (dir (search read open getattr)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+echo "(allow system_app LogVideofilters_data_file (file (read open getattr)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+echo "(allow platform_app LogVideofilters_data_file (dir (search read open getattr)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+echo "(allow platform_app LogVideofilters_data_file (file (read open getattr)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 echo "/data/vendor/LogVideofilters(/.*)? u:object_r:LogVideofilters_data_file:s0" >> "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
+sed -i "/^\/dev\/ionfd2phys[[:space:]]/i /dev/ion                u:object_r:ion_device:s0" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
 LOG_STEP_OUT
 
-printf '\non boot\n    restorecon_recursive /data/vendor/LogVideofilters\n' >> "$WORK_DIR/system/system/etc/init/hw/init.rc"
-
-# JSQZ 노드 권한 수정
-LOG_STEP_IN "- /vendor/etc/ueventd.rc에서 JSQZ 노드 권한 수정 중..."
+# 노드 권한 수정
+LOG_STEP_IN "- /vendor/etc/ueventd.rc에서 노드 권한 수정 중..."
 echo "/dev/jsqz                 0660   mediacodec     camera" >> $WORK_DIR/vendor/etc/ueventd.rc
+echo "/sys/class/lcd/panel/smooth_dim 0660 system system" >> $WORK_DIR/vendor/etc/ueventd.rc
+printf '\non boot\n    chown system system /sys/class/lcd/panel/smooth_dim\n    chmod 0660 /sys/class/lcd/panel/smooth_dim\n' >> "$WORK_DIR/system/system/etc/init/hw/init.rc"
 LOG_STEP_OUT
 
 # cpuset 추가
