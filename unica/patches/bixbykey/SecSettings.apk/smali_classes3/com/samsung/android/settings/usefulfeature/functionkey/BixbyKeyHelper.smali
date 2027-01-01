@@ -80,7 +80,7 @@
 
     const-string v1, "bixby"
 
-    const-string v2, "Bixby"
+    const-string v2, "빅스비"
 
     const v3, 0x30d40
 
@@ -88,7 +88,7 @@
 
     const-string v1, "gemini"
 
-    const-string v2, "Google Gemini"
+    const-string v2, "Gemini"
 
     const v3, 0x30da4
 
@@ -96,7 +96,7 @@
 
     const-string v1, "camera"
 
-    const-string v2, "Camera"
+    const-string v2, "카메라"
 
     const v3, 0x30e08
 
@@ -104,7 +104,7 @@
 
     const-string v1, "flashlight"
 
-    const-string v2, "Flashlight"
+    const-string v2, "손전등"
 
     const v3, 0x30e6c
 
@@ -112,7 +112,7 @@
 
     const-string v1, "recents"
 
-    const-string v2, "Recent apps"
+    const-string v2, "최근 앱 보기"
 
     const v3, 0x30ed0
 
@@ -120,7 +120,7 @@
 
     const-string v1, "home"
 
-    const-string v2, "Home screen"
+    const-string v2, "홈 화면"
 
     const v3, 0x30f34
 
@@ -128,7 +128,7 @@
 
     const-string v1, "quickpanel"
 
-    const-string v2, "Quick panel"
+    const-string v2, "빠른 설정 창"
 
     const v3, 0x30f98
 
@@ -136,7 +136,7 @@
 
     const-string v1, "screenshot"
 
-    const-string v2, "Screenshot"
+    const-string v2, "스크린샷"
 
     const v3, 0x30ffc
 
@@ -144,7 +144,7 @@
 
     const-string v1, "playpause"
 
-    const-string v2, "Play / Pause media"
+    const-string v2, "미디어 컨트롤"
 
     const v3, 0x31060
 
@@ -152,7 +152,7 @@
 
     const-string v1, "silent"
 
-    const-string v2, "Silent mode toggle"
+    const-string v2, "무음 모드"
 
     const v3, 0x310c4
 

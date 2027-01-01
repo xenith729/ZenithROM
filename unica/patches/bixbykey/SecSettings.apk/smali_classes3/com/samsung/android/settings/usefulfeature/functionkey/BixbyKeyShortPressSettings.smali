@@ -78,7 +78,7 @@
 
     if-eqz v0, :cond_0
 
-    const-string v1, "Single press"
+    const-string v1, "한 번 누르기"
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
 
