@@ -294,6 +294,7 @@
     <local name="SUPPORT_LOG_VIDEO" value="true"/>
     <local name="SUPPORT_PREVIEW_LUT" value="true"/>
     <local name="SUPPORT_STEREO_CAPTURE" value="true"/>
+    <local name="SUPPORT_ADVANCED_ZERO_SHUTTER_LAG" value="true"/>
     <local name="SUPPORT_FRAME_WATERMARK" value="true"/>
     <local name="SUPPORT_CAMERA_ASSISTANT_ADAPTIVE_PIXEL" value="true"/>
     <local name="SUPPORT_CAMERA_ASSISTANT_ANAMORPHIC_LENS" value="true"/>
