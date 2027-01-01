@@ -94,23 +94,3 @@ for cpuset in "sf" "foreground-boost"; do
     } >> "$WORK_DIR/vendor/etc/init/init.exynos9820.rc"
 done
 LOG_STEP_OUT
-
-# /vendor/odm/etc/build.prop 수정
-LOG_STEP_IN "- /vendor/odm/etc/build.prop 수정 중..."
-touch "$WORK_DIR/vendor/odm/etc/build.prop"
-
-for prop in \
-    "ro.odm.product.cpu.abilist=arm64-v8a" \
-    "ro.odm.product.cpu.abilist32=" \
-    "ro.odm.product.cpu.abilist64=arm64-v8a" \
-    "ro.zygote=zygote64" \
-    "dalvik.vm.dex2oat64.enabled=true"
-do
-    key="${prop%%=*}"
-    if grep -q "^${key}=" "$WORK_DIR/vendor/odm/etc/build.prop"; then
-        sed -i "s|^${key}=.*|${prop}|" "$WORK_DIR/vendor/odm/etc/build.prop"
-    else
-        echo "$prop" >> "$WORK_DIR/vendor/odm/etc/build.prop"
-    fi
-done
-LOG_STEP_OUT
