@@ -1,4 +1,4 @@
-KERNEL_REPO="https://github.com/GoRhanHee-World/android_kernel_samsung_exynos9820/releases/download/${TARGET_CODENAME}"
+KERNEL_REPO="https://github.com/GoRhanHee-World/android_kernel_samsung_exynos9820/releases/download/${TARGET_CODENAME}-20261226"
 KERNEL_ZIP="ExtremeKRNL-GoRhanHee-stock-20261226-826d3d49-${TARGET_CODENAME}.zip"
 KERNEL_LINK="${KERNEL_REPO}/${KERNEL_ZIP}"
 
@@ -20,3 +20,5 @@ for i in "boot" "dtbo" "dtb"; do
     mv "$TMP_DIR/files/$i.img" "$WORK_DIR/kernel/$i.img"
 done
 LOG_STEP_OUT
+
+unset KERNEL_REPO KERNEL_ZIP KERNEL_LINK
