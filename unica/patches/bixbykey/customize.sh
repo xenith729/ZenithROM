@@ -67,6 +67,8 @@ if [ "$TARGET_HAS_BIXBY_KEY" = "true" ]; then
     done < <(grep -E -h -o "L(androidx|com/(samsung/)?android/settings(lib)?)/[^ ;]+;->[^ ]+" \
         "$FUNCTION_KEY_PATH/BixbyKey"{Helper,ItemSettings,ShortPress}*.smali | sort -u)
 
+    sed -i "s/WINK/VOICE_ASSIST/g" "$WORK_DIR/system/system/usr/keylayout/Generic_internal.kl"
+
     unset BIXBY_KEY_HELPER FUNCTION_KEY_PATH PATCH_INST CONTENT
     LOG_STEP_OUT
 else
