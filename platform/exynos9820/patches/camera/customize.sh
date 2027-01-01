@@ -53,6 +53,53 @@ SMALI_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
     "if-nez p0, :cond_0" "goto :cond_0"
 LOG_STEP_OUT
 
+# SamsungCamera.apk에서 초광각 멀티프레임 촬영 시 YUV 버퍼 크기 불일치 수정 (4032x3024 -> 4608x3456)
+LOG_STEP_IN "- /system/priv-app/SamsungCamera/SamsungCamera.apk에서 초광각 YUV 스트림 크기 패치 중..."
+SMALI_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+    "smali_classes2/com/samsung/android/camera/core2/maker/PhotoMakerBase.smali" "replace" \
+    "prepareFirstPicStreamConfig(Lcom/samsung/android/camera/core2/CamCapability;Lcom/samsung/android/camera/core2/container/DeviceConfiguration;)V" \
+    "new-instance v0, Lcom/samsung/android/camera/core2/container/PictureStreamInfo;" \
+"    iget-object v1, p1, Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;->a:Landroid/util/Size;
+
+    invoke-virtual {v1}, Landroid/util/Size;->getWidth()I
+
+    move-result v1
+
+    const/16 v2, 0xfc0
+
+    if-ne v1, v2, :cond_zenith_u
+
+    iget-object v1, p1, Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;->a:Landroid/util/Size;
+
+    invoke-virtual {v1}, Landroid/util/Size;->getHeight()I
+
+    move-result v1
+
+    const/16 v2, 0xbd0
+
+    if-ne v1, v2, :cond_zenith_u
+
+    new-instance v1, Landroid/util/Size;
+
+    const/16 v2, 0x1200
+
+    const/16 v0, 0xd80
+
+    invoke-direct {v1, v2, v0}, Landroid/util/Size;-><init>(II)V
+
+    new-instance v0, Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;
+
+    iget-object v2, p1, Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;->b:Ljava/lang/String;
+
+    invoke-direct {v0, v1, v2}, Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;-><init>(Landroid/util/Size;Ljava/lang/String;)V
+
+    move-object p1, v0
+
+    :cond_zenith_u
+
+    new-instance v0, Lcom/samsung/android/camera/core2/container/PictureStreamInfo;"
+LOG_STEP_OUT
+
 # libstagefright.so 패치
 LOG_STEP_IN "- /system/lib64/libstagefright.so 패치 중..."
 # Video SVC 패치
@@ -73,19 +120,4 @@ LOG_STEP_IN "- 싱글테이크 블롭 업데이트 중..."
 DELETE_FROM_WORK_DIR "vendor" "etc/singletake"
 ADD_TO_WORK_DIR "r9sxxx" "vendor" "etc/singletake"
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/cameradata/singletake/service-feature.xml" 0 0 644 "u:object_r:system_file:s0"
-LOG_STEP_OUT
-
-# SamsungCamera.apk에 순정 컷아웃 지원 추가
-LOG_STEP_IN "- system/priv-app/SamsungCamera/SamsungCamera.apk에 순정 컷아웃 지원 추가 중..."
-DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
-
-if [[ "$TARGET_CODENAME" == "beyond2lte" ]]; then
-   cp -a "$MODPATH/assets/lottie_camera_punchcut_timer_b2.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/lottie_camera_punchcut_timer_b0.json"
-   cp -a "$MODPATH/assets/face_unlocking_cutout_ic_b2.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/face_unlocking_cutout_ic_b0.json"
-fi
-
-if [[ "$TARGET_CODENAME" == "beyondx" ]]; then
-   cp -a "$MODPATH/assets/lottie_camera_punchcut_timer_bx.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/lottie_camera_punchcut_timer_b0.json"
-   cp -a "$MODPATH/assets/face_unlocking_cutout_ic_bx.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/face_unlocking_cutout_ic_b0.json"
-fi
 LOG_STEP_OUT

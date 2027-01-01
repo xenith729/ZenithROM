@@ -202,6 +202,14 @@ fi
 #   TARGET_OS_BUILD_SYSTEM_EXT_PARTITION
 #     true로 설정하면 system_ext 파티션이 빌드됩니다.
 #
+#   TARGET_CAMERA_CUTOUT_TYPE
+#     타겟 기기 카메라 컷아웃 유형을 포함하는 문자열입니다.
+#     기본값은 "center"입니다.
+#
+#   TARGET_HAS_BIXBY_KEY
+#     타겟 기기에 Bixby 키가 있는지 여부를 나타내는 불리언 값입니다.
+#     기본값은 "false"입니다.
+#
 #   [SOURCE/TARGET]_AUDIO_CONFIG_RECORDALIVE_LIB_VERSION
 #     기기의 RecordAlive 라이브러리 버전을 포함하는 정수입니다.
 #     기본값은 "none"입니다.
@@ -520,6 +528,8 @@ fi
     GET_BUILD_VAR "TARGET_OS_SINGLE_SYSTEM_IMAGE"
     GET_BUILD_VAR "TARGET_OS_FILE_SYSTEM_TYPE" "erofs"
     GET_BUILD_VAR "TARGET_OS_BUILD_SYSTEM_EXT_PARTITION"
+    GET_BUILD_VAR "TARGET_CAMERA_CUTOUT_TYPE" "center"
+    GET_BUILD_VAR "TARGET_HAS_BIXBY_KEY" "false"
     GET_BUILD_VAR "SOURCE_AUDIO_CONFIG_RECORDALIVE_LIB_VERSION" "none"
     GET_BUILD_VAR "TARGET_AUDIO_CONFIG_RECORDALIVE_LIB_VERSION" "none"
     GET_BUILD_VAR "SOURCE_AUDIO_SUPPORT_ACH_RINGTONE"

@@ -98,13 +98,3 @@ if [[ "$TARGET_CODENAME" != "beyond0lte" && "$TARGET_CODENAME" != "beyondx" ]]; 
     ADD_TO_WORK_DIR "$MODPATH" "system" "system/priv-app/HealthServicePAR" 0 0 644 "u:object_r:system_file:s0"
     LOG_STEP_OUT
 fi
-
-# 순정 컷아웃 지원 추가
-LOG_STEP_IN "- 순정 컷아웃 지원 추가 중..."
-DECODE_APK "system" "system/priv-app/BiometricSetting/BiometricSetting.apk"
-DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk"
-cp -a "$MODPATH/assets/"* "$APKTOOL_DIR/system/priv-app/BiometricSetting/BiometricSetting.apk/assets/"
-cp -a "$MODPATH/assets/"* "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/"
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/cutout/SystemUI.apk/0001-Add-back-right-cutout-support.patch"
-LOG_STEP_OUT
