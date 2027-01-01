@@ -57,6 +57,7 @@ LOG_STEP_OUT
 LOG_STEP_IN "- /vendor에서 SELinux 규칙 수정 중..."
 sed -i "s/(allow snap_hidl hal_snap_service (service_manager (find)))/(allow snap_hidl hal_snap_service (service_manager (add find)))/g" "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 echo "(allow surfaceflinger_31_0 ion_device_31_0 (chr_file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+sed -i "/^\/dev\/ionfd2phys[[:space:]]/i /dev/ion                u:object_r:ion_device:s0" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
 echo "(allow system_server_31_0 ap_device (dir (search)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 echo "(allow system_server_31_0 ap_device (file (ioctl read write getattr lock append map open watch watch_reads)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 echo "(allow system_app LogVideofilters_data_file (dir (search read open getattr)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
@@ -64,7 +65,8 @@ echo "(allow system_app LogVideofilters_data_file (file (read open getattr)))" >
 echo "(allow platform_app LogVideofilters_data_file (dir (search read open getattr)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 echo "(allow platform_app LogVideofilters_data_file (file (read open getattr)))" >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 echo "/data/vendor/LogVideofilters(/.*)? u:object_r:LogVideofilters_data_file:s0" >> "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
-sed -i "/^\/dev\/ionfd2phys[[:space:]]/i /dev/ion                u:object_r:ion_device:s0" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
+sed -i '/^(type kgsl_device)$/a (type LogVideofilters_data_file)' "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+sed -i '/^(type LogVideofilters_data_file)$/a (roletype object_r LogVideofilters_data_file)' "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 LOG_STEP_OUT
 
 # 노드 권한 수정
