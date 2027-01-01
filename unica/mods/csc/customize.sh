@@ -9,8 +9,8 @@ SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
 # CSC 구성 수정
 LOG_STEP_IN "CSC 구성 수정 중..."
 TARGET_MODEL="$(GET_PROP "vendor" "ro.product.vendor.model")"
-sed -i "s/SAOMC_SM-S926N/SAOMC_${TARGET_MODEL}/g" "$WORK_DIR/prism/SW_Configuration.xml"
-sed -i '/<Packages>/,/<\/Packages>/d' "$WORK_DIR/prism/SW_Configuration.xml"
+sed -i "s/SAOMC_SM-S926N/SAOMC_${TARGET_MODEL}/g" "$WORK_DIR/prism/etc/SW_Configuration.xml"
+sed -i '/<Packages>/,/<\/Packages>/d' "$WORK_DIR/prism/etc/SW_Configuration.xml"
 find "$WORK_DIR/prism/etc/carriers" -type f -name "regulatory_info_kor.txt" -exec sed -i "s/SM-S926N/${TARGET_MODEL}/g" {} +
 find "$WORK_DIR/prism/etc/carriers" -type f -name "regulatory_info_kor.txt" \
     -exec sed -i "s/SMS926/$(echo "${TARGET_MODEL//-/}" | sed 's/N$//')/g" {} +
