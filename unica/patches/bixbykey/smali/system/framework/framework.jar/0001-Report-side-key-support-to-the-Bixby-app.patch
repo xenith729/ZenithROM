@@ -1,0 +1,46 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: GoRhanHee <gorhanhee01@gmail.com>
+Date: Tue, 29 Dec 2026 01:30:00 +0900
+Subject: [PATCH] Report side key support to the Bixby app
+
+The S26 Bixby app crashes on every boot when the device has Bixby but no side
+key. The flag also changes the power button, so only report it as supported to
+Bixby.
+---
+diff --git a/smali_classes6/com/samsung/android/feature/SemFloatingFeature.smali b/smali_classes6/com/samsung/android/feature/SemFloatingFeature.smali
+index 17dbcab..fbb86b9 100644
+--- a/smali_classes6/com/samsung/android/feature/SemFloatingFeature.smali
++++ b/smali_classes6/com/samsung/android/feature/SemFloatingFeature.smali
+@@ -100,10 +100,31 @@
+ .end method
+ 
+ .method public static whitelist getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+-    .locals 1
++    .locals 4
+ 
+     sget-object v0, Lcom/samsung/android/feature/SemFloatingFeature;->sInstance:Lcom/samsung/android/feature/SemFloatingFeature;
+ 
++    const-string v1, "com.samsung.android.bixby.agent"
++
++    invoke-static {}, Landroid/app/ActivityThread;->currentPackageName()Ljava/lang/String;
++
++    move-result-object v2
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_0
++
++    iget-object v1, v0, Lcom/samsung/android/feature/SemFloatingFeature;->mFeatureList:Ljava/util/Hashtable;
++
++    const-string v2, "SEC_FLOATING_FEATURE_SETTINGS_SUPPORT_FUNCTION_KEY_MENU"
++
++    const-string v3, "TRUE"
++
++    invoke-virtual {v1, v2, v3}, Ljava/util/Hashtable;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    :cond_0
+     return-object v0
+ .end method
+ 

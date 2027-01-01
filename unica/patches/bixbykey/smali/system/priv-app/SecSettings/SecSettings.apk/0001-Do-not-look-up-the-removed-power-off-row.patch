@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: GoRhanHee <gorhanhee01@gmail.com>
+Date: Tue, 29 Dec 2026 01:30:00 +0900
+Subject: [PATCH] Do not look up the removed power off row
+
+The "How to power off your phone" row is removed from the Function key screen,
+but the stock screen still looks it up.
+---
+diff --git a/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/FunctionKeySettings.smali b/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/FunctionKeySettings.smali
+index 64d787a..486ce01 100644
+--- a/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/FunctionKeySettings.smali
++++ b/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/FunctionKeySettings.smali
+@@ -70,24 +70,6 @@
+     return p0
+ .end method
+ 
+-.method public final onAttach(Landroid/content/Context;)V
+-    .locals 0
+-
+-    invoke-super {p0, p1}, Lcom/android/settings/dashboard/DashboardFragment;->onAttach(Landroid/content/Context;)V
+-
+-    const-class p1, Lcom/samsung/android/settings/usefulfeature/functionkey/FunctionKeyTipsForPowerOffPreferenceController;
+-
+-    invoke-virtual {p0, p1}, Lcom/android/settings/dashboard/DashboardFragment;->use(Ljava/lang/Class;)Lcom/android/settingslib/core/AbstractPreferenceController;
+-
+-    move-result-object p1
+-
+-    check-cast p1, Lcom/samsung/android/settings/usefulfeature/functionkey/FunctionKeyTipsForPowerOffPreferenceController;
+-
+-    invoke-virtual {p1, p0}, Lcom/samsung/android/settings/usefulfeature/functionkey/FunctionKeyTipsForPowerOffPreferenceController;->init(Landroidx/fragment/app/Fragment;)V
+-
+-    return-void
+-.end method
+-
+ .method public final onStart()V
+     .locals 1
+ 

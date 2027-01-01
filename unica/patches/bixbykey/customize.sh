@@ -30,8 +30,6 @@ if [ "$TARGET_HAS_BIXBY_KEY" = "true" ]; then
         -e '/function_key_long_press/d' \
         -e '/tips_for_power_off/d' \
         -e '/SecInsetCategoryPreference/d' \
-        -e '/short_press_dedicated_app/,/<\/SecSwitchPreferenceScreen>/{/<\/SecSwitchPreferenceScreen>/a\    </PreferenceCategory>' \
-        -e '}' \
         "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/xml/sec_function_key_settings.xml"
 
     # Bixby 키 메뉴 추가
