@@ -99,16 +99,9 @@ HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c0071ac050054" "1f8c00711
 HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c00716c000054" "1f8c00711f2003d5"
 LOG_STEP_OUT
 
-# 파티션 마운트 수정
-LOG_STEP_IN "- /system/etc/init/aconfigd.rc에서 파티션 마운트 수정 중..."
+# /metadata tmpfs 마운트 지원
+LOG_STEP_IN "- /system/etc/init/aconfigd.rc에서 /metadata tmpfs 마운트 지원 추가 중..."
 sed -i '/^on early-init$/a\    mount tmpfs tmpfs /metadata nodev noexec nosuid mode=0755,uid=0,gid=1000\n    restorecon /metadata' "$WORK_DIR/system/system/etc/init/aconfigd.rc"
-{
-    echo ""
-    echo "on fs"
-    echo "    mkdir /prism 0755 root root"
-    echo "    mount ext4 /dev/block/by-name/prism /prism ro barrier=1"
-    echo "    restorecon /prism"
-} >> "$WORK_DIR/vendor/etc/init/init.exynos9820.rc"
 LOG_STEP_OUT
 
 # fs-verity 비활성화
