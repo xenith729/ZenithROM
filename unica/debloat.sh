@@ -43,11 +43,7 @@ system/priv-app/CpAgent
 
 # CSC
 PRISM_DEBLOAT+="
-media/carriers/KTC/media
-media/carriers/LUC/media
-media/carriers/SKC/media
-media/carriers/single/KOO/media
-sipdb
+media
 "
 
 # eSIM
