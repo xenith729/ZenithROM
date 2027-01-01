@@ -83,13 +83,13 @@ for cpuset in "sf" "foreground-boost"; do
     {
         echo ""
         echo "on init"
-        echo "    mkdir /dev/cpuset/$c"
-        echo "    copy /dev/cpuset/cpus /dev/cpuset/$c/cpus"
-        echo "    copy /dev/cpuset/mems /dev/cpuset/$c/mems"
-        echo "    chown system system /dev/cpuset/$c"
+        echo "    mkdir /dev/cpuset/$cpuset"
+        echo "    copy /dev/cpuset/cpus /dev/cpuset/$cpuset/cpus"
+        echo "    copy /dev/cpuset/mems /dev/cpuset/$cpuset/mems"
+        echo "    chown system system /dev/cpuset/$cpuset"
         for f in "tasks" "cgroup.procs" "cpus"; do
-            echo "    chown system system /dev/cpuset/$c/$f"
-            echo "    chmod 0664 /dev/cpuset/$c/$f"
+            echo "    chown system system /dev/cpuset/$cpuset/$f"
+            echo "    chmod 0664 /dev/cpuset/$cpuset/$f"
         done
     } >> "$WORK_DIR/vendor/etc/init/init.exynos9820.rc"
 done
