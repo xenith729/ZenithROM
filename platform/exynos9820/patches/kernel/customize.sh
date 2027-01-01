@@ -1,12 +1,12 @@
 KERNEL_REPO="https://github.com/GoRhanHee-World/android_kernel_samsung_exynos9820/releases/download/${TARGET_CODENAME}"
-KERNEL_ZIP=$(find "$ZIP_DIR" -maxdepth 1 -name "ExtremeKRNL-GoRhanHee-stock-20261226-*-${TARGET_CODENAME}.zip" -print -quit)
-KERNEL_LINK="${KERNEL_REPO}/${KERNEL_ZIP##*/}"
+KERNEL_ZIP="ExtremeKRNL-GoRhanHee-stock-20261226-826d3d49-${TARGET_CODENAME}.zip"
+KERNEL_LINK="${KERNEL_REPO}/${KERNEL_ZIP}"
 
 LOG_STEP_IN "- ExtremeKernel 추가 중..."
 mkdir -p "$TMP_DIR"
 
 LOG "- $(basename "$KERNEL_LINK") 다운로드 중..."
-curl -L -s -o "$TMP_DIR/krnl.zip" "$ZIP_LINK"
+curl -L -s -o "$TMP_DIR/krnl.zip" "$KERNEL_LINK"
 
 for i in "boot" "dtbo" "dtb"; do
     LOG "- $i.img 추가 중..."
