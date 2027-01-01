@@ -188,10 +188,8 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
     fi
 fi
 
-# VENDOR_LIB_INFO 수정
-VENDOR_LIB_INFO="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")"
-
 # IMAGE_CODEC_SAMSUNG 지원 확인 (pre-API 36)
+VENDOR_LIB_INFO="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")"
 if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
     if [[ "$VENDOR_LIB_INFO" == *"image_codec.samsung.v1"* ]]; then
         SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
@@ -205,6 +203,7 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
 fi
 
 # llhdr.arcsoft.so 지원 확인
+VENDOR_LIB_INFO="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")"
 if [[ "$VENDOR_LIB_INFO" == *"llhdr.mpi.v1"* ]]; then
     ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libhigh_dynamic_range.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
     ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/liblow_light_hdr.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
