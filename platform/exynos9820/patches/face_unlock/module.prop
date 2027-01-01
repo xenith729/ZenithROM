@@ -1,0 +1,4 @@
+id=face_unlock
+name=얼굴 인식
+author=aaron, GoRhanHee
+description=ROM에 구형 얼굴 인식 지원을 추가합니다.

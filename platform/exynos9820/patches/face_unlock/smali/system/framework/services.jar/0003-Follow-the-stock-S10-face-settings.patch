@@ -1,0 +1,106 @@
+Subject: [PATCH] Follow the stock S10 face settings
+
+The stock firmware registers the face sensor as weak ("1:8:255"), so apps
+that accept weak biometrics can use it. Also tell BioFaceService when the
+lock screen asks, as stock does. Otherwise it handles the lock screen like
+an app: it holds a 60 second wakelock, stops when the running task changes
+and ignores the faster recognition setting.
+
+BiometricPrompt skips a sensor that it does not detect, and looks only for
+the AIDL HAL. Look for the stock face daemon too.
+---
+--- a/smali/com/android/server/biometrics/sensors/face/aidl/S10FaceHal.smali
++++ b/smali/com/android/server/biometrics/sensors/face/aidl/S10FaceHal.smali
+@@ -130,7 +130,7 @@
+ 
+     iput v2, v0, Landroid/hardware/biometrics/common/CommonProps;->sensorId:I
+ 
+-    iput-byte v1, v0, Landroid/hardware/biometrics/common/CommonProps;->sensorStrength:B
++    iput-byte v2, v0, Landroid/hardware/biometrics/common/CommonProps;->sensorStrength:B
+ 
+     const/4 v3, 0x2
+ 
+--- a/smali/com/android/server/biometrics/sensors/face/aidl/S10FaceHal$S10Session.smali
++++ b/smali/com/android/server/biometrics/sensors/face/aidl/S10FaceHal$S10Session.smali
+@@ -26,6 +26,8 @@
+ 
+ .field private volatile mIsEnrolling:Z
+ 
++.field private volatile mIsKeyguard:Z
++
+ .field private final mToken:Landroid/os/Binder;
+ 
+ .field private final mUserId:I
+@@ -178,6 +180,14 @@
+ 
+     move-result-object p1
+ 
++    iget-boolean p2, p0, Lcom/android/server/biometrics/sensors/face/aidl/S10FaceHal$S10Session;->mIsKeyguard:Z
++
++    if-eqz p2, :cond_1
++
++    const-string p1, "com.android.systemui"
++
++    :cond_1
++
+     invoke-virtual {v3, p1}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+ 
+     new-instance p1, Landroid/os/Bundle;
+@@ -503,7 +513,11 @@
+ 
+ # virtual methods
+ .method public authenticate(J)Landroid/hardware/biometrics/common/ICancellationSignal;
+-    .locals 0
++    .locals 1
++
++    const/4 v0, 0x0
++
++    iput-boolean v0, p0, Lcom/android/server/biometrics/sensors/face/aidl/S10FaceHal$S10Session;->mIsKeyguard:Z
+ 
+     invoke-direct {p0, p1, p2}, Lcom/android/server/biometrics/sensors/face/aidl/S10FaceHal$S10Session;->doAuthenticate(J)Landroid/hardware/biometrics/common/ICancellationSignal;
+ 
+@@ -513,7 +527,23 @@
+ .end method
+ 
+ .method public authenticateWithContext(JLandroid/hardware/biometrics/common/OperationContext;)Landroid/hardware/biometrics/common/ICancellationSignal;
+-    .locals 0
++    .locals 1
++
++    iget-byte p3, p3, Landroid/hardware/biometrics/common/OperationContext;->reason:B
++
++    const/4 v0, 0x2
++
++    if-ne p3, v0, :cond_0
++
++    const/4 p3, 0x1
++
++    goto :goto_0
++
++    :cond_0
++    const/4 p3, 0x0
++
++    :goto_0
++    iput-boolean p3, p0, Lcom/android/server/biometrics/sensors/face/aidl/S10FaceHal$S10Session;->mIsKeyguard:Z
+ 
+     invoke-direct {p0, p1, p2}, Lcom/android/server/biometrics/sensors/face/aidl/S10FaceHal$S10Session;->doAuthenticate(J)Landroid/hardware/biometrics/common/ICancellationSignal;
+ 
+--- a/smali/com/android/server/biometrics/sensors/face/aidl/Sensor.smali
++++ b/smali/com/android/server/biometrics/sensors/face/aidl/Sensor.smali
+@@ -409,6 +409,17 @@
+     return v0
+ 
+     :cond_1
++    const-string p0, "com.samsung.android.bio.face.IFaceDaemon"
++
++    invoke-static {p0}, Landroid/os/ServiceManager;->checkService(Ljava/lang/String;)Landroid/os/IBinder;
++
++    move-result-object p0
++
++    if-eqz p0, :cond_2
++
++    return v0
++
++    :cond_2
+     const/4 p0, 0x0
+ 
+     return p0

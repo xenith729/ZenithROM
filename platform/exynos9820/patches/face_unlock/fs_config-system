@@ -1,0 +1,6 @@
+system 0 0 755 capabilities=0x0
+system/lib64 0 0 755 capabilities=0x0
+system/lib64/libFaceService.so 0 0 644 capabilities=0x0
+system/lib64/libface_shim.so 0 0 644 capabilities=0x0
+system/lib64/libstagefright_foundation_face.so 0 0 644 capabilities=0x0
+system/lib64/libutils_face.so 0 0 644 capabilities=0x0
