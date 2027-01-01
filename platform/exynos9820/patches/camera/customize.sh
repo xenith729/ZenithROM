@@ -31,15 +31,6 @@ ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libFeature.polarr.so" 0 0 644 "u
 ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libTracking.polarr.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
 
-# HDR 라이브러리 추가
-LOG_STEP_IN "- HDR 라이브러리 추가 중..."
-ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libhigh_dynamic_range.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/liblow_light_hdr.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
-EVAL "echo \"libhigh_dynamic_range.arcsoft.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt\""
-EVAL "echo \"liblow_light_hdr.arcsoft.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt\""
-sed -i '/SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO/s/llhdr\.mpi\.v1/llhdr.arcsoft.v1/g' "$WORK_DIR/system/system/etc/floating_feature.xml"
-LOG_STEP_OUT
-
 # 이미지 클리퍼 라이브러리 추가
 LOG_STEP_IN "- 이미지 클리퍼 라이브러리 추가 중..."
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libobjectcapture.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
