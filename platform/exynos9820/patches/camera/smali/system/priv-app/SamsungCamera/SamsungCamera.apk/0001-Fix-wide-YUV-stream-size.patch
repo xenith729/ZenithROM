@@ -1,0 +1,55 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ZenithROM <noreply@zenithrom.dev>
+Date: Fri, 1 Jan 2027 00:00:00 +0900
+Subject: [PATCH] Fix wide YUV stream size for 4032x3024 picture size
+
+---
+diff --git a/smali_classes2/com/samsung/android/camera/core2/maker/PhotoMakerBase.smali b/smali_classes2/com/samsung/android/camera/core2/maker/PhotoMakerBase.smali
+index 025929f..b131647 100644
+--- a/smali_classes2/com/samsung/android/camera/core2/maker/PhotoMakerBase.smali
++++ b/smali_classes2/com/samsung/android/camera/core2/maker/PhotoMakerBase.smali
+@@ -2228,6 +2228,44 @@
+ 
+     sget-object p2, Lcom/samsung/android/camera/core2/CamDeviceRequestOptions$PictureRequestType;->FIRST_UN_COMP:Lcom/samsung/android/camera/core2/CamDeviceRequestOptions$PictureRequestType;
+ 
++    iget-object v1, p1, Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;->a:Landroid/util/Size;
++
++    invoke-virtual {v1}, Landroid/util/Size;->getWidth()I
++
++    move-result v1
++
++    const/16 v2, 0xfc0
++
++    if-ne v1, v2, :cond_zenith_u
++
++    iget-object v1, p1, Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;->a:Landroid/util/Size;
++
++    invoke-virtual {v1}, Landroid/util/Size;->getHeight()I
++
++    move-result v1
++
++    const/16 v2, 0xbd0
++
++    if-ne v1, v2, :cond_zenith_u
++
++    new-instance v1, Landroid/util/Size;
++
++    const/16 v2, 0x1200
++
++    const/16 v0, 0xd80
++
++    invoke-direct {v1, v2, v0}, Landroid/util/Size;-><init>(II)V
++
++    new-instance v0, Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;
++
++    iget-object v2, p1, Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;->b:Ljava/lang/String;
++
++    invoke-direct {v0, v1, v2}, Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;-><init>(Landroid/util/Size;Ljava/lang/String;)V
++
++    move-object p1, v0
++
++    :cond_zenith_u
++
+     new-instance v0, Lcom/samsung/android/camera/core2/container/PictureStreamInfo;
+ 
+     sget-object v1, Lcom/samsung/android/camera/core2/util/SemImageFormat;->YUV_420_888:Lcom/samsung/android/camera/core2/util/SemImageFormat;
