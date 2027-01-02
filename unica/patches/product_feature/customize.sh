@@ -161,28 +161,6 @@ elif ! $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
         "3"
 fi
 
-# CAMERA_CUTOUT_TYPE
-if [ "$TARGET_CAMERA_CUTOUT_TYPE" = "right" ]; then
-    DECODE_APK "system" "system/priv-app/BiometricSetting/BiometricSetting.apk"
-    DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
-    DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk"
-    LOG "/system/priv-app/BiometricSetting/BiometricSetting.apk에 우측 카메라 컷아웃 애셋 추가 중..."
-    cp -a "$MODPATH/cutout/assets/"* "$APKTOOL_DIR/system/priv-app/BiometricSetting/BiometricSetting.apk/assets/"
-    LOG "/system/priv-app/SamsungCamera/SamsungCamera.apk에 우측 카메라 컷아웃 애셋 추가 중..."
-    if [[ "$TARGET_CODENAME" == "beyond2lte" ]]; then
-        cp -a "$MODPATH/cutout/camera/lottie_camera_punchcut_timer_b2.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/lottie_camera_punchcut_timer_b0.json"
-        cp -a "$MODPATH/cutout/camera/face_unlocking_cutout_ic_b2.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/face_unlocking_cutout_ic_b0.json"
-    elif [[ "$TARGET_CODENAME" == "beyondx" ]]; then
-        cp -a "$MODPATH/cutout/camera/lottie_camera_punchcut_timer_bx.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/lottie_camera_punchcut_timer_b0.json"
-        cp -a "$MODPATH/cutout/camera/face_unlocking_cutout_ic_bx.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/face_unlocking_cutout_ic_b0.json"
-    fi
-    LOG "/system_ext/priv-app/SystemUI/SystemUI.apk에 우측 카메라 컷아웃 애셋 추가 중..."
-    cp -a "$MODPATH/cutout/assets/"* "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/"
-    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0001-Add-back-right-cutout-support.patch"
-    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0002-Fix-keyguard-status-bar-right-cutout.patch"
-    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0003-Fix-status-bar-width-for-cutout.patch"
-fi
-
 # SEC_PRODUCT_FEATURE_COMMON_SUPPORT_BIXBY_KEY
 if $TARGET_COMMON_SUPPORT_BIXBY_KEY; then
     DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
@@ -356,66 +334,83 @@ if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR"
                         "0"
                 fi
             elif [[ "$(GET_FINGERPRINT_SENSOR_TYPE "$TARGET_FINGERPRINT_CONFIG_SENSOR")" == "side" ]]; then
-                SOURCE_FINGERPRINT_CONFIG_SENSOR="google_touch_side,navi=1"
+                SOURCE_FINGERPRINT_CONFIG_SENSOR="google_touch_side,settings=3,swipe_enroll"
 
-                ADD_TO_WORK_DIR "b4qxxx" "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" 0 0 644 "u:object_r:system_file:s0"
-                APPLY_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" \
-                    "$MODPATH/fingerprint/side_fp/BiometricSetting.apk/0001-Add-FEATURE_FINGERPRINT_JDM_HAL-support.patch"
-                APPLY_PATCH "system" "system/framework/framework.jar" \
-                    "$MODPATH/fingerprint/side_fp/framework.jar/0001-Add-side-fingerprint-sensor-support.patch"
-                APPLY_PATCH "system" "system/framework/services.jar" \
-                    "$MODPATH/fingerprint/side_fp/services.jar/0001-Add-side-fingerprint-sensor-support.patch"
-                EVAL "sed -i \"/implements/i .implements Lcom\/android\/server\/biometrics\/sensors\/fingerprint\/SemFpHalLifecycleListener;\" \"$APKTOOL_DIR/system/framework/services.jar/smali/com/android/server/biometrics/sensors/fingerprint/SemFingerprintServiceExtImpl.smali\""
+                ADD_TO_WORK_DIR "a26xxx" "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" 0 0 644 "u:object_r:system_file:s0"
+                if [[ "$TARGET_FINGERPRINT_CONFIG_SENSOR" != *"swipe_enroll"* ]]; then
+                    APPLY_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" \
+                        "$MODPATH/fingerprint/side_fp/BiometricSetting.apk/0001-Fix-the-enrollment-on-touch-sensors.patch"
+                fi
+                SMALI_PATCH "system" "system/framework/framework.jar" \
+                    "smali_classes2/android/hardware/fingerprint/FingerprintManager.smali" "return" \
+                    "semGetSensorPosition()I" \
+                    "4"
+                SMALI_PATCH "system" "system/framework/framework.jar" \
+                    "smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager\$Characteristics.smali" "return" \
+                    "getSensorType()I" \
+                    "1"
+                for RUNE in "PWM_FINGERPRINT_SIDE_TOUCH" "PWM_SKIP_TOO_FAST_DOUBLE_PRESS"; do
+                    SMALI_PATCH "system" "system/framework/framework.jar" \
+                        "smali_classes6/com/samsung/android/rune/InputRune.smali" "replace" \
+                        "<clinit>()V" \
+                        "sput-boolean v2, Lcom/samsung/android/rune/InputRune;->$RUNE:Z" \
+                        "sput-boolean v6, Lcom/samsung/android/rune/InputRune;->$RUNE:Z"
+                done
+                for RUNE in "FP_FEATURE_SENSOR_IS_IN_DISPLAY_TYPE" "FP_FEATURE_SENSOR_IS_ULTRASONIC"; do
+                    SMALI_PATCH "system" "system/framework/services.jar" \
+                        "smali/com/android/server/biometrics/SemBiometricFeature.smali" "replace" \
+                        "<clinit>()V" \
+                        "sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->$RUNE:Z" \
+                        "sput-boolean v3, Lcom/android/server/biometrics/SemBiometricFeature;->$RUNE:Z"
+                done
+                SMALI_PATCH "system" "system/framework/services.jar" \
+                    "smali/com/android/server/biometrics/SemBiometricFeature.smali" "replace" \
+                    "<clinit>()V" \
+                    "sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_SIDE:Z" \
+                    "sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_SIDE:Z"
+                SMALI_PATCH "system" "system/framework/services.jar" \
+                    "smali_classes2/com/android/server/power/PowerManagerUtil.smali" "replace" \
+                    "<clinit>()V" \
+                    "sput-boolean v3, Lcom/android/server/power/PowerManagerUtil;->SECURITY_FINGERPRINT_IN_DISPLAY:Z" \
+                    "sput-boolean v2, Lcom/android/server/power/PowerManagerUtil;->SECURITY_FINGERPRINT_IN_DISPLAY:Z"
+
+                SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+                    "smali_classes3/com/samsung/android/settings/security/SecurityUtils.smali" "return" \
+                    "isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z" \
+                    "false"
+                SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+                    "smali_classes3/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettingsUtils.smali" "return" \
+                    "isSupportFingerprintScreenOffIconAod()Z" \
+                    "false"
                 APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
                     "$MODPATH/fingerprint/side_fp/SecSettings.apk/0001-Add-side-fingerprint-sensor-support.patch"
-                EVAL "sed -i \"s/^\.implements.*/.implements Landroid\/widget\/CompoundButton\$OnCheckedChangeListener;/g\" \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/smali_classes4/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature\\\$\\\$ExternalSyntheticLambda1.smali\""
-                SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-                    "smali_classes4/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature\$\$ExternalSyntheticLambda4.smali" "remove"
-                SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-                    "smali_classes4/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature\$\$ExternalSyntheticLambda9.smali" "remove"
-                SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-                    "smali_classes4/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature\$1.smali" "remove"
+
+                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+                    "smali/com/android/systemui/LsRune.smali" "replace" \
+                    "<clinit>()V" \
+                    "sput-boolean v3, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY:Z" \
+                    "sput-boolean v2, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY:Z"
+                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+                    "smali/com/android/systemui/LsRune.smali" "replace" \
+                    "<clinit>()V" \
+                    "sput-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_HOME:Z" \
+                    "sput-boolean v3, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_HOME:Z"
+                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+                    "smali/com/android/systemui/LsRune.smali" "replace" \
+                    "<clinit>()V" \
+                    "sput-boolean v2, Lcom/android/systemui/LsRune;->SECURITY_BACKGROUND_AUTHENTICATION:Z" \
+                    "sput-boolean v3, Lcom/android/systemui/LsRune;->SECURITY_BACKGROUND_AUTHENTICATION:Z"
+                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+                    "smali_classes4/com/android/systemui/util/DeviceType.smali" "return" \
+                    "isInDisplayFingerprintSupported()Z" \
+                    "false"
+                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+                    "smali_classes4/com/android/systemui/util/DeviceType.smali" "return" \
+                    "isSideFingerprintSupported()Z" \
+                    "true"
                 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
                     "$MODPATH/fingerprint/side_fp/SystemUI.apk/0001-Add-side-fingerprint-sensor-support.patch"
-                EVAL "sed -i \"s/^\.implements.*/.implements Ljava\/util\/function\/Consumer;/g\" \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl\\\$\\\$ExternalSyntheticLambda28.smali\""
-                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-                    "smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl\$\$ExternalSyntheticLambda24.smali" "remove"
-                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-                    "smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl\$\$ExternalSyntheticLambda29.smali" "remove"
-                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-                    "smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl\$\$ExternalSyntheticLambda33.smali" "remove"
-                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-                    "smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl\$\$ExternalSyntheticLambda40.smali" "remove"
-                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-                    "smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl\$\$ExternalSyntheticLambda42.smali" "remove"
-
-                if [[ "$TARGET_FINGERPRINT_CONFIG_SENSOR" == *"navi=1"* ]]; then
-                    LOG "- /system/system/framework/services.jar/smali/com/android/server/biometrics/SemBiometricFeature.smali에서 FP_FEATURE_GESTURE_MODE:Z 활성화 중..."
-                    SMALI_PATCH "system" "system/framework/services.jar" \
-                        "smali/com/android/server/biometrics/SemBiometricFeature.smali" "replace" \
-                        "<clinit>()V" \
-                        "sput-boolean v3, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_GESTURE_MODE:Z" \
-                        "sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_GESTURE_MODE:Z" \
-                        > /dev/null
-                fi
-                if [[ "$TARGET_FINGERPRINT_CONFIG_SENSOR" == *"swipe_enroll"* ]]; then
-                    LOG "- /system/system/framework/services.jar/smali/com/android/server/biometrics/SemBiometricFeature.smali에서 FP_FEATURE_SWIPE_ENROLL:Z 활성화 중..."
-                    SMALI_PATCH "system" "system/framework/services.jar" \
-                        "smali/com/android/server/biometrics/SemBiometricFeature.smali" "replace" \
-                        "<clinit>()V" \
-                        "sput-boolean v3, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SWIPE_ENROLL:Z" \
-                        "sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SWIPE_ENROLL:Z" \
-                        > /dev/null
-                fi
-                if [[ "$TARGET_FINGERPRINT_CONFIG_SENSOR" == *"wof_off"* ]]; then
-                    LOG "- /system/system/framework/services.jar/smali/com/android/server/biometrics/SemBiometricFeature.smali에서 FP_FEATURE_WOF_OPTION_DEFAULT_OFF:Z 활성화 중..."
-                    SMALI_PATCH "system" "system/framework/services.jar" \
-                        "smali/com/android/server/biometrics/SemBiometricFeature.smali" "replace" \
-                        "<clinit>()V" \
-                        "sput-boolean v3, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_WOF_OPTION_DEFAULT_OFF:Z" \
-                        "sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_WOF_OPTION_DEFAULT_OFF:Z" \
-                        > /dev/null
-                fi
+                unset RUNE
             elif [[ "$(GET_FINGERPRINT_SENSOR_TYPE "$TARGET_FINGERPRINT_CONFIG_SENSOR")" != "ultrasonic" ]]; then
                 # TODO 이 조건에 대한 패치 추가
                 LOG_MISSING_PATCHES "SOURCE_FINGERPRINT_CONFIG_SENSOR" "TARGET_FINGERPRINT_CONFIG_SENSOR"
@@ -433,6 +428,28 @@ if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR"
             "$SOURCE_FINGERPRINT_CONFIG_SENSOR" \
             "$TARGET_FINGERPRINT_CONFIG_SENSOR"
     fi
+fi
+
+# CAMERA_CUTOUT_TYPE
+if [ "$TARGET_CAMERA_CUTOUT_TYPE" = "right" ]; then
+    DECODE_APK "system" "system/priv-app/BiometricSetting/BiometricSetting.apk"
+    DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
+    DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk"
+    LOG "/system/priv-app/BiometricSetting/BiometricSetting.apk에 우측 카메라 컷아웃 애셋 추가 중..."
+    cp -a "$MODPATH/cutout/assets/"* "$APKTOOL_DIR/system/priv-app/BiometricSetting/BiometricSetting.apk/assets/"
+    LOG "/system/priv-app/SamsungCamera/SamsungCamera.apk에 우측 카메라 컷아웃 애셋 추가 중..."
+    if [[ "$TARGET_CODENAME" == "beyond2lte" ]]; then
+        cp -a "$MODPATH/cutout/camera/lottie_camera_punchcut_timer_b2.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/lottie_camera_punchcut_timer_b0.json"
+        cp -a "$MODPATH/cutout/camera/face_unlocking_cutout_ic_b2.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/face_unlocking_cutout_ic_b0.json"
+    elif [[ "$TARGET_CODENAME" == "beyondx" ]]; then
+        cp -a "$MODPATH/cutout/camera/lottie_camera_punchcut_timer_bx.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/lottie_camera_punchcut_timer_b0.json"
+        cp -a "$MODPATH/cutout/camera/face_unlocking_cutout_ic_bx.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/face_unlocking_cutout_ic_b0.json"
+    fi
+    LOG "/system_ext/priv-app/SystemUI/SystemUI.apk에 우측 카메라 컷아웃 애셋 추가 중..."
+    cp -a "$MODPATH/cutout/assets/"* "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/"
+    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0001-Add-back-right-cutout-support.patch"
+    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0002-Fix-keyguard-status-bar-right-cutout.patch"
+    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0003-Fix-status-bar-width-for-cutout.patch"
 fi
 
 # SEC_PRODUCT_FEATURE_LCD_CONFIG_CONTROL_AUTO_BRIGHTNESS

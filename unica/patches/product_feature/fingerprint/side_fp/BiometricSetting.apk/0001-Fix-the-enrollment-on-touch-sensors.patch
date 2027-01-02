@@ -1,0 +1,85 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: GoRhanHee <gorhanhee01@gmail.com>
+Date: Sun, 27 Dec 2026 20:24:27 +0900
+Subject: [PATCH] Fix the enrolment on touch sensors
+
+The app only ships the swipe layouts, while the touch code still expects
+the old ones and crashes on them. Turn the swipe enrolment off, skip the
+resize that crashes, start with the Register button of the first guide
+like the swipe enrolment does and describe touching the sensor.
+
+Signed-off-by: GoRhanHee <gorhanhee01@gmail.com>
+---
+ res/layout/fingerprint_register_first_screen.xml              | 4 ++--
+ .../samsung/android/biometrics/app/setting/Utils$Config.smali | 2 +-
+ .../fingerprint/enroll/FingerprintEnrollActivity$17.smali     | 2 --
+ .../fingerprint/enroll/FingerprintEnrollActivity.smali        | 4 +---
+ 4 files changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/res/layout/fingerprint_register_first_screen.xml b/res/layout/fingerprint_register_first_screen.xml
+index c962e12..69d95fa 100644
+--- a/res/layout/fingerprint_register_first_screen.xml
++++ b/res/layout/fingerprint_register_first_screen.xml
+@@ -9,9 +9,9 @@
+             <TextView android:textSize="@dimen/sec_fingerprint_register_guideSubTitle_text_size" android:textColor="?android:textColorPrimary" android:ellipsize="end" android:gravity="start" android:id="@id/first_guide_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/fingerprint_enroll_first_guide_title" android:fontFamily="sec" android:textFontWeight="600" />
+             <LinearLayout android:orientation="horizontal" android:id="@id/first_guide_description_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/sec_fingerprint_swipe_enroll_description_marginTop" android:layout_below="@id/first_guide_subtitle" android:layout_marginStart="@dimen/sec_fingerprint_swipe_enroll_description_marginStart">
+                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_bullet" android:importantForAccessibility="no" style="@style/FingerprintEnrollGuideDescriptionStyle" />
+-                <TextView android:ellipsize="end" android:gravity="start" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/fingerprint_enroll_swipe_first_guide1" style="@style/FingerprintEnrollGuideDescriptionStyle" />
++                <TextView android:ellipsize="end" android:gravity="start" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/fingerscanner_register_text" style="@style/FingerprintEnrollGuideDescriptionStyle" />
+             </LinearLayout>
+-            <LinearLayout android:orientation="horizontal" android:id="@id/first_guide_description_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/sec_fingerprint_swipe_enroll_description_marginTop" android:layout_below="@id/first_guide_description_1" android:layout_marginStart="@dimen/sec_fingerprint_swipe_enroll_description_marginStart">
++            <LinearLayout android:orientation="horizontal" android:id="@id/first_guide_description_2" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/sec_fingerprint_swipe_enroll_description_marginTop" android:layout_below="@id/first_guide_description_1" android:layout_marginStart="@dimen/sec_fingerprint_swipe_enroll_description_marginStart">
+                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_bullet" android:importantForAccessibility="no" style="@style/FingerprintEnrollGuideDescriptionStyle" />
+                 <TextView android:ellipsize="end" android:gravity="start" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/fingerprint_enroll_swipe_first_guide2" style="@style/FingerprintEnrollGuideDescriptionStyle" />
+             </LinearLayout>
+diff --git a/smali/com/samsung/android/biometrics/app/setting/Utils$Config.smali b/smali/com/samsung/android/biometrics/app/setting/Utils$Config.smali
+index 256aefc..6da375e 100644
+--- a/smali/com/samsung/android/biometrics/app/setting/Utils$Config.smali
++++ b/smali/com/samsung/android/biometrics/app/setting/Utils$Config.smali
+@@ -175,7 +175,7 @@
+ 
+     sput-boolean v4, Lcom/samsung/android/biometrics/app/setting/Utils$Config;->FP_FEATURE_SENSOR_IS_REAR:Z
+ 
+-    sput-boolean v3, Lcom/samsung/android/biometrics/app/setting/Utils$Config;->FP_FEATURE_SUPPORT_SWIPE_ENROLL:Z
++    sput-boolean v2, Lcom/samsung/android/biometrics/app/setting/Utils$Config;->FP_FEATURE_SUPPORT_SWIPE_ENROLL:Z
+ 
+     invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+ 
+diff --git a/smali/com/samsung/android/biometrics/app/setting/fingerprint/enroll/FingerprintEnrollActivity$17.smali b/smali/com/samsung/android/biometrics/app/setting/fingerprint/enroll/FingerprintEnrollActivity$17.smali
+index 93a8de7..2c09ca7 100644
+--- a/smali/com/samsung/android/biometrics/app/setting/fingerprint/enroll/FingerprintEnrollActivity$17.smali
++++ b/smali/com/samsung/android/biometrics/app/setting/fingerprint/enroll/FingerprintEnrollActivity$17.smali
+@@ -37,8 +37,6 @@
+ 
+     if-nez v1, :cond_1
+ 
+-    invoke-virtual {p0}, Lcom/samsung/android/biometrics/app/setting/fingerprint/enroll/FingerprintEnrollActivity;->startEnrollStep()V
+-
+     return-void
+ 
+     :cond_1
+diff --git a/smali/com/samsung/android/biometrics/app/setting/fingerprint/enroll/FingerprintEnrollActivity.smali b/smali/com/samsung/android/biometrics/app/setting/fingerprint/enroll/FingerprintEnrollActivity.smali
+index 9081efa..855e73f 100644
+--- a/smali/com/samsung/android/biometrics/app/setting/fingerprint/enroll/FingerprintEnrollActivity.smali
++++ b/smali/com/samsung/android/biometrics/app/setting/fingerprint/enroll/FingerprintEnrollActivity.smali
+@@ -1742,8 +1742,6 @@
+ 
+     invoke-virtual {v5, v0, v1, v0, v6}, Landroid/view/View;->setPadding(IIII)V
+ 
+-    invoke-virtual {p0, v4, v3}, Lcom/samsung/android/biometrics/app/setting/fingerprint/enroll/FingerprintEnrollActivity;->setViewWeight(II)V
+-
+     :goto_2
+     invoke-virtual {p0, v2, v3}, Lcom/samsung/android/biometrics/app/setting/fingerprint/enroll/FingerprintEnrollActivity;->setViewWeight(II)V
+ 
+@@ -2093,7 +2091,7 @@
+     :cond_8
+     if-nez v0, :cond_9
+ 
+-    iget-boolean v0, p0, Lcom/samsung/android/biometrics/app/setting/fingerprint/enroll/FingerprintEnrollActivity;->mIsSupportSwipeEnroll:Z
++    const/4 v0, 0x1
+ 
+     if-eqz v0, :cond_a
+ 
+-- 
+2.47.3
+
