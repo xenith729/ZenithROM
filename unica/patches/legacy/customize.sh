@@ -164,6 +164,12 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
     fi
 fi
 
+# 얼굴 인식 프리뷰에 SurfaceView 사용
+APPLY_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" \
+    "$MODPATH/face/BiometricSetting.apk/0001-Use-SurfaceView-for-face-guide-video.patch"
+APPLY_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" \
+    "$MODPATH/face/BiometricSetting.apk/0002-Show-center-animation-when-no-face-detected.patch"
+
 # 구형 SehLights HAL 지원 (pre-API 35)
 # - ISehLights AIDL 인터페이스 해시가 구형인지 확인 및 적용
 if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
