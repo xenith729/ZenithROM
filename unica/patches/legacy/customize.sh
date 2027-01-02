@@ -208,24 +208,17 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
     fi
 fi
 
-# llhdr.arcsoft.so 지원 확인
+# llhdr.arcsoft.so 및 mfhdr.arcsoft.so 지원 확인
 VENDOR_LIB_INFO="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")"
-if [[ "$VENDOR_LIB_INFO" == *"llhdr.mpi.v1"* ]]; then
+if [[ "$VENDOR_LIB_INFO" == *"llhdr.mpi.v1"* || "$VENDOR_LIB_INFO" == *"mfhdr.mpi.v1"* ]]; then
     PATCHED=true
     ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libhigh_dynamic_range.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
     ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/liblow_light_hdr.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
     EVAL "echo \"libhigh_dynamic_range.arcsoft.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt\""
     EVAL "echo \"liblow_light_hdr.arcsoft.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt\""
-    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
-        "${VENDOR_LIB_INFO//llhdr.mpi.v1/llhdr.arcsoft.v1}"
-fi
-
-# mfhdr.arcsoft.so 지원 확인
-VENDOR_LIB_INFO="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")"
-if [[ "$VENDOR_LIB_INFO" == *"mfhdr.mpi.v1"* ]]; then
-    PATCHED=true
-    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
-        "${VENDOR_LIB_INFO//mfhdr.mpi.v1/mfhdr.arcsoft.v1}"
+    VENDOR_LIB_INFO="${VENDOR_LIB_INFO//llhdr.mpi.v1/llhdr.arcsoft.v4}"
+    VENDOR_LIB_INFO="${VENDOR_LIB_INFO//mfhdr.mpi.v1/mfhdr.arcsoft.v4}"
+    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" "$VENDOR_LIB_INFO"
 fi
 
 # Knox Matrix 지원 확인
