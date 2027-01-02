@@ -28,6 +28,10 @@ if [ "$TARGET_CODENAME" = "beyondx" ]; then
     HEX_PATCH "$WORK_DIR/system/system/lib64/libsecfr_model.so" \
         "a8020094" "00008052"
     HEX_PATCH "$WORK_DIR/system/system/lib64/libsecfr_model.so" \
+        "9b020094" "00008052"
+    HEX_PATCH "$WORK_DIR/system/system/lib64/libsecfr_model.so" \
+        "6f020094" "00008052"
+    HEX_PATCH "$WORK_DIR/system/system/lib64/libsecfr_model.so" \
         "63020094" "00008052"
 
     LOG "- /system/lib/libsecfr_model.so에 ToF 카메라 활성화 패치 중..."
