@@ -71,8 +71,8 @@ LOG_STEP_OUT
 
 # 노드 권한 수정
 LOG_STEP_IN "- /vendor/etc/ueventd.rc에서 노드 권한 수정 중..."
-echo "/dev/jsqz                 0660   mediacodec     camera" >> $WORK_DIR/vendor/etc/ueventd.rc
-echo "/sys/class/lcd/panel/smooth_dim 0660 system system" >> $WORK_DIR/vendor/etc/ueventd.rc
+echo "/dev/jsqz                 0660   mediacodec     camera" >> $WORK_DIR/vendor/ueventd.rc
+echo "/sys/class/lcd/panel/smooth_dim 0660 system system" >> $WORK_DIR/vendor/ueventd.rc
 printf '\non boot\n    chown system system /sys/class/lcd/panel/smooth_dim\n    chmod 0660 /sys/class/lcd/panel/smooth_dim\n' >> "$WORK_DIR/system/system/etc/init/hw/init.rc"
 LOG_STEP_OUT
 
