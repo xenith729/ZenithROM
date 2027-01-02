@@ -71,13 +71,13 @@ _\* USB-C DP 미지원 기기에서는 HDMI를 통한 DeX 사용이 불가능합
 
 ## 크레딧
 - **[salvogiangri](https://github.com/salvogiangri)** - 빌드 시스템 및 One UI 패치, 모드 제작 | UN1CA에서
-- **[xfwdrev](https://github.com/xfwdrev)** - S21 시리즈 패치 제작 | UN1CA에서
 - **[ExtremeXT](https://github.com/ExtremeXT)** - 32-bit 패치, Deknox 모드, S10 시리즈 패치 제작 | ExtremeROM에서
-- **[Yacinegti-DZ](https://github.com/Yacinegti-DZ)** - engmode 패치 제작 | Project-Berkyt에서
-- **[GoRhanHee](https://github.com/GoRhanHee)** - S10 시리즈 벤더 패치, 해상도 패치, ExtremeKernel 제작 | UN1CA Unofficial에서
 - **[emadhamid7](https://github.com/emadhamid7)** - Bixby 키 패치 제작 | UN1CA Unofficial에서
-- **aaronthetechie1** - S10 시리즈 얼굴 인식 패치 제작 | OneROM에서
 - **[Flopster101](https://github.com/Flopster101)** - S21 시리즈 FloppyKernel 제작
+- **[GoRhanHee](https://github.com/GoRhanHee)** - S10 시리즈 벤더 패치, SPF 패치 일부, ExtremeKernel 제작 | UN1CA Unofficial에서
+- **[xfwdrev](https://github.com/xfwdrev)** - S21 시리즈 패치 제작 | UN1CA에서
+- **[Yacinegti-DZ](https://github.com/Yacinegti-DZ)** - engmode 패치 제작 | Project-Berkyt에서
+- **aaronthetechie1** - S10 시리즈 얼굴 인식 패치 제작 | OneROM에서
 
 ### 원본 UN1CA 크레딧
 A special thanks goes to the following for their invaluable contributions in no particular order:
