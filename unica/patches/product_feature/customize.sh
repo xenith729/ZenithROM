@@ -337,10 +337,6 @@ if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR"
                 SOURCE_FINGERPRINT_CONFIG_SENSOR="google_touch_side,settings=3,swipe_enroll"
 
                 ADD_TO_WORK_DIR "a26xxx" "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" 0 0 644 "u:object_r:system_file:s0"
-                if [[ "$TARGET_FINGERPRINT_CONFIG_SENSOR" != *"swipe_enroll"* ]]; then
-                    APPLY_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" \
-                        "$MODPATH/fingerprint/side_fp/BiometricSetting.apk/0001-Fix-the-enrollment-on-touch-sensors.patch"
-                fi
                 SMALI_PATCH "system" "system/framework/framework.jar" \
                     "smali_classes2/android/hardware/fingerprint/FingerprintManager.smali" "return" \
                     "semGetSensorPosition()I" \
