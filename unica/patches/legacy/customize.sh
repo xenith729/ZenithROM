@@ -220,6 +220,14 @@ if [[ "$VENDOR_LIB_INFO" == *"llhdr.mpi.v1"* ]]; then
         "${VENDOR_LIB_INFO//llhdr.mpi.v1/llhdr.arcsoft.v1}"
 fi
 
+# mfhdr.arcsoft.so 지원 확인
+VENDOR_LIB_INFO="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")"
+if [[ "$VENDOR_LIB_INFO" == *"mfhdr.mpi.v1"* ]]; then
+    PATCHED=true
+    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
+        "${VENDOR_LIB_INFO//mfhdr.mpi.v1/mfhdr.arcsoft.v1}"
+fi
+
 # Knox Matrix 지원 확인
 # - 타겟 펌웨어가 One UI 5.1.1 이상에서 실행되는지 확인
 TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")"
