@@ -21,3 +21,12 @@ EVAL "sed -i 's|</config>|\t<allowed-system-preload package=\"com.samsung.androi
 EVAL "cat >> \"$WORK_DIR/system/system/system_ext/etc/selinux/system_ext_sepolicy.cil\" <<'EOF'
     (allow system_app faced_service (service_manager (add find)))
 EOF"
+
+# ToF 카메라 활성화
+if [ "$TARGET_CODENAME" = "beyondx" ]; then
+    LOG "- /system/lib64/libsecfr_model.so에 ToF 카메라 활성화 패치 중..."
+    HEX_PATCH "$WORK_DIR/system/system/lib64/libsecfr_model.so" \
+        "a8020094" "00008052"
+    HEX_PATCH "$WORK_DIR/system/system/lib64/libsecfr_model.so" \
+        "63020094" "00008052"
+fi
