@@ -24,34 +24,34 @@ fi
 while [ "$#" != 0 ]; do
     case "$1" in
         "all")
-            LOG "- 모든 파일 삭제 중..."
+            LOG "- 모든 파일을 삭제하는 중..."
             rm -rf "$OUT_DIR"
             break
             ;;
         "odin")
-            LOG "- Odin 펌웨어 디렉토리 삭제 중..."
+            LOG "- 펌웨어 디렉토리를 삭제하는 중..."
             rm -rf "$ODIN_DIR"
             ;;
         "fw")
-            LOG "- 추출된 펌웨어 디렉토리 삭제 중..."
+            LOG "- 추출된 펌웨어를 디렉토리 삭제하는 중..."
             rm -rf "$FW_DIR"
             ;;
         "work_dir")
-            LOG "- ROM 작업 디렉토리 삭제 중..."
+            LOG "- ROM 작업 디렉토리를 삭제하는 중..."
             rm -rf "$(dirname "$WORK_DIR")"
             mkdir -p "$(dirname "$WORK_DIR")"
             ;;
         "logs")
-            LOG "- 로그 파일 삭제 중..."
+            LOG "- 로그 파일을 삭제하는 중..."
             find "$OUT_DIR" -type f -name "*.log" -delete
             ;;
         "tools")
-            LOG "- 종속성 디렉토리 삭제 중..."
+            LOG "- 의존성 디렉토리를 삭제하는 중..."
             rm -rf "$TOOLS_DIR"
             git submodule foreach --recursive "git clean -f -d -x" &> /dev/null
             ;;
         *)
-            LOGE "\"$1\" 은(는) 유효하지 않습니다."
+            LOGE "알 수 없는 옵션입니다: \"$1\""
             PRINT_USAGE
             exit 1
         ;;

@@ -20,7 +20,7 @@ TMP_DIR="$(mktemp -d)"
 
 EXTRACT_AVB_BINARIES() {
     if FILE_EXISTS_IN_TAR "$BL_TAR" "vbmeta.img" || FILE_EXISTS_IN_TAR "$BL_TAR" "vbmeta.img.lz4"; then
-        LOG_STEP_IN "- AVB 바이너리 추출 중..."
+        LOG_STEP_IN "- AVB 바이너리를 추출하는 중..."
 
         mkdir -p "$FW_DIR/${MODEL}_${CSC}/avb"
 
@@ -40,7 +40,7 @@ EXTRACT_AVB_BINARIES() {
 EXTRACT_KERNEL_BINARIES() {
     local FILES="boot.img dt.img dtbo.img init_boot.img vendor_boot.img recovery.img"
 
-    LOG_STEP_IN "- 커널 바이너리 추출 중..."
+    LOG_STEP_IN "- 커널 바이너리를 추출하는 중..."
 
     mkdir -p "$FW_DIR/${MODEL}_${CSC}/kernel"
     for f in $FILES; do
@@ -60,7 +60,7 @@ EXTRACT_OS_PARTITIONS() {
     # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/common.py#131
     local FILES="system.img vendor.img product.img system_ext.img odm.img vendor_dlkm.img odm_dlkm.img system_dlkm.img"
 
-    LOG_STEP_IN "- OS 파티션 추출 중..."
+    LOG_STEP_IN "- OS 파티션을 추출하는 중..."
 
     [ -f "$FW_DIR/${MODEL}_${CSC}/os_partitions_metadata.txt" ] && rm -f "$FW_DIR/${MODEL}_${CSC}/os_partitions_metadata.txt"
 
@@ -68,7 +68,7 @@ EXTRACT_OS_PARTITIONS() {
         EXTRACT_FILE_FROM_TAR "$AP_TAR" "super.img" || exit 1
         UNSPARSE_IMAGE "$FW_DIR/${MODEL}_${CSC}/super.img" || exit 1
 
-        LOG "- super.img 압축 해제 중..."
+        LOG "- super.img를 압축 해제하는 중..."
 
         STORE_OS_PARTITION_METADATA "$FW_DIR/${MODEL}_${CSC}/super.img"
 
@@ -107,7 +107,7 @@ EXTRACT_OS_PARTITIONS() {
             fi
         fi
 
-        LOG "- $(basename "$f") 압축 해제 중..."
+        LOG "- $(basename "$f")를 압축 해제하는 중..."
 
         mkdir -p "$FW_DIR/${MODEL}_${CSC}/$PARTITION"
         sudo umount "$FW_DIR/${MODEL}_${CSC}/$f" &> /dev/null
@@ -156,7 +156,7 @@ EXTRACT_CSC_PARTITIONS()
 {
     local FILES="optics.img prism.img"
 
-    LOG_STEP_IN "- CSC 파티션 압축 해제 중..."
+    LOG_STEP_IN "- CSC 파티션을 추출하는 중..."
 
     for f in $FILES; do
         EXTRACT_FILE_FROM_TAR "$CSC_TAR" "$f" || exit 1
@@ -174,12 +174,12 @@ EXTRACT_CSC_PARTITIONS()
         if ! sudo -n -v &> /dev/null; then
             LOG "\033[0;33m! 사용자에게 루트 비밀번호를 요청합니다\033[0m"
             if ! sudo -v 2> /dev/null; then
-                LOGE "CSC 파티션을 압축 해제하기 위해 루트 권한이 필요합니다."
+                LOGE "OS 파티션을 압축 해제하기 위해 루트 권한이 필요합니다."
                 exit 1
             fi
         fi
 
-        LOG "- $(basename "$f") 압축 해제 중..."
+        LOG "- $(basename "$f")를 압축 해제하는 중..."
 
         mkdir -p "$FW_DIR/${MODEL}_${CSC}/$PARTITION"
         sudo umount "$FW_DIR/${MODEL}_${CSC}/$f" &> /dev/null
@@ -460,7 +460,7 @@ for i in "${FIRMWARES[@]}"; do
         LOG "\033[0;31m! AP tar 파일을 찾을 수 없습니다.\033[0m"
         exit 1
     elif [ ! "$CSC_TAR" ]; then
-        LOG "\033[0;31m! No CSC tar found\033[0m"
+        LOG "\033[0;31m! CSC tar 파일을 찾을 수 없습니다.\033[0m"
         exit 1
     fi
 

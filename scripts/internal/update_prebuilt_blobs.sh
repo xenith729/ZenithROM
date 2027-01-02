@@ -49,7 +49,7 @@ UPDATE_BLOBS() {
             exit 1
         fi
 
-        LOG "- prebuilts/samsung/$DEVICE/$i 업데이트 중..."
+        LOG "- prebuilts/samsung/${DEVICE}/${i}를 업데이트하는 중..."
 
         if [ ! -L "$FW_DIR/${MODEL}_${CSC}/$i" ] && \
                 [ "$(wc -c "$FW_DIR/${MODEL}_${CSC}/$i" | cut -d " " -f 1)" -gt "52428800" ]; then
@@ -84,7 +84,7 @@ if [ ! "$LATEST_FIRMWARE" ]; then
     exit 1
 fi
 
-LOG_STEP_IN true ""prebuilts/samsung/$DEVICE"에 대해 update_prebuilt_blobs 시작 중..."
+LOG_STEP_IN true ""prebuilts/samsung/$DEVICE"에 대해 update_prebuilt_blobs를 시작하는 중..."
 LOG "- 현재 펌웨어: $(cat "$SRC_DIR/prebuilts/samsung/$DEVICE/.current" 2> /dev/null)"
 LOG "- 사용 가능한 최신 펌웨어: $LATEST_FIRMWARE"
 
@@ -96,15 +96,15 @@ fi
 
 LOG_STEP_OUT
 
-LOG_STEP_IN true "펌웨어 다운로드 중..."
+LOG_STEP_IN true "펌웨어를 다운로드하는 중..."
 "$SRC_DIR/scripts/download_fw.sh" --ignore-source --ignore-target "$MODEL/$CSC/${IMEI:=$SERIAL_NO}" || exit 1
 LOG_STEP_OUT
 
-LOG_STEP_IN true "펌웨어 추출 중..."
+LOG_STEP_IN true "펌웨어를 추출하는 중..."
 "$SRC_DIR/scripts/extract_fw.sh" --ignore-source --ignore-target "$MODEL/$CSC/${IMEI:=$SERIAL_NO}" || exit 1
 LOG_STEP_OUT
 
-LOG_STEP_IN true "블롭 업데이트 중..."
+LOG_STEP_IN true "블롭을 업데이트하는 중..."
 UPDATE_BLOBS || exit 1
 
 exit 0

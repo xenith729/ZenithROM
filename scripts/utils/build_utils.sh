@@ -47,7 +47,7 @@ for d in "${DEPENDENCIES[@]}"; do
 done
 
 if [ ${#MISSING[@]} -ne 0 ]; then
-    echo -e '\033[1;31m다음 종속성이 시스템에 설치되어 있지 않습니다:\033[0;31m' >&2
+    echo -e '\033[1;31m다음 의존성이 시스템에 설치되어 있지 않습니다:\033[0;31m' >&2
     printf '%s ' "${MISSING[@]}" >&2
     echo -e '\033[0m' >&2
     return 1

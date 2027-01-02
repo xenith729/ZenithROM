@@ -1,11 +1,6 @@
 # /system/build.prop 수정
 LOG_STEP_IN "- /system/build.prop에서 A2DP Offload 비활성화 중..."
 SET_PROP "system" persist.bluetooth.a2dp_offload.disabled "true"
-EVAL "uniq \"$WORK_DIR/system/system/build.prop\" \"$WORK_DIR/system/system/tmp\" && mv -f \"$WORK_DIR/system/system/tmp\" \"$WORK_DIR/system/system/build.prop\""
-LOG "- /system/system/build.prop에서 \"debug.codec2.stop_hal_before_surface\" 프롭에 대한 값을 \"1\"으로 추가하는 중..."
-EVAL "sed -i \"/spatializer_enabled=true/a debug.codec2.stop_hal_before_surface=1\" \"$WORK_DIR/system/system/build.prop\""
-EVAL "sed -i \"/stop_hal_before_surface/i ro.audio.spatializer_enabled=true\" \"$WORK_DIR/system/system/build.prop\""
-EVAL "sed -i \"/PRODUCT_SYSTEM_DEFAULT_PROPERTIES/a ####################################\" \"$WORK_DIR/system/system/build.prop\""
 LOG_STEP_OUT
 
 # 순정 Bluetooth 프로필
@@ -50,37 +45,6 @@ SET_PROP "vendor" "ro.hwui.use_vulkan" "true"
 SET_PROP "vendor" "debug.hwui.use_hint_manager" "true"
 LOG_STEP_OUT
 
-# DPI 수정
-if [ -z "$(GET_PROP "vendor" "ro.sf.init.lcd_density")" ]; then
-    LOG_STEP_IN "- /vendor/build.prop에 ro.sf.init.lcd_density 값을 추가하는 중..."
-    if [ "$(GET_PROP "vendor" "ro.sf.lcd_density")" ]; then
-        SET_PROP "vendor" "ro.sf.init.lcd_density" "$(GET_PROP "vendor" "ro.sf.lcd_density")"
-    else
-        ABORT "벤더에 ro.sf.lcd_density 프롭이 존재하지 않습니다."
-    fi
-    LOG_STEP_OUT
-fi
-
-# /vendor/odm/etc/build.prop에 32-bit 지원 제거
-LOG_STEP_IN "- /vendor/odm/etc/build.prop에서 32-bit 지원 제거 중..."
-touch "$WORK_DIR/vendor/odm/etc/build.prop"
-
-for prop in \
-    "ro.odm.product.cpu.abilist=arm64-v8a" \
-    "ro.odm.product.cpu.abilist32=" \
-    "ro.odm.product.cpu.abilist64=arm64-v8a" \
-    "ro.zygote=zygote64" \
-    "dalvik.vm.dex2oat64.enabled=true"
-do
-    key="${prop%%=*}"
-    if grep -q "^${key}=" "$WORK_DIR/vendor/odm/etc/build.prop"; then
-        sed -i "s|^${key}=.*|${prop}|" "$WORK_DIR/vendor/odm/etc/build.prop"
-    else
-        echo "$prop" >> "$WORK_DIR/vendor/odm/etc/build.prop"
-    fi
-done
-LOG_STEP_OUT
-
 # Vendor 권한
 LOG "- /vendor/etc/permissions/handheld_core_hardware.xml에서 벤더 권한 패치 중..."
 sed -i '$d' "$WORK_DIR/vendor/etc/permissions/handheld_core_hardware.xml"
@@ -93,34 +57,6 @@ sed -i '$d' "$WORK_DIR/vendor/etc/permissions/handheld_core_hardware.xml"
     echo "    <feature name=\"android.software.controls\"/>"
     echo "</permissions>"
 } >> "$WORK_DIR/vendor/etc/permissions/handheld_core_hardware.xml"
-
-# 물리 키 동작 수정
-LOG_STEP_IN "물리 키 동작 수정 중..."
-# 스크린샷 수정
-SMALI_PATCH "system" "system/framework/framework.jar" \
-    "smali_classes6/com/samsung/android/rune/InputRune.smali" "replace" \
-    '<clinit>()V' \
-    'sput-boolean v5, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_SCREENSHOT_SIDE_KEY:Z' \
-    'sput-boolean v6, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_SCREENSHOT_SIDE_KEY:Z' || return 1
-SMALI_PATCH "system" "system/framework/services.jar" \
-    "smali/com/android/server/input/KeyGestureController.smali" "replace" \
-    'createKeyGestureEvent(I[IIIIIILandroid/hardware/input/AppLaunchData;[JZ)Landroid/hardware/input/AidlKeyGestureEvent;' \
-    'sget-boolean p0, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_GLOBAL_ACTION:Z' \
-    'sget-boolean p0, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_SCREENSHOT_SIDE_KEY:Z' || return 1
-# Bixby 키 수정
-sed -i "s/WINK/VOICE_ASSIST/g" "$WORK_DIR/system/system/usr/keylayout/Generic_internal.kl"
-LOG_STEP_OUT
-
-# ueventd.rc 위치 업데이트
-LOG_STEP_IN "- /vendor/ueventd.rc를 /vendor/etc/ueventd.rc로 이동하는 중..."
-if [ -f "$WORK_DIR/vendor/ueventd.rc" ]; then
-    if [ ! -f "$WORK_DIR/vendor/etc/ueventd.rc" ]; then
-        cp -p "$WORK_DIR/vendor/ueventd.rc" "$WORK_DIR/vendor/etc/ueventd.rc"
-    fi
-    rm -f "$WORK_DIR/vendor/ueventd.rc"
-    SET_METADATA "vendor" "etc/ueventd.rc" 0 0 644 "u:object_r:vendor_configs_file:s0"
-fi
-LOG_STEP_OUT
 
 # gralloc2 지원
 LOG_STEP_IN "- /system/lib64/libui.so에 gralloc2 지원 추가 중..."

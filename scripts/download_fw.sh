@@ -77,7 +77,7 @@ VERIFY_ODIN_PACKAGES() {
 
     while IFS= read -r f; do
         FILE_NAME="$(basename "$f")"
-        LOG_STEP_IN "- $FILE_NAME 검증 중..."
+        LOG_STEP_IN "- ${FILE_NAME}을 검증하는 중..."
 
         FILE_NAME="${FILE_NAME%.md5}"
 
@@ -145,7 +145,7 @@ for i in "${FIRMWARES[@]}"; do
         fi
     fi
 
-    LOG "- 펌웨어 다운로드 중..."
+    LOG "- 펌웨어를 다운로드하는 중..."
     [ -f "$ODIN_DIR/${MODEL}_${CSC}/.downloaded" ] && rm -rf "$ODIN_DIR/${MODEL}_${CSC}"
     mkdir -p "$ODIN_DIR/${MODEL}_${CSC}"
     # Anan의 samloader는 로그 파일을 현재 작업 중인 디렉토리에 저장합니다, 따라서 잠시 OUT_DIR로 이동합니다.
@@ -160,7 +160,7 @@ for i in "${FIRMWARES[@]}"; do
         exit 1
     fi
 
-    LOG "- $(basename "$ZIP_FILE") 추출 중..."
+    LOG "- $(basename "$ZIP_FILE")을 추출하는 중..."
     EVAL "unzip -o \"$ZIP_FILE\" -d \"$ODIN_DIR/${MODEL}_${CSC}\" && rm -rf \"$ZIP_FILE\"" || exit 1
 
     VERIFY_ODIN_PACKAGES

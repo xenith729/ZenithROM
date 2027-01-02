@@ -24,7 +24,7 @@ BUILD() {
         exit 1
     fi
 
-    LOG "- ${INPUT_FILE//$WORK_DIR/} 빌드 중..."
+    LOG "- ${INPUT_FILE//$WORK_DIR/}를 빌드하는 중..."
 
     # 원본 META-INF 복사
     mkdir -p "$OUTPUT_PATH/build/apk"
@@ -40,11 +40,11 @@ BUILD() {
         local CERT_PREFIX="aosp"
         $ROM_IS_OFFICIAL && CERT_PREFIX="unica"
 
-        LOG "- ${INPUT_FILE//$WORK_DIR/} 서명 중..."
+        LOG "- ${INPUT_FILE//$WORK_DIR/}를 서명하는 중..."
         EVAL "signapk \"$SRC_DIR/security/${CERT_PREFIX}_platform.x509.pem\" \"$SRC_DIR/security/${CERT_PREFIX}_platform.pk8\" \"$OUTPUT_PATH/dist/$FILE_NAME\" \"$OUTPUT_PATH/dist/temp.apk\"" || exit 1
         mv -f "$OUTPUT_PATH/dist/temp.apk" "$OUTPUT_PATH/dist/$FILE_NAME"
     else
-        LOG "- ${INPUT_FILE//$WORK_DIR/} Zipalign 중..."
+        LOG "- ${INPUT_FILE//$WORK_DIR/}를 정렬하는 중..."
         EVAL "zipalign -p 4 \"$OUTPUT_PATH/dist/$FILE_NAME\" \"$OUTPUT_PATH/dist/temp\"" || exit 1
         mv -f "$OUTPUT_PATH/dist/temp" "$OUTPUT_PATH/dist/$FILE_NAME"
     fi
@@ -78,14 +78,14 @@ DECODE() {
     fi
 
     if [[ "$(READ_BYTES_AT "$INPUT_FILE" "0" "4")" != "04034b50" ]]; then
-        LOGE "파일이 유효하지 않습니다:: ${INPUT_FILE//$WORK_DIR/}"
+        LOGE "파일이 유효하지 않습니다: ${INPUT_FILE//$WORK_DIR/}"
         exit 1
     fi
 
-    LOG "- ${INPUT_FILE//$WORK_DIR/} 디코딩 중..."
+    LOG "- ${INPUT_FILE//$WORK_DIR/}를 디코딩하는 중..."
 
-    # --no-debug-info 옵션으로 APK를 디코딩하며, 이 옵션은 다음 플래그를 사용하여 DEX 파일을 역어셈블(디스어셈블)합니다:
-    # - 합성 접근자(synthetic accessors) 주석 비활성화
+    # --no-debug-info 옵션으로 APK를 디코딩하며, 이 옵션은 다음 플래그를 사용하여 DEX 파일을 디스어셈블합니다:
+    # - 합성 접근자 주석 비활성화
     # - 디버그 정보 비활성화
     # - .registers 지시어 대신 .locals 지시어 사용
     # - 레이블에 순차적 번호 체계 사용
@@ -160,7 +160,7 @@ PREPARE_SCRIPT() {
         PRINT_USAGE
         exit 1
     elif ! IS_VALID_PARTITION_NAME "$PARTITION"; then
-        LOGE "\"$PARTITION\" 은(는) 유효한 파티션 이름이 아닙니다."
+        LOGE "유효하지 않은 파티션 이름입니다: \"$PARTITION\""
         exit 1
     fi
 

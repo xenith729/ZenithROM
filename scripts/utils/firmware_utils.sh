@@ -67,16 +67,16 @@ EXTRACT_FILE_FROM_TAR() {
     [ -f "$FW_DIR/${MODEL}_${CSC}/$FILE.lz4" ] && rm -rf "$FW_DIR/${MODEL}_${CSC}/$FILE.lz4"
 
     if FILE_EXISTS_IN_TAR "$TAR" "$FILE"; then
-        LOG "- $FILE 추출 중..."
+        LOG "- ${FILE}을 추출하는 중..."
         EVAL "tar xf \"$TAR\" -C \"$FW_DIR/${MODEL}_${CSC}\" \"$FILE\"" || return 1
     elif FILE_EXISTS_IN_TAR "$TAR" "$FILE.ext4"; then
-        LOG "- $FILE.ext4 추출 중..."
+        LOG "- ${FILE}.ext4를 추출하는 중..."
         EVAL "tar xf \"$TAR\" -C \"$FW_DIR/${MODEL}_${CSC}\" \"$FILE.ext4\"" || return 1
         EVAL "mv -f \"$FW_DIR/${MODEL}_${CSC}/$FILE.ext4\" \"$FW_DIR/${MODEL}_${CSC}/$FILE\"" || return 1
     elif FILE_EXISTS_IN_TAR "$TAR" "$FILE.lz4"; then
-        LOG "- $FILE.lz4 추출 중..."
+        LOG "- ${FILE}.lz4를 추출하는 중..."
         EVAL "tar xf \"$TAR\" -C \"$FW_DIR/${MODEL}_${CSC}\" \"$FILE.lz4\"" || return 1
-        LOG "- $FILE.lz4 압축 해제 중..."
+        LOG "- ${FILE}.lz4를 압축 해제하는 중..."
         EVAL "lz4 -d --rm \"$FW_DIR/${MODEL}_${CSC}/$FILE.lz4\" \"$FW_DIR/${MODEL}_${CSC}/$FILE\"" || return 1
     fi
 
@@ -127,7 +127,7 @@ PARSE_FIRMWARE_STRING() {
         LOGE "\"$STRING\"에 CSC 값이 존재하지 않습니다."
         return 1
     elif [[ "${#CSC}" != "3" ]]; then
-        LOGE "\"$STRING\"에 CSC 값이 유효하지 않습니다: $CSC"
+        LOGE "\"$STRING\"에 유효하지 않은 CSC 값입니다: $CSC"
         return 1
     fi
 
@@ -144,7 +144,7 @@ PARSE_FIRMWARE_STRING() {
         # 불완전한 IMEI를 허용합니다. samloader는 IMEI의 처음 8자리(TAC)만 입력받아도 전체 IMEI를 생성할 수 있습니다.
         IMEI="$THIRD"
     else
-        LOGE "\"$STRING\"에 IMEI/SN 값이 유효하지 않습니다: $THIRD"
+        LOGE "\"$STRING\"에 유효하지 않은 IMEI/SN 값입니다: $THIRD"
         return 1
     fi
 
@@ -152,7 +152,7 @@ PARSE_FIRMWARE_STRING() {
 }
 
 # UNSPARSE_IMAGE <파일> [출력]
-# 지정된 파일의 sparse를 해제합니다. 선택적으로 다른 출력 경로를 지정할 수 있습니다.
+# 지정된 파일의 스파스를 해제합니다. 선택적으로 다른 출력 경로를 지정할 수 있습니다.
 UNSPARSE_IMAGE() {
     _CHECK_NON_EMPTY_PARAM "FILE" "$1" || exit 1
 
@@ -166,7 +166,7 @@ UNSPARSE_IMAGE() {
     fi
 
     if ! IS_SPARSE_IMAGE "$FILE"; then
-        LOGW "Android sparse 이미지가 아닙니다: ${FILE//$SRC_DIR\//}"
+        LOGW "Android 스파스 이미지가 아닙니다: ${FILE//$SRC_DIR\//}"
         return 0
     fi
 
@@ -175,7 +175,7 @@ UNSPARSE_IMAGE() {
         REPLACE=true
     fi
 
-    LOG "- $(basename "$FILE") 스파스 해제 중..."
+    LOG "- $(basename "$FILE")의 스파스를 해제하는 중..."
 
     EVAL "simg2img \"$FILE\" \"$OUTPUT_PATH\"" || return 1
     if $REPLACE; then

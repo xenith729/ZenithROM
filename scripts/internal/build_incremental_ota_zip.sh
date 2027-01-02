@@ -452,10 +452,10 @@ fi
 mkdir -p "$TMP_DIR/META-INF/com/google/android"
 cp -a "$SRC_DIR/prebuilts/bootable/deprecated-ota/updater" "$TMP_DIR/META-INF/com/google/android/update-binary"
 
-LOG "- 소스 파일 추출 중..."
+LOG "- 소스 파일을 추출하는 중..."
 EVAL "unzip -o \"$SOURCE_ZIP\" -d \"$TMP_DIR/source\"" || exit 1
 
-LOG "- 타겟 파일 추출 중..."
+LOG "- 타겟 파일을 추출하는 중..."
 EVAL "unzip -o \"$TARGET_ZIP\" -d \"$TMP_DIR/target\"" || exit 1
 
 SOURCE_BUILD_INFO="$(cat "$TMP_DIR/source/build_info.txt")"
@@ -490,7 +490,7 @@ for p in $PARTITIONS_LIST; do
         rm -f "$TMP_DIR/source/$p.img" "$TMP_DIR/source/$p.map" \
             "$TMP_DIR/target/$p.img" "$TMP_DIR/target/$p.map"
     else
-        LOG "- $p.img를 $p.new.dat로 변환하는 중..."
+        LOG "- $p.img를 $p.new.dat으로 변환하는 중..."
         EVAL "img2sdat -o \"$TMP_DIR\" --tgt-block-map \"$TMP_DIR/target/$p.map\" \"$TMP_DIR/target/$p.img\"" || exit 1
         rm -f "$TMP_DIR/target/$p.img" "$TMP_DIR/target/$p.map"
 
@@ -515,29 +515,29 @@ done < <(find "$TMP_DIR/source" -maxdepth 1 -type f -name "*.img")
 
 rm -rf "$TMP_DIR/source" "$TMP_DIR/target"
 
-LOG "- updater-script 생성 중..."
+LOG "- updater-script를 생성하는 중..."
 GENERATE_UPDATER_SCRIPT
 
-LOG "- build_info.txt 생성 중..."
+LOG "- build_info.txt를 생성하는 중..."
 PRINT_BUILD_INFO "$SOURCE_BUILD_INFO" "$TARGET_BUILD_INFO" > "$TMP_DIR/build_info.txt" || exit 1
 
-LOG "- OTA 메타데이터 생성 중..."
+LOG "- OTA 메타데이터를 생성하는 중..."
 GENERATE_OTA_METADATA
 
 if [ -d "$SRC_DIR/target/$TARGET_CODENAME/installer/root" ]; then
-    LOG "- 타겟 커스텀 설치 파일 복사 중..."
+    LOG "- 타겟 커스텀 설치 파일을 복사하는 중..."
     EVAL "cp -a \"$SRC_DIR/target/$TARGET_CODENAME/installer/root/\"* \"$TMP_DIR\"" || exit 1
 fi
 
 if [ -f "$SRC_DIR/target/$TARGET_CODENAME/installer/customize.sh" ]; then
-    LOG_STEP_IN "- 타겟 커스텀 설치 스크립트 실행 중..."
+    LOG_STEP_IN "- 타겟 커스텀 설치 스크립트를 추가하는 중..."
     (
     . "$SRC_DIR/target/$TARGET_CODENAME/installer/customize.sh"
     ) || exit 1
     LOG_STEP_OUT
 fi
 
-LOG "- zip 생성 중..."
+LOG "- zip 파일을 생성하는 중..."
 EVAL "rm -f \"$TMP_DIR/rom.zip\"" || exit 1
 # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/common.py#3601
 # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/common.py#3609
@@ -547,7 +547,7 @@ EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=0 -mmt=$(nproc) $TMP_DIR/rom.zip -r *.pa
 EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=3 -mmt=$(nproc) $TMP_DIR/rom.zip -r * -xr!META-INF/com/android/* -x!*.new.dat.br -x!*.patch.dat -x!rom.zip" || exit 1
 
 if ! $DEBUG || $ROM_IS_OFFICIAL; then
-    LOG "- zip 서명 중..."
+    LOG "- zip 파일을 서명하는 중..."
     EVAL "signapk -w \"$PUBLIC_KEY_PATH\" \"$PRIVATE_KEY_PATH\" \"$TMP_DIR/rom.zip\" \"$OUTPUT_FILE\"" || exit 1
     rm -f "$TMP_DIR/rom.zip"
 else

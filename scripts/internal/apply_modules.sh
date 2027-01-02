@@ -31,7 +31,7 @@ APPLY_MODULE() {
         MODAUTH="$(grep "^author" "$MODPATH/module.prop" | sed "s/author=//" | sed "s/, /, @/g")"
     fi
 
-    LOG_STEP_IN "- @$MODAUTH 의 \"$MODNAME\" 작업 중..."
+    LOG_STEP_IN "- @${MODAUTH}의 \"$MODNAME\" 작업 중..."
 
     if ! grep -q "^SKIPUNZIP=1$" "$MODPATH/customize.sh" 2> /dev/null; then
         if [ -d "$MODPATH/odm" ]; then
@@ -76,7 +76,7 @@ APPLY_SMALI_PATCHES() {
     PARTITION="$(cut -d "/" -f 1 -s <<< "$TARGET")"
 
     if ! IS_VALID_PARTITION_NAME "$PARTITION"; then
-        LOGE "\"$PARTITION\" 은(는) 유효한 파티션 이름이 아닙니다."
+        LOGE "유효하지 않은 파티션 이름입니다: \"$PARTITION\""
         return 1
     fi
 
@@ -112,7 +112,7 @@ READ_AND_APPLY_PROPS() {
                     SET_PROP "$PARTITION" "$(cut -d "=" -f 1 -s <<< "$l")" "$(cut -d "=" -f 2- -s <<< "$l")"
                 fi
             else
-                LOGE "$f 내의 잘못된 형식의 문자열: \"$l\""
+                LOGE "$f 내의 잘못된 형식의 문자열입니다: \"$l\""
                 return 1
             fi
         done < "$f"

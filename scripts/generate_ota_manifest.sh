@@ -66,7 +66,7 @@ if ! find "$1" -maxdepth 1 -type f | grep -q ".zip"; then
     exit 1
 fi
 
-LOG_STEP_IN "- OTA 매니페스트 생성 중..."
+LOG_STEP_IN "- OTA 매니페스트를 생성하는 중..."
 
 [ -f "$MANIFEST_FILE" ] && rm -f "$MANIFEST_FILE"
 touch "$MANIFEST_FILE"

@@ -267,21 +267,21 @@ PREPARE_SCRIPT() {
         elif [[ "$1" == "--inodes" ]] || [[ "$1" == "-i" ]]; then
             shift; INODES="$1"
             if ! [[ "$INODES" =~ ^[+-]?[0-9]+$ ]]; then
-                LOGE "유효하지 않은 inode 개수입니다: $INODES"
+                LOGE "유효하지 않은 인덱스 노드 개수입니다: $INODES"
                 exit 1
             elif [[ "$FS_TYPE" != "ext4" ]]; then
-                LOGW "파일 시스템 유형이 "$FS_TYPE"이므로 inode 개수 옵션을 무시합니다."
+                LOGW "파일 시스템 유형이 "$FS_TYPE"이므로 인덱스 노드 개수 옵션을 무시합니다."
             fi
         elif [[ "$1" == "--output" ]] || [[ "$1" == "-o" ]]; then
             shift; OUTPUT_FILE="$1"
             if [[ "$OUTPUT_FILE" != *".img" ]]; then
-                LOGE "출력 파일의 이름은 \".img\" 확장자여야 합니다."
+                LOGE "출력 파일은 \".img\" 확장자여야 합니다."
                 exit 1
             fi
         elif [[ "$1" == "--partition-name" ]] || [[ "$1" == "-p" ]]; then
             shift; PARTITION="$1"
             if ! IS_VALID_PARTITION_NAME "$PARTITION"; then
-                LOGE "\"$PARTITION\" 은(는) 유효한 파티션 이름이 아닙니다."
+                LOGE "유효하지 않은 파티션 이름입니다: \"$PARTITION\""
                 exit 1
             fi
         elif [[ "$1" == "--partition-size" ]] || [[ "$1" == "-s" ]]; then
@@ -322,7 +322,7 @@ PREPARE_SCRIPT() {
     if [ ! "$PARTITION" ]; then
         PARTITION="$(basename "$INPUT_DIR")"
         if ! IS_VALID_PARTITION_NAME "$PARTITION"; then
-            LOGE "\"$PARTITION\"은(는) 유효한 파티션 이름이 아닙니다. --partition-name 옵션을 직접 지정하세요."
+            LOGE "유효하지 않은 파티션 이름입니다: \"$PARTITION\" --partition-name 옵션을 직접 지정하세요."
             exit 1
         fi
     fi
@@ -389,9 +389,9 @@ ROUND_UP_TO_4K() {
 PREPARE_SCRIPT "$@"
 
 if $SPARSE; then
-    LOG_STEP_IN "- $(basename "$OUTPUT_FILE") 빌드 시작 ($FS_TYPE+sparse)..."
+    LOG_STEP_IN "- $(basename "$OUTPUT_FILE") 생성을 시작합니다. ($FS_TYPE+sparse)"
 else
-    LOG_STEP_IN "- $(basename "$OUTPUT_FILE") 빌드 시작 ($FS_TYPE)..."
+    LOG_STEP_IN "- $(basename "$OUTPUT_FILE") 생성을 시작합니다. ($FS_TYPE)"
 fi
 
 if [ ! "$IMAGE_SIZE" ]; then
@@ -414,7 +414,7 @@ if [ ! "$IMAGE_SIZE" ]; then
             INODES="$(GET_INODE_USAGE "$INPUT_DIR")"
         fi
 
-        LOG "- $IMAGE_SIZE바이트 ($(bc -l <<< "scale=0; $IMAGE_SIZE / 1048576") MB), inode $INODES개를 기준으로 1차 빌드"
+        LOG "- $IMAGE_SIZE바이트 ($(bc -l <<< "scale=0; $IMAGE_SIZE / 1048576") MB), 인덱스 노드 ${INODES}개를 기준으로 1차 빌드"
         SPARSE=false BUILD_IMAGE_MKFS
 
         IMAGE_INFO="$(tune2fs -l "$OUTPUT_FILE")"
@@ -462,7 +462,7 @@ if [ ! "$IMAGE_SIZE" ]; then
     LOG_STEP_OUT
 fi
 
-LOG "- 이미지 빌드 중..."
+LOG "- 이미지를 생성하는 중..."
 if [ ! -f "$OUTPUT_FILE" ]; then
     if $AVB_SIGN; then
         IMAGE_SIZE="$(CALCULATE_AVB_MAX_IMAGE_SIZE "$IMAGE_SIZE")" BUILD_IMAGE_MKFS
@@ -472,7 +472,7 @@ if [ ! -f "$OUTPUT_FILE" ]; then
 fi
 
 if $AVB_SIGN; then
-    LOG "- 이미지에 AVB 서명 중..."
+    LOG "- 이미지를 AVB로 서명하는 중..."
     EVAL "$(GET_AVBTOOL_CMD)" || exit 1
 fi
 

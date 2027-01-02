@@ -27,7 +27,7 @@ SMALI_PATCH() {
     local OPERATION="$4"
 
     if ! IS_VALID_PARTITION_NAME "$PARTITION"; then
-        LOGE "\"$PARTITION\" 은(는) 유효한 파티션 이름이 아닙니다."
+        LOGE "유효하지 않은 파티션 이름입니다: \"$PARTITION\""
         return 1
     fi
 
@@ -53,7 +53,7 @@ SMALI_PATCH() {
         local METHOD="$5"
 
         if ! [[ "$METHOD" =~ ^[A-Za-z0-9\$\<\-].*\(.*\).* ]]; then
-            LOGE "메서드 이름이 유효하지 않습니다: \"$METHOD\""
+            LOGE "유효하지 않은 메서드 이름입니다: \"$METHOD\""
             return 1
         fi
     fi
@@ -92,8 +92,8 @@ SMALI_PATCH() {
         USED="$(cut -d ":" -f 1-2 <<< "$USED")"
 
         if [ "$USED" ]; then
-            LOGE "\"$SMALI\"는 다른 곳에서 사용되고 있으므로 /$PARTITION/$FILE에서 제거할 수 없습니다."
-            echo -e "\n\033[0;일치:" >&2
+            LOGE "\"$SMALI\"는 다른 곳에서 사용되고 있으므로 /${PARTITION}/${FILE}에서 제거할 수 없습니다."
+            echo -e "\n\033[0;일치하는 항목:" >&2
             echo -e -n "$(head -n 10 <<< "${USED//$FILE_PATH\//    - }")" >&2
             [ "$(wc -l <<< "$USED")" -gt 10 ] && \
                 echo -e -n "\n    ...그리고 $(($(wc -l <<< "$USED") - 10))개의 일치" >&2
@@ -108,7 +108,7 @@ SMALI_PATCH() {
 
     # 지정된 메서드가 지정된 Smali 내부에 존재하는지 확인
     if ! grep "^\.method.*" "$FILE_PATH/$SMALI" | grep -q -F -- "$METHOD" "$FILE_PATH/$SMALI"; then
-        LOGE ""/$PARTITION/$FILE/$SMALI"에 \"$METHOD\" 메서드가 존재하지 않습니다."
+        LOGE "/${PARTITION}/${FILE}/{$SMALI}에 \"$METHOD\" 메서드가 존재하지 않습니다."
 
         local MATCHES
         MATCHES="$(grep -r "^\.method.*$METHOD" "$FILE_PATH")"
@@ -136,8 +136,8 @@ SMALI_PATCH() {
         USED="$(grep -F "$METHOD" <<< "$USED" | cut -d ":" -f 1-2)"
 
         if [ "$USED" ]; then
-            LOGE "/$PARTITION/$FILE/$SMALI 내의 $METHOD 메서드가 다른 곳에서 사용되고 있으므로 제거할 수 없습니다."
-            echo -e "\n\033[0;31m일치:" >&2
+            LOGE "/${PARTITION}/${FILE}/${SMALI} 내의 $METHOD 메서드가 다른 곳에서 사용되고 있으므로 제거할 수 없습니다."
+            echo -e "\n\033[0;31m일치하는 항목:" >&2
             echo -e -n "$(head -n 10 <<< "${USED//$FILE_PATH\//    - }")" >&2
             [ "$(wc -l <<< "$USED")" -gt 10 ] && \
                 echo -e -n "\n    ...그리고 $(($(wc -l <<< "$USED") - 10))개의 일치" >&2
@@ -145,7 +145,7 @@ SMALI_PATCH() {
             return 1
         fi
 
-        LOG "- "/$PARTITION/$FILE/$SMALI"에서 $METHOD 메서드 제거 중..."
+        LOG "- "/${PARTITION}/${FILE}/${SMALI}에서 \"$METHOD\" 메서드를 제거하는 중..."
 
         awk -v FN="$METHOD" '
             BEGIN { inside = 0; skip = 0 }
@@ -171,7 +171,7 @@ SMALI_PATCH() {
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
-            LOGE ""/$PARTITION/$FILE/$SMALI"에서 \"$METHOD\" 메서드를 제거하지 못했습니다."
+            LOGE "/${PARTITION}/${FILE}/${SMALI}에서 \"$METHOD\" 메서드를 제거하지 못했습니다."
             return 1
         fi
     # 메서드 내부 내용을 제거하고 선언부만 남김
@@ -181,13 +181,13 @@ SMALI_PATCH() {
 
         RET="${METHOD#*)}"
         if [[ "$RET" != "V" ]]; then
-            LOGE ""/$PARTITION/$FILE/$SMALI"에서 void가 아닌 $METHOD 메서드를 null로 만들 수 없습니다."
+            LOGE "/${PARTITION}/${FILE}/${SMALI}에서 void가 아닌 메서드 \"$METHOD\"를 null로 만들 수 없습니다."
             return 1
         else
             RET="return-void"
         fi
 
-        LOG "- "/$PARTITION/$FILE/$SMALI"에서 $METHOD 메서드 무효화 중..."
+        LOG "- "/${PARTITION}/${FILE}/${SMALI}에서 \"$METHOD\" 메서드를 무효화하는 중..."
 
         awk -v FN="$METHOD" -v LOC="$LOC" -v RET="$RET" '
             BEGIN { inside = 0 }
@@ -211,7 +211,7 @@ SMALI_PATCH() {
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
-            LOGE ""/$PARTITION/$FILE/$SMALI"에서 $METHOD 메서드를 무효화하지 못했습니다."
+            LOGE "/${PARTITION}/${FILE}/${SMALI}에서 \"$METHOD\" 메서드를 무효화하지 못했습니다."
             return 1
         fi
     # 메서드 내용을 단일 return 문으로 대체
@@ -233,7 +233,7 @@ SMALI_PATCH() {
         # 반환할 유형을 결정
         RET="${METHOD#*)}"
         if [[ "$RET" == "V" ]]; then
-            LOGE ""/$PARTITION/$FILE/$SMALI"에서 void인 $METHOD 메서드의 반환 값을 변경할 수 없습니다."
+            LOGE "/${PARTITION}/${FILE}/${SMALI}에서 void인 메서드 \"$METHOD\"의 반환 값을 변경할 수 없습니다."
             return 1
         elif [[ "$RET" == "Ljava/lang/String;" ]]; then
             VALUE="\"$VALUE\""
@@ -250,7 +250,7 @@ SMALI_PATCH() {
                 fi
 
                 if [[ "$VALUE" != "0x0" ]] && [[ "$VALUE" != "0x1" ]]; then
-                    LOGE ""/$PARTITION/$FILE/$SMALI"에서 $METHOD 메서드에 상수 값을 사용할 수 없습니다."
+                    LOGE "/${PARTITION}/${FILE}/${SMALI}에서 \"$METHOD\" 메서드에 상수 값을 사용할 수 없습니다."
                     return 1
                 fi
             fi
@@ -261,7 +261,7 @@ SMALI_PATCH() {
             fi
 
             if [[ "$VALUE" =~ ^\".*\"$ ]]; then
-                LOGE ""/$PARTITION/$FILE/$SMALI"에서 $METHOD 메서드에 문자열 값을 사용할 수 없습니다."
+                LOGE "/${PARTITION}/${FILE}/${SMALI}에서 \"$METHOD\" 메서드에 문자열 값을 사용할 수 없습니다."
                 return 1
             fi
 
@@ -279,7 +279,7 @@ SMALI_PATCH() {
             fi
 
             if [[ "$VALUE" != "0x0" ]]; then
-                LOGE ""/$PARTITION/$FILE/$SMALI"에서 $METHOD 메서드에 상수 값을 사용할 수 없습니다."
+                LOGE "/${PARTITION}/${FILE}/${SMALI}에서 \"$METHOD\" 메서드에 상수 값을 사용할 수 없습니다."
                 return 1
             fi
 
@@ -309,11 +309,11 @@ SMALI_PATCH() {
             # 문자열 값인 경우
             VALUE="const-string $REG, $VALUE"
         else
-            LOGE ""/$PARTITION/$FILE/$SMALI"에서 \"$METHOD\" 메서드에 대해 반환할 값이 유효하지 않습니다: \"$VALUE\""
+            LOGE "/${PARTITION}/${FILE}/${SMALI}에서 \"$METHOD\" 메서드에 대해 반환할 값이 유효하지 않습니다: \"$VALUE\""
             return 1
         fi
 
-        LOG "- "/$PARTITION/$FILE/$SMALI"에서 $METHOD 메서드의 반환값을 $VALUE 값으로 교체 중..."
+        LOG "- "/${PARTITION}/${FILE}/${SMALI}"에서 \"$METHOD\" 메서드의 반환값을 $VALUE 값으로 교체 중..."
 
         awk -v FN="$METHOD" -v LOC="$LOC" -v VAL="$VALUE" -v RET="$RET" '
             BEGIN { inside = 0 }
@@ -339,13 +339,13 @@ SMALI_PATCH() {
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
-            LOGE ""/$PARTITION/$FILE/$SMALI"에서 \"$METHOD\" 메서드의 반환값을 \"$VALUE\" 값으로 대체하는 데 실패했습니다."
+            LOGE "/${PARTITION}/${FILE}/${SMALI}에서 \"$METHOD\" 메서드의 반환값을 \"$VALUE\" 값으로 대체하는 데 실패했습니다."
             return 1
         fi
     # 메서드 내부의 문자열을 다른 문자열로 대체
     # 또는 메서드 내부의 행을 다른 행으로 대체
     elif [[ "$OPERATION" == "replace" ]]; then
-        LOG "- "/$PARTITION/$FILE/$SMALI"에서 $METHOD 메서드의 $VALUE 값을 $REPLACEMENT 값으로 교체 중..."
+        LOG "- "/${PARTITION}/${FILE}/${SMALI}"에서 \"$METHOD\" 메서드의 \"$VALUE\" 값을 \"$REPLACEMENT\" 값으로 교체 중..."
 
         awk -v FN="$METHOD" -v STR="$VALUE" -v REP="$REPLACEMENT" '
             BEGIN { inside = 0; isline = (index(REP, "\n") > 0) }
@@ -377,19 +377,19 @@ SMALI_PATCH() {
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
-            LOGE ""/$PARTITION/$FILE/$SMALI"에서 $METHOD 메서드의 $VALUE 값을 $REPLACEMENT 값으로 대체하는 데 실패했습니다."
+            LOGE "/${PARTITION}/${FILE}/${SMALI}에서 \"$METHOD\" 메서드의 \"$VALUE\" 값을 \"$REPLACEMENT\" 값으로 대체하는 데 실패했습니다."
             return 1
         fi
     # 특정 Smali 내의 모든 특정 값을 다른 값으로 대체
     #TODO: 개선 및 오류 검사 추가 (현재는 안전하지 않음)
     elif [[ "$OPERATION" == "replaceall" ]]; then
-        LOG "- "/$PARTITION/$FILE/$SMALI"에서 모든 $VALUE 값을 $REPLACEMENT 값으로 대체 중..."
+        LOG "- "/${PARTITION}/${FILE}/${SMALI}"에서 모든 \"$VALUE\" 값을 \"$REPLACEMENT\" 값으로 대체 중..."
 
         EVAL "sed -i \"s|$VALUE|$REPLACEMENT|g\" \"$FILE_PATH/${SMALI//$/\\$}\"" || return 1
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
-            LOGE ""/$PARTITION/$FILE/$SMALI"에서 모든 $VALUE 값을 $REPLACEMENT 값으로 대체하는 데 실패했습니다."
+            LOGE "/${PARTITION}/${FILE}/${SMALI}에서 모든 \"$VALUE\" 값을 \"$REPLACEMENT\" 값으로 대체하는 데 실패했습니다."
             return 1
         fi
     fi

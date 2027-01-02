@@ -55,7 +55,7 @@ GET_DEVICE_FROM_MOUNTPOINT() {
             elif [[ "$MOUNTPOINT" == "/system" ]]; then
                 GET_DEVICE_FROM_MOUNTPOINT "/"
             else
-                LOGW "target fstab에 \"$MOUNTPOINT\"에 대한 엔트리가 존재하지 않습니다."
+                LOGW "타겟 디바이스의 fstab에 \"$MOUNTPOINT\"에 대한 엔트리가 존재하지 않습니다."
                 exit 1
             fi
         else
@@ -211,7 +211,7 @@ SIGN_IMAGE_WITH_AVB() {
         CMD+="--algorithm \"SHA256_RSA4096\" "
         CMD+="--key \"$SRC_DIR/security/avb/testkey_rsa4096.pem\""
 
-        LOG "- AVB로 이미지 서명 중..."
+        LOG "- AVB로 이미지를 서명하는 중..."
         EVAL "$CMD" || return 1
     fi
 }

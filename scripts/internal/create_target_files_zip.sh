@@ -110,7 +110,7 @@ OUTPUT_FILE="$1"
 [ -d "$TMP_DIR" ] && rm -rf "$TMP_DIR"
 mkdir -p "$TMP_DIR"
 
-LOG_STEP_IN "- OS 파티션 빌드 중..."
+LOG_STEP_IN "- OS 파티션을 빌드하는 중..."
 while IFS= read -r f; do
     PARTITION=$(basename "$f")
     IS_VALID_PARTITION_NAME "$PARTITION" || continue
@@ -130,7 +130,7 @@ done < <(find "$WORK_DIR" -maxdepth 1 -type d)
 LOG_STEP_OUT
 
 if $TARGET_USE_DYNAMIC_PARTITIONS; then
-    LOG "- unsparse_super_empty.img 빌드 중..."
+    LOG "- unsparse_super_empty.img를 빌드하는 중..."
     BUILD_SUPER_EMPTY
 fi
 
@@ -140,7 +140,7 @@ if [ -d "$WORK_DIR/kernel" ]; then
     for f in $KERNEL_BINS; do
         [ ! -f "$WORK_DIR/kernel/$f" ] && continue
 
-        LOG_STEP_IN "- $f 복사 중..."
+        LOG_STEP_IN "- ${f}를 복사하는 중..."
         EVAL "cp -a \"$WORK_DIR/kernel/$f\" \"$TMP_DIR/$f\"" || exit 1
         if ! $TARGET_DISABLE_AVB_SIGNING; then
             SIGN_IMAGE_WITH_AVB "$TMP_DIR/$f" || exit 1
@@ -149,10 +149,10 @@ if [ -d "$WORK_DIR/kernel" ]; then
     done
 fi
 
-LOG "- build_info.txt 생성 중..."
+LOG "- build_info.txt를 생성하는 중..."
 GENERATE_BUILD_INFO
 
-LOG "- zip 생성 중..."
+LOG "- zip 파일을 생성하는 중..."
 rm -f "$OUTPUT_FILE"
 EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=3 -mmt=$(nproc) -mtc=off -mtm=off \"$OUTPUT_FILE\" -r *" || exit 1
 

@@ -31,30 +31,30 @@ ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libFeature.polarr.so" 0 0 644 "u
 ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libTracking.polarr.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
 
-# 이미지 클리퍼 라이브러리 추가
-LOG_STEP_IN "- 이미지 클리퍼 라이브러리 추가 중..."
-ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libobjectcapture.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libobjectcapture_jni.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
-LOG_STEP_OUT
-
-# 야간 모드 수정
-LOG_STEP_IN "- 야간 모드 수정 중..."
+# 야간 모드 블롭 업데이트
+LOG_STEP_IN "- 야간 모드 블롭 업데이트 중..."
 DELETE_FROM_WORK_DIR "vendor" "saiv/swisp_1.0"
 ADD_TO_WORK_DIR "r9sxxx" "vendor" "saiv/swisp_1.0"
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libSwIsp_core.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libSwIsp_wrapper_v1.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
 
+# 싱글테이크 블롭 업데이트
+LOG_STEP_IN "- 싱글테이크 블롭 업데이트 중..."
+DELETE_FROM_WORK_DIR "vendor" "etc/singletake"
+ADD_TO_WORK_DIR "r9sxxx" "vendor" "etc/singletake"
+ADD_TO_WORK_DIR "r9sxxx" "system" "system/cameradata/singletake/service-feature.xml" 0 0 644 "u:object_r:system_file:s0"
+LOG_STEP_OUT
+
 # SamsungCamera.apk에서 프로 모드 망원 크래시 패치
-LOG_STEP_IN "- /system/priv-app/SamsungCamera/SamsungCamera.apk에서 프로 모드 망원 크래시 패치 중..."
+LOG "- /system/priv-app/SamsungCamera/SamsungCamera.apk에서 프로 모드 망원 크래시 패치 중..."
 SMALI_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
     "smali_classes4/ge/d.smali" "replace" \
     "a(Ll9/q2;Ll9/q2;Z)Landroid/util/Range;" \
     "if-nez p0, :cond_0" "goto :cond_0"
-LOG_STEP_OUT
 
 # 초광각 크래시 패치
-LOG_STEP_IN "- /vendor/lib/libexynoscamera3.so에서 초광각 크래시 패치 중..."
+LOG "- /vendor/lib/libexynoscamera3.so에서 초광각 크래시 패치 중..."
 HEX_PATCH "$WORK_DIR/vendor/lib/libexynoscamera3.so" \
     "d6e90401dde912420b9f40f6" \
     "ddf82490ddf878a00b9c4ae0"
@@ -69,7 +69,7 @@ HEX_PATCH "$WORK_DIR/vendor/lib/libexynoscamera3.so" \
     "d6e90201042c10d108430ed1199808214ff0ff33009306f1080206f10c0355f057fc00bf00bf00bf00bf"
 
 # libstagefright.so 패치
-LOG_STEP_IN "- /system/lib64/libstagefright.so 패치 중..."
+LOG "- /system/lib64/libstagefright.so 패치 중..."
 # Video SVC 패치
 HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
     "35f7059400020034" "35f7059410000014"
@@ -81,11 +81,3 @@ HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
 # 동영상 모드 크래시 패치
 HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
     "3f2303d5ff4305d1fd7b11a9fc9300f9" "e0031f2ac0035fd6fd7b11a9fc9300f9"
-LOG_STEP_OUT
-
-# 싱글테이크 블롭 업데이트
-LOG_STEP_IN "- 싱글테이크 블롭 업데이트 중..."
-DELETE_FROM_WORK_DIR "vendor" "etc/singletake"
-ADD_TO_WORK_DIR "r9sxxx" "vendor" "etc/singletake"
-ADD_TO_WORK_DIR "r9sxxx" "system" "system/cameradata/singletake/service-feature.xml" 0 0 644 "u:object_r:system_file:s0"
-LOG_STEP_OUT

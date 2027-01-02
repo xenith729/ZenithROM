@@ -161,6 +161,117 @@ elif ! $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
         "3"
 fi
 
+# CAMERA_CUTOUT_TYPE
+if [ "$TARGET_CAMERA_CUTOUT_TYPE" = "right" ]; then
+    DECODE_APK "system" "system/priv-app/BiometricSetting/BiometricSetting.apk"
+    DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
+    DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk"
+    LOG "/system/priv-app/BiometricSetting/BiometricSetting.apk에 우측 카메라 컷아웃 애셋 추가 중..."
+    cp -a "$MODPATH/cutout/assets/"* "$APKTOOL_DIR/system/priv-app/BiometricSetting/BiometricSetting.apk/assets/"
+    LOG "/system/priv-app/SamsungCamera/SamsungCamera.apk에 우측 카메라 컷아웃 애셋 추가 중..."
+    if [[ "$TARGET_CODENAME" == "beyond2lte" ]]; then
+        cp -a "$MODPATH/cutout/camera/lottie_camera_punchcut_timer_b2.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/lottie_camera_punchcut_timer_b0.json"
+        cp -a "$MODPATH/cutout/camera/face_unlocking_cutout_ic_b2.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/face_unlocking_cutout_ic_b0.json"
+    elif [[ "$TARGET_CODENAME" == "beyondx" ]]; then
+        cp -a "$MODPATH/cutout/camera/lottie_camera_punchcut_timer_bx.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/lottie_camera_punchcut_timer_b0.json"
+        cp -a "$MODPATH/cutout/camera/face_unlocking_cutout_ic_bx.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/face_unlocking_cutout_ic_b0.json"
+    fi
+    LOG "/system_ext/priv-app/SystemUI/SystemUI.apk에 우측 카메라 컷아웃 애셋 추가 중..."
+    cp -a "$MODPATH/cutout  /assets/"* "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/"
+    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0001-Add-back-right-cutout-support.patch"
+    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0002-Fix-keyguard-status-bar-right-cutout.patch"
+fi
+
+# SEC_PRODUCT_FEATURE_COMMON_SUPPORT_BIXBY_KEY
+if $TARGET_COMMON_SUPPORT_BIXBY_KEY; then
+    DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
+
+    APPLY_PATCH "system" "system/framework/framework.jar" \
+        "$MODPATH/bixby/bixbykey_menu/framework.jar/0001-Report-side-key-support-to-the-Bixby-app.patch"
+    APPLY_PATCH "system" "system/framework/services.jar" \
+        "$MODPATH/bixby/bixbykey_menu/services.jar/0001-Add-Bixby-key-single-and-double-press.patch"
+    APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "$MODPATH/bixby/bixbykey_menu/SecSettings.apk/0001-Do-not-look-up-the-removed-power-off-row.patch"
+
+    while IFS= read -r f; do
+        f="${f#"$MODPATH/bixby/SecSettings.apk"/}"
+
+        if [[ ! -f "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/$f" || "$f" != *.xml ]]; then
+            LOG "- \"$f\"을 /system/system/priv-app/SecSettings.apk에 추가 중..."
+            EVAL "mkdir -p \"$(dirname "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/$f")\" && cp -a \"$MODPATH/bixby/SecSettings.apk/${f//\$/\\$}\" \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/${f//\$/\\$}\""
+        else
+            LOG "- \"$f\"을 /system/system/priv-app/SecSettings.apk에 패치 중..."
+            if [[ "$f" == *"res/values"* ]]; then
+                PATCH_INST="</resources>/i"
+                CONTENT="$(sed -e '/?xml/d' -e '/resources>/d' "$MODPATH/bixby/SecSettings.apk/$f")"
+            else
+                PATCH_INST="$(head -n 1 "$MODPATH/bixby/SecSettings.apk/$f")"
+                CONTENT="$(tail -n +2 "$MODPATH/bixby/SecSettings.apk/$f")"
+            fi
+            CONTENT="$(sed -e 's/"/\\"/g' -e 's/\$/\\$/g' -e 's/ /\\ /g' -e 's/\\n/\\\\\n/g' <<< "$CONTENT")"
+            CONTENT="$(sed -E ':a;N;$!ba;s/\r{0,1}\n/\\n/g' <<< "$CONTENT")"
+            EVAL "sed -i \"$PATCH_INST $CONTENT\" \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/$f\""
+        fi
+    done < <(find "$MODPATH/bixby/SecSettings.apk" -type f)
+
+    # 기능 키 메뉴 제거
+    sed -i \
+        -e '/function_key_long_press/d' \
+        -e '/tips_for_power_off/d' \
+        -e '/SecInsetCategoryPreference/d' \
+        -e '/short_press_dedicated_app/,/<\/SecSwitchPreferenceScreen>/{/<\/SecSwitchPreferenceScreen>/a\    </PreferenceCategory>' \
+        -e '}' \
+        "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/xml/sec_function_key_settings.xml"
+    
+    # Bixby 키 메뉴 추가
+    LOG "- Bixby 키 메뉴 추가 중.."
+    BIXBY_KEY_HELPER="Lcom/samsung/android/settings/usefulfeature/functionkey/BixbyKeyHelper;"
+    FUNCTION_KEY_PATH="$(find "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" -type f \
+        -path "*/functionkey/FunctionKeySettings.smali" -printf "%h" -quit)"
+    for f in "$FUNCTION_KEY_PATH/FunctionKey"{AppGridView,ApplicationPreferenceController,DoublePress,SettingsProvider,Utils}*.smali; do
+        sed -E \
+            -e "s#/FunctionKey(AppGridView|ApplicationPreferenceController|DoublePress|SettingsProvider|Utils)#/BixbyKey\1#g" \
+            -e "/^\.super|<init>\(\)V/s#/FunctionKeyItemSettings;#/BixbyKeyItemSettings;#" \
+            -e "s#\"function_key_config_#\"bixby_key_config_#" \
+            -e "s#\"(lcd_curtain|pwrkey_owner_status)\"#\"bixby_key_\1_unused\"#" \
+            -e "/ContentProviderClient;->call\(/s#invoke-virtual#invoke-static#" \
+            -e "s#(Landroid/content/ContentProviderClient;)->call\(#$BIXBY_KEY_HELPER->call(\1#" \
+            -e "s#Landroid/provider/Settings.Global;->getInt\(#$BIXBY_KEY_HELPER->getInt(#" \
+            -e "s#[^ ]+/UsefulfeatureUtils;->migrationFunctionKeyDB\(#$BIXBY_KEY_HELPER->setDefault(#" \
+            -e "s#[^ ]+/UsefulfeatureUtils;->setSideKeyCustomizationInfo\(#$BIXBY_KEY_HELPER->syncKeyInfo(#" \
+            "$f" > "${f/FunctionKey/BixbyKey}"
+    done
+
+    for f in "call" "getInt" "setDefault" "syncKeyInfo"; do
+        if ! grep -q "BixbyKeyHelper;->$f(" "$FUNCTION_KEY_PATH/BixbyKey"*.smali; then
+            ABORT "소스 앱에 존재하지 않습니다: BixbyKeyHelper.$f"
+        fi
+    done
+    while IFS= read -r f; do
+        if ! grep -q -s -F " ${f#*;->}" \
+                "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/"smali*"/$(cut -d ";" -f 1 <<< "${f#L}").smali"; then
+            ABORT "소스 앱에 존재하지 않습니다: $f"
+        fi
+    done < <(grep -E -h -o "L(androidx|com/(samsung/)?android/settings(lib)?)/[^ ;]+;->[^ ]+" \
+        "$FUNCTION_KEY_PATH/BixbyKey"{Helper,ItemSettings,ShortPress}*.smali | sort -u)
+
+    sed -i "s/WINK/VOICE_ASSIST/g" "$WORK_DIR/system/system/usr/keylayout/Generic_internal.kl"
+
+    # 사이드 키 스크린샷 동작 수정
+    SMALI_PATCH "system" "system/framework/framework.jar" \
+        "smali_classes6/com/samsung/android/rune/InputRune.smali" "replace" \
+        '<clinit>()V' \
+        'sput-boolean v5, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_SCREENSHOT_SIDE_KEY:Z' \
+        'sput-boolean v6, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_SCREENSHOT_SIDE_KEY:Z' || return 1
+    SMALI_PATCH "system" "system/framework/services.jar" \
+        "smali/com/android/server/input/KeyGestureController.smali" "replace" \
+        'createKeyGestureEvent(I[IIIIIILandroid/hardware/input/AppLaunchData;[JZ)Landroid/hardware/input/AidlKeyGestureEvent;' \
+        'sget-boolean p0, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_GLOBAL_ACTION:Z' \
+        'sget-boolean p0, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_SCREENSHOT_SIDE_KEY:Z' || return 1
+
+    unset BIXBY_KEY_HELPER FUNCTION_KEY_PATH PATCH_INST CONTENT
+fi
+
 # SEC_PRODUCT_FEATURE_COMMON_SUPPORT_EMBEDDED_SIM
 if ! $TARGET_COMMON_SUPPORT_EMBEDDED_SIM; then
     SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_EMBEDDED_SIM_SLOTSWITCH" --delete

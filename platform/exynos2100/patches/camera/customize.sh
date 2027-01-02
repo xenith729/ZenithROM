@@ -5,8 +5,8 @@ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libPolarrSnap.polarr.s
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libYuv.polarr.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
 
-# 360 lite 라이브러리 추가
-LOG_STEP_IN "- 360 lite 라이브러리 추가 중..."
+# 360 Lite 라이브러리 추가
+LOG_STEP_IN "- 360 Lite 라이브러리 추가 중..."
 DELETE_FROM_WORK_DIR "system" "system/lib64/libdualcam_portraitlighting_gallery_360.so"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libdualcam_portraitlighting_gallery_360_lite.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT

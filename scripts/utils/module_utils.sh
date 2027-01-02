@@ -26,7 +26,7 @@ APPLY_PATCH() {
     local PATCH="$3"
 
     if ! IS_VALID_PARTITION_NAME "$PARTITION"; then
-        LOGE "\"$PARTITION\" 은(는) 유효한 파티션 이름이 아닙니다."
+        LOGE "유효하지 않은 파티션 이름입니다: \"$PARTITION\""
         return 1
     fi
 
@@ -41,7 +41,7 @@ APPLY_PATCH() {
 
     DECODE_APK "$PARTITION" "$FILE" || return 1
 
-    LOG "- "/$PARTITION/$FILE"에 \"$(grep "^Subject:" "$PATCH" | sed "s/.*PATCH] //")\" 적용 중..."
+    LOG "- "/${PARTITION}/${FILE}"에 \"$(grep "^Subject:" "$PATCH" | sed "s/.*PATCH] //")\" 적용 중..."
     EVAL "LC_ALL=C git apply --directory=\"$APKTOOL_DIR/$PARTITION/${FILE//system\//}\" --verbose --unsafe-paths \"$PATCH\"" || return 1
 }
 
@@ -239,7 +239,7 @@ SET_PROP_IF_DIFF() {
     local EXPECTED="$3"
 
     if ! IS_VALID_PARTITION_NAME "$PARTITION"; then
-        LOGE "\"$PARTITION\" 은(는) 유효한 파티션 이름이 아닙니다."
+        LOGE "유효하지 않은 파티션 이름입니다: \"$PARTITION\""
         return 1
     fi
 

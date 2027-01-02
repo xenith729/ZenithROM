@@ -192,26 +192,26 @@ fi
 VENDOR_LIB_INFO="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")"
 if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
     if [[ "$VENDOR_LIB_INFO" == *"image_codec.samsung.v1"* ]]; then
+        PATCHED=true
         SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
             "${VENDOR_LIB_INFO//image_codec.samsung.v1/image_codec.samsung.v2}"
-        PATCHED=true
     elif [ -n "$VENDOR_LIB_INFO" ] && [[ "$VENDOR_LIB_INFO" != *"image_codec.samsung"* ]]; then
+        PATCHED=true
         SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
             "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO"),image_codec.samsung.v2"
-        PATCHED=true
     fi
 fi
 
 # llhdr.arcsoft.so 지원 확인
 VENDOR_LIB_INFO="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")"
 if [[ "$VENDOR_LIB_INFO" == *"llhdr.mpi.v1"* ]]; then
+    PATCHED=true
     ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libhigh_dynamic_range.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
     ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/liblow_light_hdr.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
     EVAL "echo \"libhigh_dynamic_range.arcsoft.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt\""
     EVAL "echo \"liblow_light_hdr.arcsoft.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt\""
     SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
         "${VENDOR_LIB_INFO//llhdr.mpi.v1/llhdr.arcsoft.v1}"
-    PATCHED=true
 fi
 
 # Knox Matrix 지원 확인
@@ -640,6 +640,13 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
         ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" \
             "etc/singletake/ClarityScorer" 0 2000 755 "u:object_r:vendor_configs_file:s0"
     fi
+fi
+
+# 이미지 클리퍼 라이브러리 추가 (pre-API 34)
+if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
+    PATCHED=true
+    ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libobjectcapture.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libobjectcapture_jni.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
 fi
 
 if ! $PATCHED; then

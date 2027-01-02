@@ -1,15 +1,15 @@
 # Copyright (c) 2025 Salvo Giangreco
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# SEC Floating Feature configuration file for Samsung Exynos 9820 devices (exynos9820)
+# 삼성 Exynos 9820 (exynos9820)에 대한 SEC Floating Feature 구성 파일
 
-# Enable USB-PD Passthrough (depends on platform/exynos9820/patches/kernel)
+# USB-PD 패스스루 활성화 (ExtremeKernel에 의존)
 SEC_FLOATING_FEATURE_BATTERY_SUPPORT_PASS_THROUGH=TRUE
 
-# Enable extra brightness feature
+# "더 밝게" 기능 활성화
 SEC_FLOATING_FEATURE_LCD_SUPPORT_EXTRA_BRIGHTNESS=TRUE
 
-# Fix system audio volume
+# 시스템 볼륨 수정
 SEC_FLOATING_FEATURE_AUDIO_SUPPORT_ADAPT_SOUND_CALL_PARAM=TRUE
 SEC_FLOATING_FEATURE_AUDIO_SUPPORT_SITUATION_EXTENSION=TRUE
 SEC_FLOATING_FEATURE_AUDIO_SUPPORT_TRANSITION_EFFECT=TRUE

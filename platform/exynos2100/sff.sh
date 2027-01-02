@@ -1,10 +1,16 @@
 # Copyright (c) 2025 Salvo Giangreco
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# SEC Floating Feature configuration file for Samsung Exynos 2100 devices (exynos2100)
+# 삼성 Exynos 2100 (exynos2100)에 대한 SEC Floating Feature 구성 파일
 
-# Enable USB-PD Passthrough (depends on platform/exynos2100/patches/chiclet)
+# USB-PD 패스스루 활성화 (FloppyKernel에 의존)
 SEC_FLOATING_FEATURE_BATTERY_SUPPORT_PASS_THROUGH=TRUE
 
-# Enable 360 Lite Portrait
+# 360 Lite Portrait 활성화
 SEC_FLOATING_FEATURE_GALLERY_CONFIG_LIVEFOCUS_EFFECT_DUAL_BOKEH=BLUR,EFFECT,BIGBOKEH,PORTRAIT,RELIGHT,REFOCUS,LIGHT360,PL_LITE_360
+
+# AOD 라이브 시계 활성화
+SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_AOD_ITEM=activeclock=7,aodversion=7,clocktransition,coverboldfont
+
+# "더 밝게" 기능 활성화
+SEC_FLOATING_FEATURE_LCD_SUPPORT_EXTRA_BRIGHTNESS=TRUE

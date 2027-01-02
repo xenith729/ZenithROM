@@ -5,7 +5,7 @@ TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" 
 EXTRACT_APEX_PAYLOAD() {
     local TMP_ROOT="$1"
 
-    LOG_STEP_IN "- apex_payload.img 압축 해제 중..."
+    LOG_STEP_IN "- apex_payload.img를 압축 해제하는 중..."
 
     if ! sudo -n -v &> /dev/null; then
         LOG "\033[0;33m! 사용자에게 루트 비밀번호를 요청합니다\033[0m"
@@ -84,13 +84,13 @@ BUILD_MIXED_APEX() {
     local CERT_PREFIX="aosp"
     local SALT
 
-    LOG_STEP_IN "- ${APEX_KEY} APEX 수정 중..."
+    LOG_STEP_IN "- ${APEX_KEY} APEX를 수정하는 중..."
 
     rm -rf "$TMP_ROOT" "$TMP_SOURCE"
 
-    LOG "- ${APEX//$WORK_DIR/} 디코딩 중..."
+    LOG "- ${APEX//$WORK_DIR/}를 디코딩하는 중..."
     EVAL "apktool d -j \"$(nproc)\" -o \"$TMP_ROOT\" -r \"$APEX\""
-    LOG "- ${SOURCE_APEX//$WORK_DIR/} 디코딩 중..."
+    LOG "- ${SOURCE_APEX//$WORK_DIR/}를 디코딩하는 중..."
     EVAL "apktool d -j \"$(nproc)\" -o \"$TMP_SOURCE\" -r \"$SOURCE_APEX\""
 
     EXTRACT_APEX_PAYLOAD "$TMP_ROOT"
@@ -99,14 +99,14 @@ BUILD_MIXED_APEX() {
     "$REPLACE_FUNC" "$TMP_ROOT" "$TMP_SOURCE"
     rm -rf "$TMP_SOURCE"
 
-    LOG "- apex_payload.img 빌드 중..."
+    LOG "- apex_payload.img를 빌드하는 중..."
     "$SRC_DIR/scripts/build_fs_image.sh" "ext4" --no-avb \
         -o "$TMP_ROOT/unknown/apex_payload.img" -p "system" \
         "$TMP_ROOT/unknown/apex_payload" "$TMP_ROOT/unknown/file_context-apex_payload" "$TMP_ROOT/unknown/fs_config-apex_payload" \
         > /dev/null
     rm -rf "$TMP_ROOT/unknown/apex_payload" "$TMP_ROOT/unknown/file_context-apex_payload" "$TMP_ROOT/unknown/fs_config-apex_payload"
 
-    LOG "- AVB로 apex_payload.img 서명 중..."
+    LOG "- AVB로 apex_payload.img를 서명하는 중..."
     # https://android.googlesource.com/platform/system/apex/+/refs/tags/android-16.0.0_r4/apexer/apexer.py#689
     SALT="$(sha256sum "$TMP_ROOT/unknown/apex_manifest.pb" | cut -d " " -f 1)"
     # https://android.googlesource.com/platform/system/apex/+/refs/tags/android-16.0.0_r4/apexer/apexer.py#682
@@ -114,13 +114,13 @@ BUILD_MIXED_APEX() {
     # https://android.googlesource.com/platform/build/+/refs/tags/android-16.0.0_r4/tools/releasetools/common.py#3775
     EVAL "avbtool extract_public_key --key \"$SRC_DIR/security/avb/testkey_rsa4096.pem\" --output \"$TMP_ROOT/unknown/apex_pubkey\""
 
-    LOG "- ${APEX//$WORK_DIR/} 빌드 중..."
+    LOG "- ${APEX//$WORK_DIR/}를 빌드하는 중..."
     mkdir -p "$TMP_ROOT/build/apk"
     cp -a "$TMP_ROOT/original/META-INF" "$TMP_ROOT/build/apk/META-INF"
     EVAL "apktool b -j \"$(nproc)\" \"$TMP_ROOT\""
     mv -f "$TMP_ROOT/dist/$(basename "$APEX")" "$APEX"
 
-    LOG "- ${APEX//$WORK_DIR/} 서명 중..."
+    LOG "- ${APEX//$WORK_DIR/}를 서명하는 중..."
     $ROM_IS_OFFICIAL && CERT_PREFIX="unica"
     # https://android.googlesource.com/platform/build/+/refs/tags/android-16.0.0_r4/tools/releasetools/apex_utils.py#394
     EVAL "signapk -a 4096 --align-file-size \"$SRC_DIR/security/${CERT_PREFIX}_platform.x509.pem\" \"$SRC_DIR/security/${CERT_PREFIX}_platform.pk8\" \"$APEX\" \"$APEX.signed\""
@@ -132,7 +132,7 @@ BUILD_MIXED_APEX() {
 # ]
 
 if compgen -G "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib/*.so" > /dev/null; then
-    LOG "- 타겟 펌웨어에서 32-bit HAL 지원을 확인했습니다."
+    LOG "- 타겟 디바이스에서 32-bit HAL 지원을 확인했습니다."
 
     LOG_STEP_IN "- 32-bit 블롭 추가 중..."
     ADD_TO_WORK_DIR "r11sxxx" "system" "system/lib" 0 0 644
@@ -170,13 +170,32 @@ if compgen -G "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib/*.so" > /dev/null
     SET_METADATA "system" "system/lib/libm.so" 0 0 644 "u:object_r:system_lib_file:s0"
     LOG_STEP_OUT
 
-    LOG_STEP_IN "- 프롭 설정 중..."
+    LOG "- /vendor/build.prop에서 32-bit 지원 제거 중..."
     SET_PROP "vendor" "ro.vendor.product.cpu.abilist" "arm64-v8a"
     SET_PROP "vendor" "ro.vendor.product.cpu.abilist32" ""
     SET_PROP "vendor" "ro.vendor.product.cpu.abilist64" "arm64-v8a"
     SET_PROP "vendor" "ro.zygote" "zygote64"
     SET_PROP "vendor" "dalvik.vm.dex2oat64.enabled" "true"
-    LOG_STEP_OUT
+
+    if [ -f "$WORK_DIR/vendor/odm/etc/build.prop" ]; then
+        LOG "- /vendor/odm/etc/build.prop에서 32-bit 지원 제거 중..."
+        touch "$WORK_DIR/vendor/odm/etc/build.prop"
+
+        for prop in \
+            "ro.odm.product.cpu.abilist=arm64-v8a" \
+            "ro.odm.product.cpu.abilist32=" \
+            "ro.odm.product.cpu.abilist64=arm64-v8a" \
+            "ro.zygote=zygote64" \
+            "dalvik.vm.dex2oat64.enabled=true"
+        do
+            key="${prop%%=*}"
+            if grep -q "^${key}=" "$WORK_DIR/vendor/odm/etc/build.prop"; then
+                sed -i "s|^${key}=.*|${prop}|" "$WORK_DIR/vendor/odm/etc/build.prop"
+            else
+                echo "$prop" >> "$WORK_DIR/vendor/odm/etc/build.prop"
+            fi
+        done
+    fi
 fi
 
 unset SOURCE_FIRMWARE_PATH

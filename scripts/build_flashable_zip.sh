@@ -23,7 +23,7 @@ PREPARE_SCRIPT() {
         elif [[ "$1" == "--output" ]] || [[ "$1" == "-o" ]]; then
             shift; OUTPUT_FILE="$1"
             if [[ "$OUTPUT_FILE" != *".zip" ]]; then
-                LOGE "출력 파일의 이름은 \".zip\" 확장자여야 합니다."
+                LOGE "출력 파일은 \".zip\" 확장자여야 합니다."
                 exit 1
             fi
         else

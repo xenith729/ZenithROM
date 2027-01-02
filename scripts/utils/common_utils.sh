@@ -209,7 +209,7 @@ ADD_TO_WORK_DIR() {
     fi
 
     if ! IS_VALID_PARTITION_NAME "$PARTITION"; then
-        LOGE "\"$PARTITION\" 은(는) 유효한 파티션 이름이 아닙니다."
+        LOGE "유효하지 않은 파티션 이름입니다: \"$PARTITION\""
         return 1
     fi
 
@@ -397,7 +397,7 @@ DELETE_FROM_WORK_DIR() {
     local FILE="$2"
 
     if ! IS_VALID_PARTITION_NAME "$PARTITION"; then
-        LOGE "\"$PARTITION\" 은(는) 유효한 파티션 이름이 아닙니다."
+        LOGE "유효하지 않은 파티션 이름입니다: \"$PARTITION\""
         return 1
     fi
 
@@ -433,7 +433,7 @@ DELETE_FROM_WORK_DIR() {
     local IS_DIR=false
     [ -d "$FILE_PATH" ] && IS_DIR=true
 
-    LOG "- ${FILE_PATH//$WORK_DIR/} 삭제 중..."
+    LOG "- ${FILE_PATH//$WORK_DIR/}을 삭제하는 중..."
     rm -rf "$FILE_PATH"
 
     local PATTERN="${FILE//\//\\/}"
@@ -564,11 +564,11 @@ READ_BYTES_AT() {
     local FILE_SIZE
     FILE_SIZE="$(wc -c "$FILE" | cut -d " " -f 1)"
     if ! [[ "$OFFSET" =~ ^[+-]?[0-9]+$ ]] || [[ "$OFFSET" -gt "$FILE_SIZE" ]]; then
-        LOGE "오프셋 값이 유효하지 않습니다: $OFFSET"
+        LOGE "유효하지 않은 오프셋 값입니다: $OFFSET"
         return 1
     fi
     if ! [[ "$BYTES" =~ ^[+-]?[0-9]+$ ]] || [[ "$BYTES" -gt "$((FILE_SIZE - OFFSET))" ]]; then
-        LOGE "바이트 값이 유효하지 않습니다: $BYTES"
+        LOGE "유효하지 않은 바이트 값입니다: $BYTES"
         return 1
     fi
 
@@ -602,7 +602,7 @@ SET_METADATA() {
     local LABEL="$6"
 
     if ! IS_VALID_PARTITION_NAME "$PARTITION"; then
-        LOGE "\"$PARTITION\" 은(는) 유효한 파티션 이름이 아닙니다."
+        LOGE "유효하지 않은 파티션 이름입니다: \"$PARTITION\""
         return 1
     fi
 
@@ -612,7 +612,7 @@ SET_METADATA() {
 
     [ "$PARTITION" != "system" ] && [[ "$ENTRY" != "$PARTITION/"* ]] && ENTRY="$PARTITION/$ENTRY"
 
-    LOG "- "/$ENTRY"에 대한 메타데이터를 추가하는 중... (uid:$USER gid:$GROUP mode:$MODE selabel:$LABEL)"
+    LOG "- /${ENTRY}에 대한 메타데이터를 추가하는 중... (uid:$USER gid:$GROUP mode:$MODE selabel:$LABEL)"
 
     local PATTERN
     PATTERN="${ENTRY//\//\\/}"
@@ -642,7 +642,7 @@ SET_PROP() {
     local VALUE="$3"
 
     if ! IS_VALID_PARTITION_NAME "$PARTITION"; then
-        LOGE "\"$PARTITION\" 은(는) 유효한 파티션 이름이 아닙니다."
+        LOGE "유효하지 않은 파티션 이름입니다: \"$PARTITION\""
         return 1
     fi
 
@@ -652,10 +652,10 @@ SET_PROP() {
 
         while IFS= read -r f; do
             if [[ "$VALUE" == "-d" ]] || [[ "$VALUE" == "--delete" ]]; then
-                LOG "- ${f//$WORK_DIR/}에서 \"$PROP\" 프롭 제거 중..."
+                LOG "- ${f//$WORK_DIR/}에서 \"$PROP\" 프롭을 제거하는 중..."
                 sed -i "/^$PROP/d" "$f"
             else
-                LOG "- ${f//$WORK_DIR/}=에서 \"$PROP\" 프롭에 대한 값을 \"$VALUE\"로 교체 중..."
+                LOG "- ${f//$WORK_DIR/}에서 \"$PROP\" 프롭에 대한 값을 \"$VALUE\"로 교체하는 중..."
 
                 local LINES
                 LINES="$(sed -n "/^${PROP}\b/=" "$f")"
@@ -703,7 +703,7 @@ SET_PROP() {
             return 0
         fi
 
-        LOG "- ${FILE//$WORK_DIR/}에 \"$PROP\" 프롭을 \"$VALUE\" 값으로 추가 중..."
+        LOG "- ${FILE//$WORK_DIR/}에 \"$PROP\" 프롭을 \"$VALUE\" 값으로 추가하는 중..."
         if ! grep -q "Added by ZenithROM custom script" "$FILE"; then
             echo "# Added by ZenithROM custom script" >> "$FILE"
         fi

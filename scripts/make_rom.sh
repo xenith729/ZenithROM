@@ -21,7 +21,7 @@ BUILD_APKS() {
     [ "$MAX_JOBS" -gt "8" ] && MAX_JOBS="8"
 
     if [ -d "$APKTOOL_DIR" ]; then
-        LOG_STEP_IN true "APK/JAR 빌드 중..."
+        LOG_STEP_IN true "APK 및 JAR를 빌드하는 중..."
 
         # shellcheck disable=SC2016
         find "$APKTOOL_DIR" -type d \( -name "*.apk" -o -name "*.jar" \) -print0 | xargs -0 -I "{}" -P "$MAX_JOBS" \
@@ -120,37 +120,37 @@ if $BUILD_ROM; then
 
     if [ ! -f "$FW_DIR/$SOURCE_FIRMWARE_PATH/.extracted" ] || [ ! -f "$FW_DIR/$TARGET_FIRMWARE_PATH/.extracted" ]; then
         if [ ! -f "$ODIN_DIR/$SOURCE_FIRMWARE_PATH/.downloaded" ] || [ ! -f "$ODIN_DIR/$TARGET_FIRMWARE_PATH/.downloaded" ]; then
-            LOG_STEP_IN true "필요한 펌웨어 다운로드 중..."
+            LOG_STEP_IN true "필요한 펌웨어를 다운로드하는 중..."
             "$SRC_DIR/scripts/download_fw.sh" || exit 1
             LOG_STEP_OUT
         fi
-        LOG_STEP_IN true "필요한 펌웨어 추출 중..."
+        LOG_STEP_IN true "필요한 펌웨어를 추출하는 중..."
         "$SRC_DIR/scripts/extract_fw.sh" || exit 1
         LOG_STEP_OUT
     fi
 
-    LOG_STEP_IN true "작업 디렉토리 생성 중..."
+    LOG_STEP_IN true "작업 디렉토리를 생성하는 중..."
     "$SRC_DIR/scripts/internal/create_work_dir.sh" || exit 1
     LOG_STEP_OUT
 
     if [ -d "$SRC_DIR/platform/$TARGET_PLATFORM/patches" ]; then
-        LOG_STEP_IN true "플랫폼 패치 적용 중..."
+        LOG_STEP_IN true "플랫폼 패치를 적용하는 중..."
         "$SRC_DIR/scripts/internal/apply_modules.sh" "$SRC_DIR/platform/$TARGET_PLATFORM/patches" || exit 1
         LOG_STEP_OUT
     fi
     if [ -d "$SRC_DIR/target/$TARGET_CODENAME/patches" ]; then
-        LOG_STEP_IN true "디바이스 패치 적용 중..."
+        LOG_STEP_IN true "디바이스 패치를 적용하는  중..."
         "$SRC_DIR/scripts/internal/apply_modules.sh" "$SRC_DIR/target/$TARGET_CODENAME/patches" || exit 1
         LOG_STEP_OUT
     fi
     if [ -d "$SRC_DIR/unica/patches" ]; then
-        LOG_STEP_IN true "ROM 패치 적용 중..."
+        LOG_STEP_IN true "ROM 패치를 적용하는 중..."
         "$SRC_DIR/scripts/internal/apply_modules.sh" "$SRC_DIR/unica/patches" || exit 1
         LOG_STEP_OUT
     fi
 
     if [ -d "$SRC_DIR/unica/mods" ]; then
-        LOG_STEP_IN true "ROM 모드 적용 중..."
+        LOG_STEP_IN true "ROM 모드를 적용하는 중..."
         "$SRC_DIR/scripts/internal/apply_modules.sh" "$SRC_DIR/unica/mods" || exit 1
         LOG_STEP_OUT
     fi
@@ -170,7 +170,7 @@ if $BUILD_TARGET_FILES || $BUILD_FLASHABLE_ZIP; then
     ZIP_FILE_NAME+="_target_files.zip"
 
     if [ ! -f "$OUT_DIR/$ZIP_FILE_NAME" ]; then
-        LOG_STEP_IN true "타겟 파일 zip 생성 중..."
+        LOG_STEP_IN true "타겟 파일 zip을 생성하는 중..."
         "$SRC_DIR/scripts/internal/create_target_files_zip.sh" "$OUT_DIR/$ZIP_FILE_NAME" || exit 1
         LOG_STEP_OUT
     else
@@ -178,7 +178,7 @@ if $BUILD_TARGET_FILES || $BUILD_FLASHABLE_ZIP; then
     fi
 
     if $BUILD_FLASHABLE_ZIP; then
-        LOG_STEP_IN true "플래시 가능한 zip 생성 중..."
+        LOG_STEP_IN true "플래시 가능한 zip을 생성하는 중..."
         "$SRC_DIR/scripts/build_flashable_zip.sh" "$OUT_DIR/$ZIP_FILE_NAME" || exit 1
         LOG_STEP_OUT
     fi
