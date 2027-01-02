@@ -180,6 +180,7 @@ if [ "$TARGET_CAMERA_CUTOUT_TYPE" = "right" ]; then
     cp -a "$MODPATH/cutout/assets/"* "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/"
     APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0001-Add-back-right-cutout-support.patch"
     APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0002-Fix-keyguard-status-bar-right-cutout.patch"
+    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0003-Fix-status-bar-width-for-cutout.patch"
 fi
 
 # SEC_PRODUCT_FEATURE_COMMON_SUPPORT_BIXBY_KEY

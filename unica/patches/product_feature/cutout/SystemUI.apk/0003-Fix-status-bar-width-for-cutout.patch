@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ZenithROM <zenith@rom>
+Date: Mon, 01 Jan 2027 00:00:00 +0000
+Subject: [PATCH] Use display width for statusBarWidth in IndicatorGardenInputProperties
+
+Change-Id: I0000000000000000000000000000000000000003
+---
+ smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenInputProperties.smali | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+--- a/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenInputProperties.smali	2027-01-02 10:56:38.529144286 +0900
++++ b/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenInputProperties.smali	2027-01-02 10:56:42.171692651 +0900
+@@ -255,28 +255,12 @@
+ 
+     move-result-object v0
+ 
+-    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
++    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+ 
+     move-result-object v0
+ 
+-    iget-object v0, v0, Landroid/content/res/Configuration;->windowConfiguration:Landroid/app/WindowConfiguration;
++    iget v0, v0, Landroid/util/DisplayMetrics;->widthPixels:I
+ 
+-    invoke-virtual {v0}, Landroid/app/WindowConfiguration;->getAppBounds()Landroid/graphics/Rect;
+-
+-    move-result-object v0
+-
+-    if-eqz v0, :cond_0
+-
+-    invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
+-
+-    move-result v0
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    const/4 v0, 0x0
+-
+-    :goto_0
+     iput v0, p0, Lcom/android/systemui/statusbar/phone/IndicatorGardenInputProperties;->statusBarWidth:I
+ 
+     iget-object v0, p0, Lcom/android/systemui/statusbar/phone/IndicatorGardenInputProperties;->context:Landroid/content/Context;
