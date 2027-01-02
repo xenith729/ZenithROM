@@ -3,8 +3,8 @@
 /dev/block/by-name/vendor	/vendor	ext4	ro	recoveryonly
 /dev/block/by-name/product	/product	ext4	ro	recoveryonly
 /dev/block/by-name/odm	/odm	ext4	ro	recoveryonly
-/dev/block/by-name/prism	/prism	erofs	ro	recoveryonly
-/dev/block/by-name/optics	/optics	erofs	ro	recoveryonly
+/dev/block/by-name/prism	/prism	ext4	ro	recoveryonly
+/dev/block/by-name/optics	/optics	ext4	ro	recoveryonly
 /dev/block/by-name/cache	/cache	ext4	defaults	recoveryonly
 /dev/block/by-name/boot	/boot	emmc	defaults	recoveryonly
 /dev/block/by-name/recovery	/recovery	emmc	defaults	recoveryonly
