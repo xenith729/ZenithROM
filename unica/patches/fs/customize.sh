@@ -1,5 +1,5 @@
 # [
-PARTITIONS_LIST="system vendor product system_ext odm vendor_dlkm odm_dlkm system_dlkm"
+PARTITIONS_LIST="system vendor product system_ext odm vendor_dlkm odm_dlkm system_dlkm prism optics"
 
 PATCH_FSTAB() {
     local f
