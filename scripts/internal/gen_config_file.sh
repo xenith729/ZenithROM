@@ -126,6 +126,9 @@ fi
 #   TARGET_DTBO_PARTITION_SIZE
 #     타겟 기기 dtbo 파티션의 크기(바이트)를 포함하는 정수입니다.
 #
+#   TARGET_DT_PARTITION_SIZE
+#     타겟 기기 dt 파티션의 크기(바이트)를 포함하는 정수입니다.
+#
 #   TARGET_INIT_BOOT_PARTITION_SIZE
 #     타겟 기기 init_boot 파티션의 크기(바이트)를 포함하는 정수입니다.
 #
@@ -505,6 +508,7 @@ fi
     GET_BUILD_VAR "TARGET_KEEP_ORIGINAL_SIGN" "false"
     GET_BUILD_VAR "TARGET_BOOT_PARTITION_SIZE" "none"
     GET_BUILD_VAR "TARGET_DTBO_PARTITION_SIZE" "none"
+    GET_BUILD_VAR "TARGET_DT_PARTITION_SIZE" "none"
     GET_BUILD_VAR "TARGET_INIT_BOOT_PARTITION_SIZE" "none"
     GET_BUILD_VAR "TARGET_VENDOR_BOOT_PARTITION_SIZE" "none"
     GET_BUILD_VAR "TARGET_CACHE_PARTITION_SIZE" "none"
