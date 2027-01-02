@@ -432,9 +432,13 @@ fi
 
 # CAMERA_CUTOUT_TYPE
 if [ "$TARGET_CAMERA_CUTOUT_TYPE" = "right" ]; then
+    DECODE_APK "system" "system/priv-app/AODService_v80/AODService_v80.apk"
     DECODE_APK "system" "system/priv-app/BiometricSetting/BiometricSetting.apk"
     DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
     DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk"
+    LOG "/system/priv-app/AODService_v80/AODService_v80.apk에 우측 카메라 컷아웃 지원 추가 중..."
+    cp -a "$MODPATH/cutout/AODService_v80.apk/CutoutWidth.smali" "$APKTOOL_DIR/system/priv-app/AODService_v80/AODService_v80.apk/smali/aod/CutoutWidth.smali"
+    sed -i '/^\.method.*onFinishInflate()V/,/^\.end method/s/^ *return-void/    invoke-static\/range {p0 .. p0}, Laod\/CutoutWidth;->install(Landroid\/view\/View;)V\n\n&/' "$APKTOOL_DIR/system/priv-app/AODService_v80/AODService_v80.apk/smali/com/samsung/android/app/facewidget/SecKeyguardStatusView.smali"
     LOG "/system/priv-app/BiometricSetting/BiometricSetting.apk에 우측 카메라 컷아웃 애셋 추가 중..."
     cp -a "$MODPATH/cutout/assets/"* "$APKTOOL_DIR/system/priv-app/BiometricSetting/BiometricSetting.apk/assets/"
     LOG "/system/priv-app/SamsungCamera/SamsungCamera.apk에 우측 카메라 컷아웃 애셋 추가 중..."
@@ -448,8 +452,6 @@ if [ "$TARGET_CAMERA_CUTOUT_TYPE" = "right" ]; then
     LOG "/system_ext/priv-app/SystemUI/SystemUI.apk에 우측 카메라 컷아웃 애셋 추가 중..."
     cp -a "$MODPATH/cutout/assets/"* "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/"
     APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0001-Add-back-right-cutout-support.patch"
-    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0002-Fix-keyguard-status-bar-right-cutout.patch"
-    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0003-Fix-status-bar-width-for-cutout.patch"
 fi
 
 # SEC_PRODUCT_FEATURE_LCD_CONFIG_CONTROL_AUTO_BRIGHTNESS
