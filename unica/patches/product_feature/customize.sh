@@ -177,7 +177,7 @@ if [ "$TARGET_CAMERA_CUTOUT_TYPE" = "right" ]; then
         cp -a "$MODPATH/cutout/camera/face_unlocking_cutout_ic_bx.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/face_unlocking_cutout_ic_b0.json"
     fi
     LOG "/system_ext/priv-app/SystemUI/SystemUI.apk에 우측 카메라 컷아웃 애셋 추가 중..."
-    cp -a "$MODPATH/cutout  /assets/"* "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/"
+    cp -a "$MODPATH/cutout/assets/"* "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/"
     APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0001-Add-back-right-cutout-support.patch"
     APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/cutout/SystemUI.apk/0002-Fix-keyguard-status-bar-right-cutout.patch"
 fi
