@@ -418,11 +418,17 @@ if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR"
     fi
 
     if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR" ]]; then
-        SMALI_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" \
-            "smali/com/samsung/android/biometrics/app/setting/DisplayStateManager.smali" "replace" \
-            "<init>(Lcom/samsung/android/biometrics/app/setting/BiometricsUIService;)V" \
-            "$SOURCE_FINGERPRINT_CONFIG_SENSOR" \
-            "$TARGET_FINGERPRINT_CONFIG_SENSOR"
+        rm -rf "$APKTOOL_DIR/system/priv-app/BiometricSetting/BiometricSetting.apk"
+        DECODE_APK "system" "system/priv-app/BiometricSetting/BiometricSetting.apk"
+        if grep -qF "$SOURCE_FINGERPRINT_CONFIG_SENSOR" "$APKTOOL_DIR/system/priv-app/BiometricSetting/BiometricSetting.apk/smali/com/samsung/android/biometrics/app/setting/DisplayStateManager.smali" 2>/dev/null; then
+            SMALI_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" \
+                "smali/com/samsung/android/biometrics/app/setting/DisplayStateManager.smali" "replace" \
+                "<init>(Lcom/samsung/android/biometrics/app/setting/BiometricsUIService;)V" \
+                "$SOURCE_FINGERPRINT_CONFIG_SENSOR" \
+                "$TARGET_FINGERPRINT_CONFIG_SENSOR"
+        else
+            LOG "BiometricSetting DisplayStateManager 패치 건너뜀 (대상 문자열 없음)"
+        fi
     fi
 fi
 
