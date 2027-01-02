@@ -61,7 +61,7 @@ sed -i '$d' "$WORK_DIR/vendor/etc/permissions/handheld_core_hardware.xml"
 # CPU 및 GPU 클럭 부스트
 LOG "- /vendor/etc/hyper에 부스트 패치 중..."
 sed -i '/"Hint": "SF_GPU_MINLOCK"/,/"Value"/s/"40%"/"433000"/' "$WORK_DIR/vendor/etc/hyper/config_vendor.json"
-sed -i '/"GESTURE_DETECTED"/,/"Value"/s/\("Value"[[:space:]]*:[[:space:]]*\)"175500"/\1"1144000"/' "$HYPER_DIR/config_chipset.json"
+sed -i '/"GESTURE_DETECTED"/,/"Value"/s/\("Value"[[:space:]]*:[[:space:]]*\)"175500"/\1"1144000"/' "$WORK_DIR/vendor/etc/hyper/config_chipset.json"
 
 # gralloc2 지원
 LOG_STEP_IN "- /system/lib64/libui.so에 gralloc2 지원 추가 중..."
