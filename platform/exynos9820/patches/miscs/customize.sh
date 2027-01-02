@@ -58,6 +58,13 @@ sed -i '$d' "$WORK_DIR/vendor/etc/permissions/handheld_core_hardware.xml"
     echo "</permissions>"
 } >> "$WORK_DIR/vendor/etc/permissions/handheld_core_hardware.xml"
 
+# GPU 클럭 부스트
+LOG "- /vendor/etc/hyper/config_vendor.json에서 GPU 전환 클럭을 433 MHz로 패치 중..."
+sed -i '/"Hint": "SF_GPU_MINLOCK"/,/"Value"/s/"40%"/"433000"/' "$WORK_DIR/vendor/etc/hyper/config_vendor.json"
+if ! grep -A 7 '"Hint": "SF_GPU_MINLOCK"' "$WORK_DIR/vendor/etc/hyper/config_vendor.json" | grep -q '"433000"'; then
+    ABORT "/vendor/etc/hyper/config_vendor.json을 패치하는 데 실패했습니다."
+fi
+
 # gralloc2 지원
 LOG_STEP_IN "- /system/lib64/libui.so에 gralloc2 지원 추가 중..."
 HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c0071ac030054" "1f8c00711f2003d5"
